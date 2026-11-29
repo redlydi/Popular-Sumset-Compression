@@ -7,7 +7,6 @@ A proposed problem in additive combinatorics.
 **Posted by:** Ivan Blondin (redlydi)  
 **Date:** 29 November 2026  
 **Status:** Proposed conjecture; novelty and open status have not been independently established.  
-The formulation and exposition were developed with AI assistance.
 
 ## Statement
 
