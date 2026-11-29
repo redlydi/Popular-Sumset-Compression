@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{proposition}{Proposition}
+\title{On the Compression of Popular Sumsets}
+\author{Posted by redlydi}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite set of integers of cardinality $n$, we ask whether a subset of size $O_\delta(\sqrt n)$ can represent every sum with at least $\delta n$ ordered representations, for each fixed $0<\delta<1$. Elementary arguments give bounds of orders $\sqrt n$ and $\sqrt{n\log n}$.
+\end{abstract}
+\section{Statement}
+Let $A\subseteq\mathbb Z$ be finite, with $|A|=n\ge1$. Define
+\[
+r_A(s)=|\{(a,b)\in A^2:a+b=s\}|,\qquad
+P_\delta(A)=\{s\in\mathbb Z:r_A(s)\ge\delta n\}.
+\]
+Write $B+B=\{b+b':b,b'\in B\}$, allowing equal summands.
+\begin{conjecture}[Popular Sumset Compression]
+For every fixed $0<\delta<1$ there exists a constant $C_\delta>0$ such that every finite set $A\subseteq\mathbb Z$ with $|A|=n\ge1$ has a subset $B$ satisfying
+\[
+\boxed{|B|\le C_\delta\sqrt n,\quad P_\delta(A)\subseteq B+B.}
+\]
+\end{conjecture}
+Define the extremal function
+\[
+f_\delta(n)=\max_{\substack{A\subseteq\mathbb Z\\|A|=n}}
+\min_{\substack{B\subseteq A\\P_\delta(A)\subseteq B+B}}|B|.
+\]
+The minimum exists since $B=A$ is admissible, and the maximum exists since all minima are integers between $0$ and $n$.
+\section{Elementary bounds}
+\begin{proposition}
+For fixed $0<\delta<1$, as $n\to\infty$,
+\[
+(2\sqrt{1-\delta}+o(1))\sqrt n
+\le f_\delta(n)
+\le 2\sqrt{\frac{n\log(2n/\delta)}{\delta}}+1.
+\]
+\end{proposition}
+\begin{proof}
+For the lower bound take $A=\{1,\ldots,n\}$ and $k=\lceil\delta n\rceil$. The representation counts give $|P_\delta(A)|=2(n-k)+1$. If $|B|=m$ covers these sums, then $m(m+1)/2\ge 2(n-k)+1$, proving the asymptotic lower bound.
+
+For the upper bound, $\sum_s r_A(s)=n^2$ gives $|P_\delta(A)|\le n/\delta$. Each popular sum has at least $(\delta n-1)/2$ disjoint unordered representations by distinct elements, since every element has at most one partner and at most one diagonal representation exists. For sufficiently large $n$, sample each element independently with probability
+\[
+q=\sqrt{\frac{4\log(2n/\delta)}{\delta n}}\le1.
+\]
+For the resulting set $R$, the probability of missing any particular popular sum is at most
+\[
+(1-q^2)^{\delta n/4}\le \exp(-q^2\delta n/4)=\frac{\delta}{2n}.
+\]
+If $U$ is the number of missing popular sums then $\mathbb E U\le 1/2$. Add at most two elements for each missing sum to obtain a covering subset $B$. Its expected size is at most $nq+2\mathbb E U\le nq+1$, so some realization attains the claimed upper bound.
+\end{proof}
+The conjecture asks whether the logarithmic factor in the elementary upper bound can be removed.
+\section{Status}
+This is a proposed question, not a claim of established novelty, priority, or independently verified open status. The formulation and exposition were developed with AI assistance. Independent verification and references to related results are welcome.
+\par\medskip
+Repository: \url{https://github.com/redlydi/Popular-Sumset-Compression}.
+\par\medskip
+Text licensed under CC BY 4.0 to the extent applicable.
+\end{document}
