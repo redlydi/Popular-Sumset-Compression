@@ -1,8 +1,10 @@
 # Popular Sumset Compression Conjecture (PSCC)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24657667.svg)](https://doi.org/10.5281/zenodo.24657667)
+
 A proposed problem in additive combinatorics.
 
-**Posted by:** redlydi  
+**Posted by:** Ivan Blondin (redlydi)  
 **Date:** 29 November 2026  
 **Status:** Proposed conjecture; novelty and open status have not been independently established.  
 The formulation and exposition were developed with AI assistance.
@@ -49,3 +51,7 @@ The question is whether the logarithmic factor can be removed.
 References to prior results, proofs and counterexamples are welcome via [Issues](https://github.com/redlydi/Popular-Sumset-Compression/issues).
 
 This repository records and disseminates the question rather than claiming a solution or established priority.
+
+## Citation
+
+Blondin, I. (2026). *On the Compression of Popular Sumsets*. Zenodo. https://doi.org/10.5281/zenodo.24657667
