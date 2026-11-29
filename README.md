@@ -1,6 +1,6 @@
 # Popular Sumset Compression Conjecture (PSCC)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24657667.svg)](https://doi.org/10.5281/zenodo.24657667)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24657891.svg)](https://doi.org/10.5281/zenodo.24657891)
 
 A proposed problem in additive combinatorics.
 
@@ -53,4 +53,4 @@ This repository records and disseminates the question rather than claiming a sol
 
 ## Citation
 
-Blondin, I. (2026). *On the Compression of Popular Sumsets*. Zenodo. https://doi.org/10.5281/zenodo.24657667
+Blondin, I. (2026). *On the Compression of Popular Sumsets*. Zenodo. https://doi.org/10.5281/zenodo.24657891
