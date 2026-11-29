@@ -4,7 +4,8 @@ title: "On the Compression of Popular Sumsets"
 authors:
   - family-names: Blondin
     given-names: Ivan
-version: 1.0.0
+version: 1.1.0
+doi: 10.5281/zenodo.24657891
 license: CC-BY-4.0
 repository-code: "https://github.com/redlydi/Popular-Sumset-Compression"
 type: article
