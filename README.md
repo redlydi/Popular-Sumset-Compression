@@ -4,6 +4,8 @@
 
 A proposed problem in additive combinatorics.
 
+[Read the research note (PDF)](PSCC.pdf).
+
 **Posted by:** Ivan Blondin (redlydi)  
 **Date:** 29 November 2026  
 **Status:** Proposed conjecture; novelty and open status have not been independently established.  
