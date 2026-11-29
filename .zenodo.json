@@ -1,0 +1,17 @@
+{
+  "title": "On the Compression of Popular Sumsets",
+  "creators": [
+    {
+      "name": "Blondin, Ivan"
+    }
+  ],
+  "description": "A proposed conjecture in additive combinatorics on preserving popular sums using subsets of order sqrt(n), with elementary bounds. Novelty and open status remain unverified. Formulation and exposition developed with AI assistance.",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "other",
+  "keywords": [
+    "additive combinatorics",
+    "popular sumsets",
+    "conjecture"
+  ]
+}
