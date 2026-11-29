@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this note if you refer to the proposed conjecture."
+title: "On the Compression of Popular Sumsets"
+authors:
+  - family-names: Blondin
+    given-names: Ivan
+version: 1.0.0
+license: CC-BY-4.0
+repository-code: "https://github.com/redlydi/Popular-Sumset-Compression"
+type: article
