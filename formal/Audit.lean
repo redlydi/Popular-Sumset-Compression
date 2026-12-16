@@ -1,3 +1,9 @@
+import PSCCShortHaar
+import PSCCSpectralPeel
+import PSCCDissociation
+import PSCCRiesz
+import PSCCEnergy
+import PSCCPivots
 import PSCCBias
 import PSCCRepair
 import PSCCWindows
@@ -177,3 +183,28 @@ import PSCCMerge
 #print axioms PSCC.repeat_measured_cover_and_repair
 #print axioms PSCC.repeat_pushforward_cover_and_repair
 #print axioms PSCC.repeat_cover_log_budget
+#print axioms PSCC.unitTorus_zsmul_preserving
+#print axioms PSCC.unitTorus_bad_distance_measure
+#print axioms PSCC.exists_torus_separation_point
+#print axioms PSCC.exists_torus_separation
+#print axioms PSCC.short_model_exists
+#print axioms PSCC.short_group_lift
+#print axioms PSCC.spectral_removed_mass
+#print axioms PSCC.spectral_step
+#print axioms PSCC.spectral_peel
+#print axioms PSCC.spectral_exception_step
+#print axioms PSCC.spectral_decomposition_small_exceptions
+#print axioms PSCC.spectral_filter_closed_under
+#print axioms PSCC.spectral_difference_closed_under
+#print axioms PSCC.spectral_peel_invariant
+#print axioms PSCC.spectral_decomposition_symmetric
+#print axioms PSCC.dissociated_signed_span
+#print axioms PSCC.riesz_product_sum
+#print axioms PSCC.spectral_log_mean
+#print axioms PSCC.spectral_log_one_add_lower
+#print axioms PSCC.spectral_dissociated_card_bound
+#print axioms PSCC.residual_partner_intersection
+#print axioms PSCC.energy_large_difference_bound
+#print axioms PSCC.usable_anchor_intersection
+#print axioms PSCC.common_partner_second_moment
+#print axioms PSCC.weighted_pivot_packing
