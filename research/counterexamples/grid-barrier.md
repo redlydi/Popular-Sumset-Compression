@@ -72,3 +72,42 @@ any family of combined volume O(n) proves the assertion.
 Only the universal transfer criterion is excluded. In particular
 this argument does not address grids requiring the condition at
 only a few cuts, nor covers built by other selection rules.
+
+## Endpoint extension: δ=1/2 with any fixed positive slack
+
+The same obstruction holds at equality if the grid needs p+q≥1+γ
+for fixed γ>0, as required in the positive theorem. Take Bernoulli
+density ρ_N=1/2+1/log N. With high probability |P_{1/2}|≫N/log N:
+sums with ambient count ≥N(1−1/log N) have expected multiplicity
+above ρ_N N/2 by Ω(N/log N), exceeding simultaneous concentration
+errors O(N^(2/3)). Also these examples still admit thin covers by
+the random interior theorem: couple a fixed density 1/3 subset
+inside A and use the fact that any popular sum stays away from
+both endpoints by a fixed fraction of N.
+
+We need a uniform version of the cube bound allowing arbitrarily
+large weights, since the candidate active fraction is now vanishing.
+For each affine cube, choose an affine basis of those indices in
+{0,1}^b mapping into [0,N−1]. It has at most b+1 members. Their
+indices and integer images determine the affine function on their
+affine span. Every index outside that span misses the interval by
+definition. Thus there are at most 1+Σ_{j=1}^{b+1}(LN)^j relevant
+partial maps (ignoring all values outside the interval). One need
+only test partial maps having at least (1−τ)L distinct values
+when counting also the omitted points as individually distinct.
+For those, duplicates inside cost ≤τL. The same exponential
+tail and union bound apply because log of this count is o(L).
+
+Take τ>0 sufficiently small that ρ_N+2τ<(1+γ)/2 with a uniform
+gap eventually. Partition ALL bits into b-blocks. If the distinct
+active ratio is ≥1/(log N)^2, at most O_τ(log log N) blocks have
+distinct fraction below 1−τ, by the product bound. At each cut
+use the side whose marginal is ≥(1+γ)/2. The conditional survival
+factor is now ≤2(ρ_N+2τ)/(1+γ)<1 uniformly. Thus the active ratio
+is ≤exp(−Ω_{c,γ}(log N/log log N)), a contradiction.
+The total distinct coverage at volume O(n) is O(n/(log N)^2),
+insufficient even up to O(sqrt n) individual repairs.
+
+The improvement over the fixed-density obstruction is precisely
+the endpoint with fixed slack. This does not exclude other adaptive
+algorithms with a different criterion.
