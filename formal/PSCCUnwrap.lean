@@ -188,3 +188,47 @@ theorem short_partner_card_cast (m : ℕ) (A : Finset ℤ) (s : ℤ)
 
 end PSCC
 
+
+namespace PSCC
+open Finset
+
+theorem short_mixed_partner_card_cast (m : ℕ) (A C : Finset ℤ) (s : ℤ)
+    (hA : ∀ x ∈ A, 0 ≤ x ∧ x ≤ (m:ℤ))
+    (hC : ∀ x ∈ C, 0 ≤ x ∧ x ≤ (m:ℤ))
+    (hs : 0 ≤ s ∧ s ≤ 2*(m:ℤ)) :
+    (C.filter (fun x => s-x ∈ A)).card =
+      (Finset.filter (fun x : ZMod (20*(m+1)) =>
+        (s : ZMod (20*(m+1))) - x ∈ A.image (fun y : ℤ => (y : ZMod (20*(m+1)))))
+        (C.image (fun x : ℤ => (x : ZMod (20*(m+1)))))).card := by
+  classical
+  let c (x : ℤ) : ZMod (20*(m+1)) := x
+  have he : (C.filter (fun x => s-x ∈ A)).image c =
+      (C.image c).filter (fun x => c s - x ∈ A.image c) := by
+    ext z
+    constructor
+    · intro hz
+      obtain ⟨x,hx,rfl⟩ := mem_image.mp hz
+      obtain ⟨hxA,hy⟩ := mem_filter.mp hx
+      refine mem_filter.mpr ⟨mem_image_of_mem _ hxA,?_⟩
+      exact mem_image.mpr ⟨s-x,hy,by simp [c,Int.cast_sub]⟩
+    · intro hz
+      obtain ⟨hxim,hy⟩ := mem_filter.mp hz
+      obtain ⟨x,hx,rfl⟩ := mem_image.mp hxim
+      obtain ⟨y,hy,eq⟩ := mem_image.mp hy
+      have hyx : y = s-x := by
+        apply intCast_inj_on_short_interval (20*(m+1)) (-(m:ℤ)) (2*(m:ℤ))
+          (by push_cast; omega)
+        · exact ⟨by linarith [(hA y hy).1], by linarith [(hA y hy).2]⟩
+        · exact ⟨by linarith [hs.1,(hC x hx).2], by linarith [hs.2,(hC x hx).1]⟩
+        · simpa [c,Int.cast_sub] using eq
+      exact mem_image_of_mem _ (mem_filter.mpr ⟨hx,hyx ▸ hy⟩)
+  change _ = ((C.image c).filter (fun x => c s-x ∈ A.image c)).card
+  rw [← he]
+  symm
+  apply card_image_of_injOn
+  apply (intCast_inj_on_short_interval (20*(m+1)) 0 (m:ℤ) (by push_cast; omega)).mono
+  intro x hx
+  exact hC x (mem_filter.mp hx).1
+
+
+end PSCC

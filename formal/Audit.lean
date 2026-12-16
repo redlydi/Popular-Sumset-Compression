@@ -1,3 +1,9 @@
+import PSCCRootSeed
+import PSCCShortLocalization
+import PSCCBSGWalks
+import PSCCIntegerLocalization
+import PSCCBohrEntropy
+import PSCCGraphRound
 import PSCCManyHits
 import PSCCUnwrap
 import PSCCCyclicLocalization
@@ -327,3 +333,19 @@ import PSCCMerge
 #print axioms PSCC.finite_many_hits_log
 
 #print axioms PSCC.finite_neighbor_differences_hit
+#print axioms PSCC.graph_exceptional_cover_round
+#print axioms PSCC.graph_iterate_fraction_cover_all
+#print axioms PSCC.bohr_all_radius_budgets
+#print axioms PSCC.bohr_radius_card_power
+#print axioms PSCC.finite_integer_localization
+#print axioms PSCC.graph_exceptional_cover_finite
+#print axioms PSCC.short_radius_budget_eventually
+
+#print axioms PSCC.short_interval_localization
+#print axioms PSCC.energy_extract_heavy
+#print axioms PSCC.energy_bsg_dense_extraction
+
+#print axioms PSCC.energy_extract_bsg_piece
+#print axioms PSCC.rootWeight_sum
+#print axioms PSCC.rootWeight_choose_bad
+#print axioms PSCC.rootChoice_measurable

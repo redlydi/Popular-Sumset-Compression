@@ -1,5 +1,5 @@
 name = "pscc"
-defaultTargets = ["PSCC", "PSCCPatterns", "PSCCShort", "PSCCSpectral", "PSCCMerge", "PSCCAffine", "PSCCPlacement", "PSCCFourierTail", "PSCCCoordinate", "PSCCWindows", "PSCCAxes", "PSCCTent", "PSCCResonance", "PSCCFourierCoefficient", "PSCCAlignment", "PSCCBias", "PSCCRepair", "PSCCShortHaar", "PSCCSpectralPeel", "PSCCDissociation", "PSCCRiesz", "PSCCEnergy", "PSCCPivots", "PSCCCharacterMoment", "PSCCBohr", "PSCCBohrPhase", "PSCCBohrAverage", "PSCCBohrMultiplier", "PSCCBohrPigeon", "PSCCGraphTest", "PSCCDiscreteFourier", "PSCCBohrTest", "PSCCLocalization", "PSCCBohrRadii", "PSCCBohrSurvivors", "PSCCExceptionGraph", "PSCCExceptionAnchors", "PSCCSpectrumSpan", "PSCCFiniteHitting", "PSCCCyclicLocalization", "PSCCUnwrap", "PSCCManyHits"]
+defaultTargets = ["PSCC", "PSCCPatterns", "PSCCShort", "PSCCSpectral", "PSCCMerge", "PSCCAffine", "PSCCPlacement", "PSCCFourierTail", "PSCCCoordinate", "PSCCWindows", "PSCCAxes", "PSCCTent", "PSCCResonance", "PSCCFourierCoefficient", "PSCCAlignment", "PSCCBias", "PSCCRepair", "PSCCShortHaar", "PSCCSpectralPeel", "PSCCDissociation", "PSCCRiesz", "PSCCEnergy", "PSCCPivots", "PSCCCharacterMoment", "PSCCBohr", "PSCCBohrPhase", "PSCCBohrAverage", "PSCCBohrMultiplier", "PSCCBohrPigeon", "PSCCGraphTest", "PSCCDiscreteFourier", "PSCCBohrTest", "PSCCLocalization", "PSCCBohrRadii", "PSCCBohrSurvivors", "PSCCExceptionGraph", "PSCCExceptionAnchors", "PSCCSpectrumSpan", "PSCCFiniteHitting", "PSCCCyclicLocalization", "PSCCUnwrap", "PSCCManyHits", "PSCCGraphRound", "PSCCBohrEntropy", "PSCCIntegerLocalization", "PSCCShortLocalization", "PSCCBSGWalks", "PSCCRootSeed"]
 
 [[require]]
 name = "mathlib"
@@ -131,3 +131,21 @@ name = "PSCCUnwrap"
 
 [[lean_lib]]
 name = "PSCCManyHits"
+
+[[lean_lib]]
+name = "PSCCGraphRound"
+
+[[lean_lib]]
+name = "PSCCBohrEntropy"
+
+[[lean_lib]]
+name = "PSCCIntegerLocalization"
+
+[[lean_lib]]
+name = "PSCCShortLocalization"
+
+[[lean_lib]]
+name = "PSCCBSGWalks"
+
+[[lean_lib]]
+name = "PSCCRootSeed"

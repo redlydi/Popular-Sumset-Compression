@@ -27,7 +27,7 @@ theorem finite_cyclic_localization {N : ℕ} [NeZero N] (A S : Finset (ZMod N))
     let τ := δ^2/64
     let κ := e^2/1000
     ∃ (C T E E₁ E₂ Q W : Finset (ZMod N)),
-      C ⊆ A ∧ T = S \ (E₁ ∪ E₂) ∧ E₁ ⊆ S ∧ E₂ ⊆ S ∧ E.card ≤ 2*m ∧
+      C ⊆ A ∧ T = S \ (E₁ ∪ E₂) ∧ E₁ ⊆ S ∧ E₂ ⊆ S ∧ E.card ≤ 2*m ∧ (∀ d ∈ E, -d ∈ E) ∧
       (∀ U ⊆ E₁, (∀ s ∈ U, ∀ t ∈ U, s ≠ t → s-t ∉ E) →
         (U.card:ℝ) ≤ (e^2/16-κ)⁻¹) ∧
       (∀ U ⊆ E₂, (∀ s ∈ U, ∀ t ∈ U, s ≠ t → s-t ∉ E) →
@@ -52,8 +52,23 @@ theorem finite_cyclic_localization {N : ℕ} [NeZero N] (A S : Finset (ZMod N))
       unfold u; split <;> norm_num
     simp_rw [eq]
     rw [sum_boole]; simp [n]
-  obtain ⟨R,E,Γ,oneΓ,Ec,Rs,rank,span,rem⟩ :=
+  obtain ⟨R,E0,Γ,oneΓ,Ec,Rs,rank,span,rem⟩ :=
     cyclic_spectral_span u n κ n0 κ0 κ1 m hm energy
+  let residual (x : ZMod N) := (cyclicSynthesis (fun a =>
+    if a ∈ R then cyclicCoeffs (fun x => (u x:ℂ)) a else 0) x).re
+  let corr (d : ZMod N) := ∑ x, residual x*residual (x-d)
+  let E := (univ : Finset (ZMod N)).filter (fun d => κ*n < |corr d|)
+  have Esub : E ⊆ E0 := by
+    intro d hd
+    by_contra hf
+    exact (not_lt_of_ge (rem d hf)) (mem_filter.mp hd).2
+  have Eeven (d : ZMod N) (hd : d ∈ E) : -d ∈ E := by
+    have eq : corr (-d) = corr d := by
+      unfold corr
+      have H := Equiv.sum_comp (Equiv.addRight d) (fun x => residual x*residual (x-d))
+      change (∑ x, residual (x+d)*residual ((x+d)-d)) = _ at H
+      simpa only [add_sub_cancel_right,sub_neg_eq_add,mul_comm] using H
+    exact mem_filter.mpr ⟨mem_univ _,by rw [eq]; exact (mem_filter.mp hd).2⟩
   let k := Γ.card
   let t := e/(1000*k)
   have kp : 0 < k := card_pos.mpr ⟨1,oneΓ⟩
@@ -106,7 +121,9 @@ theorem finite_cyclic_localization {N : ℕ} [NeZero N] (A S : Finset (ZMod N))
         rcases hp with rfl | rfl <;> norm_num <;> linarith only [e0]
       refine cyclic_bohr_test_independence B U E R bne hU u v p hp n e κ (e/20)
         n0 e0.le κ0.le (by positivity) hsmall gap bs Rs hv energy.le close
-        (fun d hd => by simpa [graphDot,mul_comm] using rem d hd) ind ?_
+        (fun d hd => by
+          have hc : |corr d| ≤ κ*n := le_of_not_gt (fun h => hd (mem_filter.mpr ⟨mem_univ _,h⟩))
+          simpa [corr,residual,graphDot,mul_comm] using hc) ind ?_
       intro s hs
       change e*n < |finiteCorrelation v (bohrReject B p u) s|
       rw [finiteCorrelation_comm]
@@ -122,7 +139,7 @@ theorem finite_cyclic_localization {N : ℕ} [NeZero N] (A S : Finset (ZMod N))
   have wle : t/j/(2*j) ≤ t/j := by
     apply div_le_self (by positivity)
     linarith only [j1]
-  refine ⟨C,T,E,E₁,E₂,Q,W,filter_subset _ _,?_,filter_subset _ _,filter_subset _ _,Ec,?_,?_,lf.1,lf.2.1,lf.2.2,dbl,?_,?_,?_,?_⟩
+  refine ⟨C,T,E,E₁,E₂,Q,W,filter_subset _ _,?_,filter_subset _ _,filter_subset _ _,(card_le_card Esub).trans Ec,Eeven,?_,?_,lf.1,lf.2.1,lf.2.2,dbl,?_,?_,?_,?_⟩
   · ext s
     simp [T,E₁,E₂,not_lt]
     tauto
