@@ -1,5 +1,5 @@
 name = "pscc"
-defaultTargets = ["PSCC", "PSCCPatterns", "PSCCShort", "PSCCSpectral", "PSCCMerge", "PSCCAffine", "PSCCPlacement", "PSCCFourierTail", "PSCCCoordinate"]
+defaultTargets = ["PSCC", "PSCCPatterns", "PSCCShort", "PSCCSpectral", "PSCCMerge", "PSCCAffine", "PSCCPlacement", "PSCCFourierTail", "PSCCCoordinate", "PSCCWindows", "PSCCAxes", "PSCCTent", "PSCCResonance", "PSCCFourierCoefficient", "PSCCAlignment"]
 
 [[require]]
 name = "mathlib"
@@ -32,3 +32,21 @@ name = "PSCCFourierTail"
 
 [[lean_lib]]
 name = "PSCCCoordinate"
+
+[[lean_lib]]
+name = "PSCCWindows"
+
+[[lean_lib]]
+name = "PSCCAxes"
+
+[[lean_lib]]
+name = "PSCCTent"
+
+[[lean_lib]]
+name = "PSCCResonance"
+
+[[lean_lib]]
+name = "PSCCFourierCoefficient"
+
+[[lean_lib]]
+name = "PSCCAlignment"

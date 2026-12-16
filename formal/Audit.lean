@@ -1,3 +1,9 @@
+import PSCCWindows
+import PSCCAxes
+import PSCCTent
+import PSCCResonance
+import PSCCFourierCoefficient
+import PSCCAlignment
 import PSCCPlacement
 import PSCCFourierTail
 import PSCCAffine
@@ -104,3 +110,55 @@ import PSCCMerge
 #print axioms PSCC.torus_coordinate_moments
 #print axioms PSCC.torus_coordinate_failure
 #print axioms PSCC.torus_coordinate_conditioned_failure
+#print axioms PSCC.nextWindow_mem
+#print axioms PSCC.shifted_g_membership
+#print axioms PSCC.shared_window_cover
+#print axioms PSCC.placement_base_window
+#print axioms PSCC.nextWindow_measure_le
+#print axioms PSCC.window_measure_growth
+#print axioms PSCC.unitTorus_small_rep
+#print axioms PSCC.torus_placement_base_window
+#print axioms PSCC.unitTorusImageIcc_eq
+#print axioms PSCC.unitTorusImageIcc_measurable
+#print axioms PSCC.unitTorusImageIcc_volume
+#print axioms PSCC.torusBaseBox_volume
+#print axioms PSCC.torusBaseBox_volume_bound
+#print axioms PSCC.axes_first_failure_bound
+#print axioms PSCC.axes_first_failure_bound_uniform
+#print axioms PSCC.axes_product_failure_bound
+#print axioms PSCC.axes_normalized_restrict_bound
+#print axioms PSCC.axes_normalized_restrict_univ
+#print axioms PSCC.realTent_continuous
+#print axioms PSCC.realTent_outer
+#print axioms PSCC.realTent_inner
+#print axioms PSCC.realTent_integral
+#print axioms PSCC.torusTent_continuous
+#print axioms PSCC.torusTent_bounds
+#print axioms PSCC.torusTent_support
+#print axioms PSCC.torusTent_coe
+#print axioms PSCC.torusTent_integral
+#print axioms PSCC.torus_character_integral
+#print axioms PSCC.torus_character_mul_index
+#print axioms PSCC.torus_character_translate_term
+#print axioms PSCC.torus_character_sum
+#print axioms PSCC.torus_finite_product_resonance
+#print axioms PSCC.torus_product_integral_tendsto
+#print axioms PSCC.torus_partial_alignment_integral_bound
+#print axioms PSCC.torus_alignment_integral_bound
+#print axioms PSCC.inverse_square_coefficient_summable
+#print axioms PSCC.torus_coeff_partial_mass
+#print axioms PSCC.finite_inverse_square_coefficient_tail
+#print axioms PSCC.realTent_cos_integral
+#print axioms PSCC.realTent_sin_integral
+#print axioms PSCC.realTent_cos_integral_abs_le
+#print axioms PSCC.realTent_exp_integral
+#print axioms PSCC.torusTent_fourierCoeff
+#print axioms PSCC.torusTent_fourierCoeff_zero
+#print axioms PSCC.torusTent_fourierCoeff_real_nonneg
+#print axioms PSCC.torusTent_fourierCoeff_norm_le
+#print axioms PSCC.torus_alignment_measure
+#print axioms PSCC.torus_alignment_half
+#print axioms PSCC.fourier_tail_union_le
+
+#print axioms PSCC.placement_next_mean_lower
+#print axioms PSCC.torus_alignment_from_exponents

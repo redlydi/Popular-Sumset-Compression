@@ -380,3 +380,68 @@ theorem root_pattern_conditioned_failure (C A X D : Family) (s : ℤ)
     _ ≤ _ := mul_le_mul_of_nonneg_left Gmass (by unfold z; positivity))
 
 end PSCC
+namespace PSCC
+open Finset
+
+/-- On an earlier-successful prefix, the next mean is bounded below by
+    half the full candidate-box prediction. -/
+theorem placement_next_mean_lower (d j : ℕ) (hj : j < d) (radius count : ℕ → ℝ)
+    (rbound : ∀ i < d, 0 ≤ radius i ∧ radius i ≤ 1) (c0 : 0 ≤ count 0)
+    (success : ∀ i < j,
+      (radius i*(1-1/(3*(d:ℝ))))*count i ≤ count (i+1)) :
+    count 0*(∏ i ∈ range d, radius i)/2 ≤ radius j*count j := by
+  let f := (1:ℝ)-1/(3*(d:ℝ))
+  have hd : 0 < d := (Nat.zero_le j).trans_lt hj
+  have hd' : (0:ℝ) < d := by exact_mod_cast hd
+  have hd1 : (1:ℝ) ≤ d := by exact_mod_cast hd
+  have small : 1/(3*(d:ℝ)) ≤ 1 := by
+    apply (div_le_iff₀ (show 0 < 3*(d:ℝ) by positivity)).mpr
+    linarith only [hd1]
+  have f0 : 0 ≤ f := sub_nonneg.mpr small
+  have iter : ∀ k ≤ j, count 0*(∏ i ∈ range k, radius i)*f^k ≤ count k := by
+    intro k
+    induction k with
+    | zero => intro _; simp
+    | succ k ih =>
+      intro hk
+      have hk' : k < j := by omega
+      calc
+        _ = (radius k*f)*(count 0*(∏ i ∈ range k, radius i)*f^k) := by
+          rw [prod_range_succ,pow_succ]
+          ring
+        _ ≤ (radius k*f)*count k := mul_le_mul_of_nonneg_left (ih hk'.le)
+          (mul_nonneg (rbound k (hk'.trans hj)).1 f0)
+        _ ≤ _ := success k hk'
+  have bernoulli := one_add_mul_le_pow (a := -(1/(3*(d:ℝ)))) (by linarith only [small]) j
+  have frac : (j:ℝ)*(1/(3*(d:ℝ))) ≤ 1/3 := by
+    have jle : (j:ℝ) ≤ d := by exact_mod_cast hj.le
+    have hh := mul_le_mul_of_nonneg_right jle (show 0 ≤ 1/(3*(d:ℝ)) by positivity)
+    have he : (d:ℝ)*(1/(3*(d:ℝ))) = 1/3 := by field_simp; ring
+    exact hh.trans_eq he
+  have fhalf : (1/2:ℝ) ≤ f^j := by
+    have hb : 1-(j:ℝ)*(1/(3*(d:ℝ))) ≤ f^j := by simpa [f,sub_eq_add_neg] using bernoulli
+    linarith only [hb,frac]
+  have prodnon (k : ℕ) (hk : k ≤ d) : 0 ≤ ∏ i ∈ range k, radius i :=
+    prod_nonneg fun i hi => (rbound i ((mem_range.mp hi).trans_le hk)).1
+  have subset : range (j+1) ⊆ range d := range_mono hj
+  have prodle : (∏ i ∈ range d, radius i) ≤ ∏ i ∈ range (j+1), radius i := by
+    have tail : (∏ i ∈ range d \ range (j+1), radius i) ≤ 1 := by
+      exact prod_le_one
+        (fun i hi => (rbound i (mem_range.mp (mem_sdiff.mp hi).1)).1)
+        (fun i hi => (rbound i (mem_range.mp (mem_sdiff.mp hi).1)).2)
+    calc
+      _ = (∏ i ∈ range d \ range (j+1), radius i)*(∏ i ∈ range (j+1), radius i) :=
+        (prod_sdiff subset).symm
+      _ ≤ _ := mul_le_of_le_one_left (prodnon (j+1) hj) tail
+  calc
+    _ ≤ count 0*(∏ i ∈ range (j+1), radius i)/2 :=
+      div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left prodle c0) (by norm_num)
+    _ = radius j*(count 0*(∏ i ∈ range j, radius i)*(1/2)) := by
+      rw [prod_range_succ]
+      ring
+    _ ≤ radius j*(count 0*(∏ i ∈ range j, radius i)*f^j) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left fhalf (mul_nonneg c0 (prodnon j hj.le)))
+        (rbound j hj).1
+    _ ≤ _ := mul_le_mul_of_nonneg_left (iter j le_rfl) (rbound j hj).1
+
+end PSCC

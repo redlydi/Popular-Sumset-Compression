@@ -215,3 +215,57 @@ theorem alignment_measure_ge_integral {Ω ι : Type*} [MeasurableSpace Ω]
   exact cmp.trans_eq he
 
 end PSCC
+
+namespace PSCC
+open Finset
+
+/-- Finite product mass of vectors having a tail coordinate is bounded by the
+sum of the marginal tail masses. A restriction to resonant vectors can only
+decrease the left side. -/
+theorem fourier_tail_union_le {ι α : Type*} [Fintype ι] [Fintype α]
+    (w : ι → α → ℝ) (tail : ι → Finset α)
+    (hw : ∀ i a, 0 ≤ w i a) (hn : ∀ i, ∑ a, w i a ≤ 1)
+    (S : Finset (ι → α)) (hS : ∀ x ∈ S, ∃ i, x i ∈ tail i) :
+    (∑ x ∈ S, ∏ i, w i (x i)) ≤ ∑ i, ∑ a ∈ tail i, w i a := by
+  classical
+  let v (i j : ι) (a : α) : ℝ :=
+    if j = i ∧ a ∉ tail i then 0 else w j a
+  have hv (i j : ι) (a : α) : 0 ≤ v i j a := by
+    unfold v
+    split
+    · exact le_rfl
+    · exact hw _ _
+  have hx (x : ι → α) (hxS : x ∈ S) :
+      (∏ j, w j (x j)) ≤ ∑ i, ∏ j, v i j (x j) := by
+    obtain ⟨i, hi⟩ := hS x hxS
+    have eq : (∏ j, v i j (x j)) = ∏ j, w j (x j) := by
+      apply prod_congr rfl
+      intro j _
+      by_cases hj : j = i
+      · subst j
+        simp [v, hi]
+      · simp [v, hj]
+    rw [← eq]
+    exact single_le_sum (f := fun j => ∏ k, v j k (x k)) (fun j _ => prod_nonneg fun k _ => hv j k _) (mem_univ i)
+  have hc (i : ι) : (∑ x : ι → α, ∏ j, v i j (x j)) ≤
+      ∑ a ∈ tail i, w i a := by
+    rw [← Fintype.prod_sum]
+    rw [← mul_prod_erase _ _ (mem_univ i)]
+    have hi : (∑ a, v i i a) = ∑ a ∈ tail i, w i a := by
+      simp [v, ← sum_filter]
+    rw [hi]
+    have hprod : (∏ j ∈ (univ : Finset ι).erase i, ∑ a, v i j a) ≤ 1 :=
+      prod_le_one (fun j _ => sum_nonneg fun a _ => hv i j a) fun j hj => by
+        have hji := ne_of_mem_erase hj
+        simpa [v,hji] using hn j
+    exact mul_le_of_le_one_right (sum_nonneg fun a _ => hw i a) hprod
+  calc
+    _ ≤ ∑ x ∈ S, ∑ i, ∏ j, v i j (x j) := sum_le_sum hx
+    _ ≤ ∑ x : ι → α, ∑ i, ∏ j, v i j (x j) :=
+      sum_le_sum_of_subset_of_nonneg (subset_univ _) fun x _ _ =>
+        sum_nonneg fun i _ => prod_nonneg fun j _ => hv i j _
+    _ ≤ _ := by
+      rw [sum_comm]
+      exact sum_le_sum fun i _ => hc i
+
+end PSCC
