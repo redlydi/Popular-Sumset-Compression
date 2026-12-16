@@ -1,3 +1,14 @@
+import PSCCUniformProof
+import PSCCUniformModels
+import PSCCUniformPieces
+import PSCCUniformGlobal
+import PSCCUniformShortModel
+import PSCCUniformGraph
+import PSCCUniformRepeat
+import PSCCUniformSetup
+import PSCCUniformGrid
+import PSCCUniformTree
+import PSCCUniformPlacementCost
 import PSCCUniformAssembly
 import PSCCFixedProof
 import PSCCUniformSparse
@@ -492,3 +503,29 @@ import PSCCMerge
 #print axioms PSCC.paper_local_placement_trial
 #print axioms PSCC.pscc_fixed_threshold_proved
 #print axioms PSCC.uniform_bound_of_large_threshold
+#print axioms PSCC.paper_tree_construct_uniform_eventually
+#print axioms PSCC.paper_trial_setup_uniform_eventually
+#print axioms PSCC.paper_local_uniform_placement_trial
+#print axioms PSCC.paper_uniform_repeat_cover
+#print axioms PSCC.paper_uniform_models_payment
+#print axioms PSCC.uniform_short_exceptional_graph_cover
+#print axioms PSCC.paper_uniform_short_interval_cover
+#print axioms PSCC.uniform_bound_of_models
+#print axioms PSCC.section4_uniform_model_groups
+#print axioms PSCC.section4_piece_parameters_400_uniform
+#print axioms PSCC.section4_uniform_cleanup
+
+/-- info: 'PSCC.pscc_fixed_threshold_proved' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PSCC.pscc_fixed_threshold_proved
+
+/-- info: 'PSCC.pscc_uniform_large_threshold_proved' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PSCC.pscc_uniform_large_threshold_proved
+
+/-- info: 'PSCC.pscc_uniform_bound_proved' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PSCC.pscc_uniform_bound_proved
+
+#check PSCC.pscc_fixed_threshold_proved
+#check PSCC.pscc_uniform_bound_proved
