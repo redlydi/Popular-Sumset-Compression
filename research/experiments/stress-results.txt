@@ -1,0 +1,3 @@
+capped distribution tests 16570
+box tests, maximum inflation, minimum common fraction 8000 1.0667911259069611 0.9508196721311475
+bit budget tests 55190
