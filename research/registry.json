@@ -1,8 +1,9 @@
 [
   {
     "claim": "PSCC",
-    "status": "UNKNOWN",
-    "path": "reports/session-II.md"
+    "status": "PROVEN",
+    "path": "proofs/pscc-III.tex",
+    "review": "Written proof in branch. Independent and formal verification pending."
   },
   {
     "claim": "endpoint constants",
@@ -101,12 +102,88 @@
   },
   {
     "claim": "PSCC for arbitrary A throughout 0<δ≤1/2",
-    "status": "UNKNOWN",
-    "path": "reports/session-II.md"
+    "status": "PROVEN",
+    "path": "proofs/pscc-III.tex",
+    "review": "Written proof in branch. Independent and formal verification pending."
   },
   {
     "claim": "priority of second session results",
     "status": "UNKNOWN",
     "path": "literature/second-session.md"
+  },
+  {
+    "claim": "Simultaneous smoothing outside cheaply covered targets",
+    "status": "PROVEN",
+    "path": "proofs/endpoint-smoothing.md"
+  },
+  {
+    "claim": "Fourier smoothing at varying tolerance",
+    "status": "PROVEN",
+    "path": "proofs/fourier-smoothing.md"
+  },
+  {
+    "claim": "Logarithmic improvements near half",
+    "status": "PROVEN",
+    "path": "proofs/half-optimized.md"
+  },
+  {
+    "claim": "General iterated-log upper bound",
+    "status": "PROVEN",
+    "path": "proofs/torus-templates.md"
+  },
+  {
+    "claim": "Efficient threshold raising by summing internal component costs",
+    "status": "REFUTED",
+    "path": "counterexamples/component-transfer.md"
+  },
+  {
+    "claim": "Strict-majority audit and smoothing proof",
+    "status": "PROVEN",
+    "path": "reports/majority-audit.md"
+  },
+  {
+    "claim": "Two linear-size difference neighborhoods",
+    "status": "PROVEN",
+    "path": "proofs/linear-neighborhoods.md"
+  },
+  {
+    "claim": "Hierarchical common patterns at fixed positive thresholds",
+    "status": "PROVEN",
+    "path": "proofs/hierarchical-templates.md"
+  },
+  {
+    "claim": "Short-interval reduction at threshold δ/8 in at most 2/δ models",
+    "status": "PROVEN",
+    "path": "proofs/pscc-III.tex"
+  },
+  {
+    "claim": "Uniform bound |B| ≤ C δ^(-5) √n with absolute C",
+    "status": "PROVEN",
+    "path": "proofs/pscc-III.tex"
+  },
+  {
+    "claim": "Posterior counts and finite tree recovery",
+    "status": "COMPUTATIONALLY VERIFIED",
+    "path": "experiments/hierarchy-results.json"
+  },
+  {
+    "claim": "Exact phases, mergers, pivot paths and budget recurrences",
+    "status": "COMPUTATIONALLY VERIFIED",
+    "path": "experiments/phase-results.json"
+  },
+  {
+    "claim": "Unrestricted feasibility of simultaneous offset phases",
+    "status": "REFUTED",
+    "path": "reports/session-III.md"
+  },
+  {
+    "claim": "Independent verification of the full proof",
+    "status": "UNKNOWN",
+    "path": "reports/session-III.md"
+  },
+  {
+    "claim": "Priority of the third session results",
+    "status": "UNKNOWN",
+    "path": "literature/third-session.md"
   }
 ]
