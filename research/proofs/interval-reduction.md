@@ -121,3 +121,33 @@ converse is immediate.
 In particular, a partial logarithmic improvement in the interval
 model with a fixed log exponent transfers unchanged to general sets
 by this proof (for bounds sqrt(N) times a nondecreasing factor ≥1).
+
+## 5. One explicit choice: C=5000
+
+This bound is deliberately loose. To audit the absolute exponent,
+use [Reiher–Schoen](https://arxiv.org/abs/2308.10245) with loss 1/2
+and K=L^8. Whenever the residual energy exceeds n³/L^8 we get
+|X_i|≥|R|/(2L^4)≥n/L^7 and |X_i−X_i|≤L^33 |X_i| for large n.
+In this bookkeeping use the difference bound in place of doubling:
+Plünnecke–Ruzsa with base −X_i and summand X_i bounds any signed
+sum of k copies by n L^(33k). Thus use piece-count exponent 7,
+intersection cutoff b=4·7+12=40, and at most Oδ(L^7) translates
+of X_i−X_i per S_i. This changes no sparse repair.
+
+For tighter accounting use X_j in place of D_j as carrier in
+section 3. For Z_i=X_i or S_i,
+
+    |Z_i−H| ≤ Oδ(n L^(3·7+6·33)) = Oδ(n L^219),
+    |H−X_j| ≤ Oδ(n L^(2·7+5·33)) = Oδ(n L^179).
+
+Indeed the first involves at most three S_i terms or two and
+one X_i, the second two S_j and one X_j. With |H|>n/L^40 the
+triangle inequality gives |Z_i−X_j|≤Oδ(n L^438).
+Cover by Oδ(L^445) translates of X_j−X_j per Z_i, hence
+Oδ(L^452) in total. Both X and V have this cover, so A' lies
+in Oδ(L^904) translates of 2(X_j−X_j). This costs exponent
+
+    4·904 + 16·33 = 4144
+
+for |2A'−2A'|/n. Since N≥δn/2, exponent 5000 absorbs the constants,
+the factor 10 and the change of logarithm for fixed δ and large n.
