@@ -1,7 +1,7 @@
-# PROVEN • Smoothing at precision e=(log log n)²/(log n)^(1/4)
+# PROVEN • Smoothing at precision e=(log log n)/(log n)^(1/4)
 
 This strengthens the tolerance in [endpoint-smoothing.md](endpoint-smoothing.md).
-Put L=log n and e=(log L)² L^(−1/4). Use the same localization,
+Put L=log n and e=(log L) L^(−1/4). Use the same localization,
 notation and cheap exceptional graph argument as in that proof. Thus
 D=U−U has size ≥n/L^8, |2D|≤n L^b and B=4b+40. We replace the
 common period construction. All limits below are as n→∞ at fixed b.
@@ -72,17 +72,18 @@ remaining symmetric set. Put κ=e²/1000. While more than n/L^B
 differences d∈D satisfy |∫χ_α(d)dσ'(α)|>κ, take a same-sign
 set W of at least n/(2L^B) of them (the coefficients are real).
 Then ∫ |E_{d∈W} χ_α(d)| dσ'(α)>κ.
-Split values above κ/2 into dyadic bins. For some lower endpoint
-t≥κ/2 the spectrum at level t has σ'-mass
-≥cκ/(t log L) for an absolute c>0. Record its list from the
+For some
+t in [κ/2,1] the residual mass at level t is at least κ²/(8t²).
+Otherwise integrating the tail over [0,κ/2] and [κ/2,1] gives
+at most κ/2 + κ/4, impossible. Record its list from the
 previous section and remove its entire spectrum at level t,
 which is symmetric.
 
 Masses removed are disjoint, so the procedure terminates and the
-sum of 1/t over steps is O(log L/κ). The combined list length is
+sum of 1/t² over steps is at most 8/κ². The combined list length is
 
-    k ≤ O_b(log L Σ t^(−2)) ≤ O_b(κ^(−2)(log L)²)
-      = O_b(L/(log L)^6).
+    k ≤ O_b(log L Σ t^(−2)) ≤ O_b(κ^(−2) log L)
+      = O_b(L/(log L)^3).
 
 Split u=f+r₀ by Fourier restriction to removed and remaining
 frequencies. Both are real square-summable functions. By Parseval
