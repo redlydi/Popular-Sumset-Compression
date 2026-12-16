@@ -1,5 +1,5 @@
 name = "pscc"
-defaultTargets = ["PSCC", "PSCCPatterns", "PSCCShort", "PSCCSpectral", "PSCCMerge", "PSCCAffine", "PSCCPlacement", "PSCCFourierTail", "PSCCCoordinate", "PSCCWindows", "PSCCAxes", "PSCCTent", "PSCCResonance", "PSCCFourierCoefficient", "PSCCAlignment", "PSCCBias", "PSCCRepair", "PSCCShortHaar", "PSCCSpectralPeel", "PSCCDissociation", "PSCCRiesz", "PSCCEnergy", "PSCCPivots"]
+defaultTargets = ["PSCC", "PSCCPatterns", "PSCCShort", "PSCCSpectral", "PSCCMerge", "PSCCAffine", "PSCCPlacement", "PSCCFourierTail", "PSCCCoordinate", "PSCCWindows", "PSCCAxes", "PSCCTent", "PSCCResonance", "PSCCFourierCoefficient", "PSCCAlignment", "PSCCBias", "PSCCRepair", "PSCCShortHaar", "PSCCSpectralPeel", "PSCCDissociation", "PSCCRiesz", "PSCCEnergy", "PSCCPivots", "PSCCCharacterMoment", "PSCCBohr"]
 
 [[require]]
 name = "mathlib"
@@ -74,3 +74,9 @@ name = "PSCCEnergy"
 
 [[lean_lib]]
 name = "PSCCPivots"
+
+[[lean_lib]]
+name = "PSCCCharacterMoment"
+
+[[lean_lib]]
+name = "PSCCBohr"

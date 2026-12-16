@@ -12,8 +12,8 @@ Reference: research draft `research/proofs/pscc-III.tex` at
 | §3, candidate counts | `torus_coordinate_conditioned_failure`, `axes_product_failure_bound`, `axes_first_failure_bound`, `root_pattern_conditioned_failure` | Assemble the concrete sequence of conditioned axes, then prove the random block/root miss estimate with the independent target bias. |
 | §3, common partner list | `torus_placement_base_window`, `torusBaseBox_volume_bound`, `window_measure_growth`, `shared_window_cover`, `shared_second_list_budget` | Assemble geometry, first-list cardinality, second-list expectation, repetition and final repairs into the local lemma. |
 | §3, independent biases and repetition | `haar_bias_block_independence`, `haar_bias_expected_count`, `repeat_pushforward_cover_and_repair`, `repeat_cover_log_budget` | Instantiate on the actual measurable candidate-list experiment; bound the per-target failure and cost before repetition. |
-| §4, short model | `short_model_exists`, `short_group_lift`, `weighted_pivot_packing`, `common_partner_second_moment` | Sparse repairs, energy extraction and the remaining growth/grouping estimates. |
-| §5, Fourier localization | `spectral_decomposition_symmetric`, `dissociated_signed_span`, `spectral_dissociated_card_bound`, `tested_localization` | Actual character orthogonality in Riesz products, Bohr sets and smoothing, and exceptional covers. |
+| §4, short model | `short_model_exists`, `short_group_lift`, `weighted_pivot_packing`, `sparse_repair_dense_rows` | Sparse repairs, energy extraction and the remaining growth/grouping estimates. |
+| §5, Fourier localization | `spectral_decomposition_symmetric`, `dissociated_signed_span`, `zmod_large_spectrum_span`, `tested_localization` | Bohr sets and smoothing, and exceptional covers. |
 | §6, uniform exponent | `small_threshold_budget` | Complete the small-threshold construction and uniform parameter ledger. |
 
 Run `lake build` and `lake env lean Audit.lean` in this directory.

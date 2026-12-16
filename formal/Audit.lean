@@ -1,3 +1,5 @@
+import PSCCCharacterMoment
+import PSCCBohr
 import PSCCShortHaar
 import PSCCSpectralPeel
 import PSCCDissociation
@@ -207,4 +209,12 @@ import PSCCMerge
 #print axioms PSCC.energy_large_difference_bound
 #print axioms PSCC.usable_anchor_intersection
 #print axioms PSCC.common_partner_second_moment
+#print axioms PSCC.sum_le_threshold_add_high
+#print axioms PSCC.sparse_repair_dense_rows
 #print axioms PSCC.weighted_pivot_packing
+#print axioms PSCC.zmod_dissociated_character_moment
+#print axioms PSCC.zmod_dissociated_spectrum_bound
+#print axioms PSCC.phase_large_coefficient
+#print axioms PSCC.zmod_large_spectrum_span
+#print axioms PSCC.nested_card_ratio
+#print axioms PSCC.bohr_symmetric_difference
