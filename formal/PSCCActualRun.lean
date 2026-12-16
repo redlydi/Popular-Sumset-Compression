@@ -95,3 +95,27 @@ theorem paperPlacementList_cover {d : ℕ} (i₀ : Fin d) (m : Fin d → ℕ) (D
   exact ⟨a,mem_union_left _ ha,c,mem_union_right _ hc,h⟩
 
 end PSCC
+
+namespace PSCC
+open Finset
+open scoped Pointwise
+
+theorem paperPlacementList_subset {d : ℕ} (i₀ : Fin d) (m : Fin d → ℕ) (D a : ℕ)
+    (A C S Q : Family) (X X' E T : ℕ → Family) (u : ℕ → ℤ)
+    (r : Fin d → ℝ) (α β ζ : Fin d → UnitAddCircle) (seed : RootSeed (X D))
+    (hCA : C ⊆ A) (sub : ∀ j < D, X' j ⊆ X j)
+    (link : ∀ j < D, X (j+1) ⊆ merged (X' j) (u j))
+    (arrive : ∀ j < D, X' j+T j ⊆ C)
+    (top : X D+T D ⊆ C) :
+    paperPlacementList i₀ m D a A S Q (X D) E T u r α β ζ seed ⊆ A := by
+  classical
+  intro y hy
+  rcases mem_union.mp hy with h | h
+  · obtain ⟨b,_,h⟩ := mem_biUnion.mp h
+    refine hCA (blockFirstList_subset u T X X' _ D C ?_ sub link arrive top h)
+    intro x hx
+    exact (mem_filter.mp (chosenBlockRoot_mem seed _ x hx)).1
+  · obtain ⟨j,_,h⟩ := mem_biUnion.mp h
+    exact (pickPartners_spec A _ (T j)).1 h
+
+end PSCC

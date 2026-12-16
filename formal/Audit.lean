@@ -1,3 +1,20 @@
+import PSCCUniformAssembly
+import PSCCFixedProof
+import PSCCUniformSparse
+import PSCCFixedRootPlacement
+import PSCCActualOutputMiss
+import PSCCSetupLaws
+import PSCCOuterTrial
+import PSCCUniformLocalization
+import PSCCUniformRadius
+import PSCCActualMiss
+import PSCCRootInsert
+import PSCCCandidateVolume
+import PSCCLocalInputs
+import PSCCPlacementMixture
+import PSCCActualCost
+import PSCCRunMeas
+import PSCCPlacementCost
 import PSCCRootSeedLaw
 import PSCCPlacementBudget
 import PSCCActualRun
@@ -455,3 +472,23 @@ import PSCCMerge
 #print axioms PSCC.placement_root_and_axis_failure_eventually
 #print axioms PSCC.rootSeedLaw_probability
 #print axioms PSCC.rootSeedLaw_integral
+#print axioms PSCC.paperPlacementList_subset
+#print axioms PSCC.paperPlacementList_measurable
+#print axioms PSCC.paper_placement_two_list_size
+#print axioms PSCC.paperPlacementList_mean_size
+#print axioms PSCC.placement_law_mix
+#print axioms PSCC.paper_trial_setup_eventually
+#print axioms PSCC.paper_candidate_box_volume
+#print axioms PSCC.insert_conditioned_root
+#print axioms PSCC.root_pattern_bad_card
+#print axioms PSCC.paper_actual_selected_block_axis_miss
+#print axioms PSCC.uniform_short_interval_localization
+#print axioms PSCC.paper_average_root_trial
+#print axioms PSCC.PaperTrialSetup.law_alignment
+#print axioms PSCC.paper_placement_output_miss
+#print axioms PSCC.paper_fixed_root_placement_law
+#print axioms PSCC.sparse_repair_uniform_payment
+#print axioms PSCC.sparse_repair_uniform_pair_payment
+#print axioms PSCC.paper_local_placement_trial
+#print axioms PSCC.pscc_fixed_threshold_proved
+#print axioms PSCC.uniform_bound_of_large_threshold
