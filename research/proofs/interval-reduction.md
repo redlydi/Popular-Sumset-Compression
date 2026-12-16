@@ -125,7 +125,7 @@ by this proof (for bounds sqrt(N) times a nondecreasing factor ≥1).
 ## 5. One explicit choice: C=5000
 
 This bound is deliberately loose. To audit the absolute exponent,
-use [Reiher–Schoen](https://arxiv.org/abs/2308.10245) with loss 1/2
+use [Reiher–Schoen](https://arxiv.org/abs/2308.10245) with loss 1/4
 and K=L^8. Whenever the residual energy exceeds n³/L^8 we get
 |X_i|≥|R|/(2L^4)≥n/L^7 and |X_i−X_i|≤L^33 |X_i| for large n.
 In this bookkeeping use the difference bound in place of doubling:
