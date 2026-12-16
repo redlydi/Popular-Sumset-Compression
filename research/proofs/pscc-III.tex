@@ -42,21 +42,21 @@ on the inverse popularity threshold.
 \end{abstract}
 
 \section{Statement and plan}
-For finite $A\subset\Z$, write $r_{C,A}(s)=|C\cap(s-A)|$ and
+For finite $A\subseteq\Z$, write $r_{C,A}(s)=|C\cap(s-A)|$ and
 $P_\delta(A)=\{s\in\Z:r_{A,A}(s)\ge\delta|A|\}$. This counts ordered
 pairs, including equal summands.
 \begin{theorem}\label{main}
 For every fixed $0<\delta<1$ there is $C_\delta<\infty$ such that
-every $A\subset\Z$ with $1\le |A|=n<\infty$ contains a subset $B$ with
+every $A\subseteq\Z$ with $1\le |A|=n<\infty$ contains a subset $B$ with
 \[
- |B|\le C_\delta\sqrt n,\qquad P_\delta(A)\subset B+B.
+ |B|\le C_\delta\sqrt n,\qquad P_\delta(A)\subseteq B+B.
 \]
 \end{theorem}
 The order is sharp for intervals, where the number of required sums is
 $2(n-\lceil\delta n\rceil)+1$ and $|B+B|\le |B|(|B|+1)/2$.
 We first work with fixed thresholds and sufficiently
 large $n$, using $B=A$ on the bounded initial range. Section~\ref{uniform}
-then gives the uniform bound $C_\delta=O(\delta^{-51})$. Logs are natural
+then gives the uniform bound $C_\delta=O(\delta^{-5})$. Logs are natural
 unless a base is indicated.
 
 The central step is the following local statement. Sections
@@ -64,7 +64,7 @@ The central step is the following local statement. Sections
 They also supply an alternative to the progression-based localization
 in the project notes.
 \begin{lemma}\label{local}
-Let $|A|=n$, $C\subset A$ and $S,Q,W$ be nonempty finite integer sets.
+Let $|A|=n$, $C\subseteq A$ and $S,Q,W$ be nonempty finite integer sets.
 Suppose for fixed $K\ge1$ and $0<\eta<1$ that
 \begin{align}
  r_{C,A}(s)&\ge\eta n\quad(s\in S),\qquad
@@ -83,17 +83,17 @@ even when the centers occupy a small fraction of $Q$.
 Write $r=r_{C,A}$, $a=\eta/K$, $\rho=\eta/(16K)$,
 $\lambda=\rho\eta/4$, and $\bad(T)=\{y:(y-T)\cap A=\varnothing\}$.
 \begin{lemma}\label{pattern}
-Under \eqref{linear}, for any nonempty $X\subset Q$ and integer $k\ge1$
-there are a $k$-tuple $T$ and $X'\subset X$ with
+Under \eqref{linear}, for any nonempty $X\subseteq Q$ and integer $k\ge1$
+there are a $k$-tuple $T$ and $X'\subseteq X$ with
 \[
- X'+T\subset C,\qquad |X'|\ge |X|a^k/8,\qquad
+ X'+T\subseteq C,\qquad |X'|\ge |X|a^k/8,\qquad
  |(S-X')\cap\bad(T)|\le 4n\lambda^{-2}e^{-\lambda k}.
 \]
 \end{lemma}
 \begin{proof}
 Draw $x$ uniformly from $X$ and, independently, $k$ independent uniform
 $c_i\in C$. Record $T=(c_i-x)_i$. Conditional on $T$, $x$ is uniform
-on $Z=\{z\in X:z+T\subset C\}$, since each feasible center determines
+on $Z=\{z\in X:z+T\subseteq C\}$, since each feasible center determines
 one generating tuple. As there are at most $(Kn)^k$ patterns and
 $|C|\ge\eta n$, counting tuples gives
 $\Prb(|Z|<|X|a^k/4)\le1/4$.
@@ -125,7 +125,9 @@ still uses the original $Z$ after pruning.
 \subsection*{Constructing the tree}
 Put $L=\log n$, $R=\lceil\exp(L^{3/4})\rceil$, $N=|Q|$ and
 \[
- b=\log(1/a),\quad P_0=\lceil 2/\lambda\rceil,\quad
+ b=\log(1/a),\quad P_0=\left\lceil (2+\log(4/\lambda^2))/\lambda\right\rceil,
+\]
+\[
  C_0=\log4+2\log8+4P_0b,\quad c=\frac1{100(C_0+b+1)}.
 \]
 Set
@@ -134,7 +136,8 @@ Set
 \]
 Start with $X_0=Q$. At levels $0\le j<D$ apply Lemma~\ref{pattern}
 to $X_j$ with $k_j=P_0(j+1)$, obtaining $T_j,X'_j$. Record
-$E_j=(S-X'_j)\cap\bad(T_j)$.
+$E_j=(S-X'_j)\cap\bad(T_j)$. Our choice of $P_0$ gives
+$|E_j|\le n\exp(-2(j+1))$ by Lemma~\ref{pattern}.
 Choose one offset $u_j$ shared by all mergers at this level, and set
 \begin{equation}\label{next}
  X_{j+1}=X'_j\cap(X'_j-u_j),\qquad |X_{j+1}|\ge |X'_j|^2/(4N).
@@ -159,13 +162,13 @@ The bound just after pruning is at most $C_0 2^{j+1}$ by the same
 sum through stage $j$, before choosing $u_j$. Now $C_0H\le L/100$
 and $N\ge n^{0.99}$, as required.
 
-At the root use $k_D=H$. Sample $T_D$ from $X_D,C$ as in
-Lemma~\ref{pattern}, conditioning only on $|Z|\ge|X_D|a^H/4$.
+At the root use $k_D=\lfloor L/(100(1+b))\rfloor$. Sample $T_D$ from $X_D,C$ as in
+Lemma~\ref{pattern}, conditioning only on $|Z|\ge|X_D|a^{k_D}/4$.
 This has probability at least $3/4$. Put $X_*=Z$, so $|X_*|\ge n^{0.95}$
-eventually. By the same conditional uniformity, for each fixed $s\in S$,
+eventually since $bk_D\le L/100$. By the same conditional uniformity, for each fixed $s\in S$,
 \begin{equation}\label{top}
  \E\frac{|X_*\cap(s-\bad(T_D))|}{|X_*|}
- \le \tfrac43 e^{-\eta H}.
+ \le \tfrac43 e^{-\eta k_D}.
 \end{equation}
 This bound is in expectation over the root pattern. All previous
 levels have already been fixed.
@@ -173,9 +176,9 @@ levels have already been fixed.
 \section{Placing the trees and paying for partners}
 Partition $\T^d=(\mathbb R/\Z)^d$ into $M=\prod_i m_i$ equal cells
 of widths $w_i=1/m_i$, with $d=\lceil\sqrt L\rceil$,
-$\sqrt n\le M\le 2\sqrt n$, $H\mid m_1$ and $\log m_i\le 2\sqrt L$.
+$\eta^{3/2}\sqrt n\le M\le 2\eta^{3/2}\sqrt n$, $H\mid m_1$ and $\log m_i\le 2\sqrt L$.
 Take $m_i=\lfloor\exp(L/(2d))\rfloor$ for $i>1$ and round
-$\sqrt n/\prod_{i>1}m_i$ up to a multiple of $H$ for $m_1$.
+$\eta^{3/2}\sqrt n/\prod_{i>1}m_i$ up to a multiple of $H$ for $m_1$.
 The relative rounding errors tend to zero. Group consecutive $H$ cells
 along axis one, beginning at multiples of $H$. A block has lower
 corner $v$ and cells indexed by $\ell=\sum_{j<D}\epsilon_j2^j$.
@@ -215,8 +218,10 @@ By \eqref{next} we have $x_j\in X'_j$ for $j<D$ and $x_D=x\in X_*$.
 Include every $x_j+t$ with $t\in T_j$ in the first list. These
 belong to $C$. Counting distinct high-bit strings, the cost is at most
 \[
- \frac M H\left(H+\sum_{j<D}\frac{H}{2^j}k_j\right)\le(1+4P_0)M .
+ \frac M H\left(k_D+\sum_{j<D}\frac{H}{2^j}k_j\right)\le(k_D/H+4P_0)M=O(P_0 M).
 \]
+
+Indeed $H>cL/2$ gives $k_D/H\le 2(C_0+b+1)/(1+b)$.
 
 \subsection*{Root selection for a fixed target}
 Fix the top pattern and a particular block. Let $p=\prod_i r_i=
@@ -242,7 +247,7 @@ fraction by dividing the bad count by $|X_*|p/2$. Averaging with
 \eqref{top}, the probability of an empty block or a bad selected root
 is at most
 \begin{equation}\label{miss}
- n^{-0.2}+\tfrac83 e^{-\eta H}.
+ n^{-0.2}+\tfrac83 e^{-\eta k_D}.
 \end{equation}
 
 \subsection*{The shared second list}
@@ -263,18 +268,18 @@ include one available $y-t\in A$, $t\in T_j$, in the second list.
 The sets $Y_j$ are fixed before the torus draw. Given $\alpha$,
 uniform $\zeta$ gives expected cost at most
 \[
- \frac{e^{0.04}n}M\left(K+8\lambda^{-2}
- \sum_{j=1}^D2^j e^{-\lambda P_0 j}\right)=O_{K,\eta}(\sqrt n).
+ \frac{e^{0.04}n}M\left(|S-Q|/n+2
+ \sum_{j=1}^D2^j e^{-2j}\right)=O_{K,\eta}(\sqrt n).
 \]
-The series is bounded by $\sum_{j\ge1}(2e^{-2})^j$. This estimate is
+The series is bounded by an absolute constant. This estimate is
 unconditional on which block contains any target.
 
 We have $y_0\in Y_0$. Failure at level $j-1$ implies
 $y_{j-1}\in E_{j-1}$ and therefore $y_j\in Y_j$. At the first
 success the two lists contain $x_j+t$ and $y_j-t$ for the same $t$,
 giving $s$ in the integers. Failure at all levels implies a bad root.
-Thus \eqref{miss} bounds the miss probability. As $H>cL/2$, this is
-at most $n^{-\gamma}$ eventually for $\gamma=\min(1/10,\eta c/4)$.
+Thus \eqref{miss} bounds the miss probability. As $k_D\ge L/(200(1+b))$, this is
+at most $n^{-\gamma}$ eventually for $\gamma=\eta/(400(1+b))$.
 Repeat independently $\lceil2/\gamma\rceil$ times including the top
 draw. At most $Kn\cdot n^{-2}$ targets remain in expectation.
 Add two summands for each. The expected total size is $O_{K,\eta}(\sqrt n)$,
@@ -289,7 +294,7 @@ of times. We will reduce to sets of size $m$ in $[0,m(\log m)^B]$
 for an absolute $B$, at a new fixed threshold.
 
 \subsection*{Sparse repairs}
-Suppose for $s$ in some family $F\subset S$ there are $C_s\subset B_s$
+Suppose for $s$ in some family $F\subseteq S$ there are $C_s\subseteq B_s$
 of size $\ge\rho n$ for fixed $\rho>0$. Suppose also
 $|C_s\cap C_t|\ge\rho^2 n/2$ implies $s-t\in E$, where
 $|E|\le n/L^b$ for a fixed $b\ge7$. We can cover $F$ at cost
@@ -322,9 +327,9 @@ In particular this works for $|F-F|\le n/L^b$, using $C_s=B_s$.
 We include elementary versions of the growth and energy estimates
 to specify what is needed from the classical methods
 \cite{petridis,reiher}. If $|U+V|\le K|U|$, minimize
-$\kappa=|X+V|/|X|$ over nonempty $X\subset U$. Then for any finite $Y$,
+$\kappa=|X+V|/|X|$ over nonempty $X\subseteq U$. Then for any finite $Y$,
 $|X+V+Y|\le\kappa|X+Y|$. Indeed add the translates indexed by $y\in Y$
-one at a time. If $X_y\subset X$ indexes points of $X+y$ already
+one at a time. If $X_y\subseteq X$ indexes points of $X+y$ already
 present, the new contribution on the left is at most
 $|X+V|-|X_y+V|\le\kappa(|X|-|X_y|)$. Iterating gives
 $|X+jV|\le K^j|X|$ with $0V=\{0\}$. The triangle inequality
@@ -334,7 +339,7 @@ intermediate set $-X$ gives $|iV-jV|\le K^{i+j}|U|$.
 Also $|U-V|\le K|V|$ puts $U$ in at most $K$ translates of $V-V$,
 by a maximal disjoint family of $u-V$.
 
-Suppose a remainder $R\subset A$ has energy
+Suppose a remainder $R\subseteq A$ has energy
 $\sum_d|R\cap(R+d)|^2>n^3/L^8$. Put $\alpha=1/(2L^8)$ and let
 $P=\{d:|R\cap(R+d)|\ge\alpha n\}$. The other differences contribute
 at most $\alpha n^3$. Thus the bipartite graph on two copies of $A$
@@ -358,7 +363,7 @@ $a\ge1$ and large $n$. Remove such pieces $X_i$ disjointly until the
 residual energy is $\le n^3/L^8$. There are at most $L^a$ pieces.
 
 \subsection*{Grouping targets}
-Put $\xi=\delta/4$. For sums having at least $\xi n$ choices
+Put $\xi=\delta/8$. For sums having at least $\xi n$ choices
 $x\in A$ with $s-x\in R$, take these choices for $C_s$ in
 \eqref{sparse}. A good pair gives at least $\xi^2 n/2$
 representations of $s-t$ in $R-R$. By the energy bound there are
@@ -380,26 +385,34 @@ For each pair $i,j$, including equality, cover $S_i\cap S_j$ if
 its difference set has size $\le n/L^{4a+12}$. Use the original sets.
 By \eqref{sparse} the cost over at most $L^{2a}$ pairs is $O_\delta(\sqrt n)$.
 Among survivors choose a maximal list of pivots $p$ with pairwise
-$w(I_p\cap I_q)<\beta^2/2$. There are at most $2/\beta^2$ by expanding
-the second moment of the sum of their indicators on the weighted
-index set of mass $\le1$. Assign each survivor to a pivot with
-$w(I_s\cap I_p)\ge\beta^2/2$.
+disjoint $I_p$. There are at most $1/\beta$ since $\sum_i|X_i|\le n$.
+Assign each pivot to itself and each other survivor to some $p$ with
+$I_s\cap I_p\ne\varnothing$.
 
-For one pivot let $V$ be the assigned sums, $J=I_p$, $X=\bigcup_{i\in J}X_i$
-and $A'=X\cup(A\cap(V-X))$. We have $\beta n\le m=|A'|\le n$ and
-each $s\in V$ retains at least $\xi\beta^2 n/2=\delta^3 n/32$ ordered
-representations. Fix $j\in J$. For every $i\in J$ the difference set
-$H=(S_i\cap S_j)-(S_i\cap S_j)$ has size $>n/L^{4a+12}$ since
-$p$ survived. For $Z=X_i$ or $S_i$ the triangle bound
+For one pivot let $V$ be the assigned sums, $J=\bigcup_{s\in V} I_s$
+and $A'=\bigcup_{i\in J}X_i$. Then $\beta n\le m=|A'|\le n$.
+For each $s\in V$ at most $2\xi n$ ordered representations have first
+coordinate outside $A'$ by the residual and inactive-piece bounds.
+By symmetry the same holds for the second coordinate. Hence at least
+$(\delta-4\xi)n=\delta n/2$ representations survive inside $A'$.
+
+Whenever $i,j$ occur together in the index set of a surviving sum,
+$H=(S_i\cap S_j)-(S_i\cap S_j)$ has size $>n/L^{4a+12}$. Thus
 \[
- |Z-X_j|\le |Z-H|\,|H-X_j|/|H|
+ |X_i-X_j|\le |X_i-H|\,|H-X_j|/|H|
 \]
-is at most $n$ times a polylogarithmic factor, using $H\subset S_i-S_i$
-and $H\subset S_j-S_j$ respectively. Covering by translates of
-$X_j-X_j$ puts both $X$ and $V$ in polylogarithmically many such
-translates. Therefore $A'$ lies in polylogarithmically many translates
-of $2(X_j-X_j)$, and $|2A'-2A'|$ is at most $n$ times a polylogarithmic
-factor. Only bounded orders of growth have been used.
+is at most $n$ times a polylogarithmic factor by the individual growth
+bounds. Fix $j\in I_p$. For $h\in J$ choose $s\in V$ with $h\in I_s$
+and choose $i\in I_s\cap I_p$. Apply the preceding estimate to
+$(h,i)$ via $s$ and $(i,j)$ via $p$. Then
+\[
+ |X_h-X_j|\le |X_h-X_i|\,|X_i-X_j|/|X_i|
+\]
+has the same type of bound since $|X_i|\ge n/L^a$. Hence $A'$ is
+covered by polylogarithmically many translates of $X_j-X_j$.
+In particular $|2A'-2A'|$ is at most $n$ times a polylogarithmic
+factor. The two applications use a bounded number of growth estimates
+regardless of the number of pieces.
 
 \subsection*{The integer model}
 Put $M=10|2A'-2A'|$. For uniform $\alpha\in\T$ each nonzero
@@ -411,14 +424,14 @@ choice of $\alpha$. This also implies injectivity by adding a common
 summand. Each original sum gives at most four image sums, by the
 two possibilities for the fractional-part carry and the two for
 the floor carry. Thus each $s\in V$ has an image sum with at least
-$\delta^3m/128$ representations. The model $f(A')$ lies in
+$\delta m/8$ representations. The model $f(A')$ lies in
 $[0,m(\log m)^B]$ for an absolute $B$ and large $n$ depending on
-$\delta$. A solution there at fixed threshold $\delta^3/128$ pulls
+$\delta$. A solution there at fixed threshold $\delta/8$ pulls
 back to cover $V$. Taking the union over pivots and adding the sparse
 repairs proves the reduction.
 
 \section{Localization in a short interval}\label{fourier}
-Relabel the short model as $A\subset[0,m]$ with $|A|=n$,
+Relabel the short model as $A\subseteq[0,m]$ with $|A|=n$,
 $n-1\le m\le nL^B$, $L=\log n$, and relabel its fixed threshold
 as $\delta$. Work on $G=\Z/(20(m+1))\Z$ of order $N$. Targets and
 their differences embed without collisions. Write $u=1_A$,
@@ -426,7 +439,7 @@ $R_sh(x)=h(s-x)$, $\tau_dh(x)=h(x-d)$, with counting norms.
 We will obtain \eqref{linear}--\eqref{merge} outside a cheap exceptional
 family. Fix
 \[
- e=\delta^2/1000,\qquad \kappa=e^2/1000,\qquad b=2B+14.
+ e=\delta/100,\qquad \kappa=e^2/1000,\qquad b=2B+14.
 \]
 
 \subsection*{A spectral decomposition}
@@ -474,13 +487,13 @@ cube into $\lceil1/q\rceil^k$ equal boxes and take differences from
 a most populated box. Put $t=e/(1000k)$ and $h=t/\lceil L\rceil$.
 Some $s_0=t+ih$, $0\le i<\lceil L\rceil$, satisfies
 \[
- |B(s_0+h)|\le(1+e/2)|B(s_0)|.
+ |B(s_0+h)|\le(1+e^2/2)|B(s_0)|.
 \]
 Otherwise multiplying the successive ratios contradicts
 $\log(N/|B(t)|)=O_{\delta,B}((\log L)^2)=o(L)$.
 Put $P$ equal to averaging on $B(s_0)$, now using $P$ for an
 operator. For every $y\in B(h)$ the symmetric difference under
-translation by $y$ has size at most $e|B(s_0)|$.
+translation by $y$ has size at most $e^2|B(s_0)|$.
 Likewise put $h'=h/(2\lceil L\rceil)$ and choose
 $q=h/2+ih'$, $0\le i<\lceil L\rceil$, with $|B(q+h')|\le2|B(q)|$,
 by the same argument. Set $Q=B(q)$ and $W=B(h')$. Both sizes
@@ -536,7 +549,7 @@ tests, each with its own exceptional cover.
 Set $h_0=P^2u$, $\tau=\delta^2/64$, $C=\{x\in A:h_0(x)\ge\tau\}$.
 Then $0\le h_0\le1$, $\sum h_0=n$, and for $y\in Q$,
 \[
- \|\tau_y h_0-h_0\|_\infty\le e,\qquad
+ \|\tau_y h_0-h_0\|_\infty\le e^2,\qquad
  \|\tau_y h_0-h_0\|_2\le e\sqrt n
 \]
 by the translated kernel bound applied to $Pu$. Put
@@ -561,69 +574,73 @@ proving Theorem~\ref{main}. \hfill$\square$
 \section{A uniform polynomial estimate}\label{uniform}
 \begin{theorem}
 There is an absolute $C$ such that in Theorem~\ref{main} one may take
-$C_\delta=C\delta^{-51}$ simultaneously for all $0<\delta<1$.
+$C_\delta=C\delta^{-5}$ simultaneously for all $0<\delta<1$.
 \end{theorem}
 \begin{proof}
 In this section all implicit constants are absolute. It suffices to
 consider $n$ exceeding an absolute constant. Write $L=\log n$.
-If $\delta<L^{-1/100}$, sample at rate
+If $\delta<L^{-1/9}$, sample at rate
 $p=\min(1,\sqrt{12L/(\delta n)})$. If $p<1$, each target has at
 least $\delta n/2$ disjoint unordered representations, each selected
 with probability at least $p^2$, even with a diagonal pair.
 The expected number missed is at most $n^2 e^{-6L}$.
 Repair individually. The cost in expectation, also when $p=1$,
-is $O(\sqrt{nL/\delta})=O(\delta^{-51}\sqrt n)$.
+is $O(\sqrt{nL/\delta})=O(\delta^{-5}\sqrt n)$.
 
-Assume $\delta\ge L^{-1/100}$. We detail the uniformity of the preceding
-proof. In Section~\ref{short} the energy and growth arguments have
-absolute exponents. The sparse repairs have $\rho\ge\delta/4$.
-Their number of rounds is $O(\rho^{-2}L)$, the number of anchors
-per round is $O(\rho^{-2}L)$ and both list lengths are $O(\rho^{-2}t)$.
-The lower-tail estimates are uniform since $\rho^2t\gg L$ with
-ratio tending to infinity, and $|S|\le nL^{1/100}$. Hence the bound
-in \eqref{sparse} has a factor at most $O(\delta^{-6})$. The cutoff
-$4a+12$ absorbs the number of pair deletions as before. The bound
-$O(\delta^{-2}n/L^8)\le n/L^7$ for residual differences still holds.
-All covers by translates in the grouping argument use at most
-$1/(\xi |X_i|/n)\le 4L^{a+1/100}$ translates for each $S_i$ at
-the first step. Later products and sums of these counts have absolute
-polylogarithmic exponents, since there are at most $L^a$ pieces and
-all signed sums used have bounded order. As $m\ge\delta n/2$,
-$\log m\ge L/2$. Thus the interval exponent $B$ can be chosen
-absolutely and the $O(\delta^{-2})$ models have threshold
-$\delta^3/128\ge(\log m)^{-1/25}$ for all sufficiently large $n$.
+Assume $\delta\ge L^{-1/9}$. In Section~\ref{short} the energy and
+growth arguments have absolute exponents. The sparse repairs have
+$\rho\ge\delta/8$. Their number of rounds is $O(\rho^{-2}L)$,
+the number of anchors per round is $O(\rho^{-2}L)$ and both list
+lengths are $O(\rho^{-2}t)$. The lower-tail estimates are uniform
+since $\rho^2t/L$ tends to infinity and $|S|\le nL^{1/9}$. Hence
+\eqref{sparse} has a factor at most $O(\delta^{-6})$. The residual
+differences number $O(\delta^{-2}n/L^8)\le n/L^7$. With $b=7$
+the cost is $O(\delta^{-6}\sqrt n/L)=O(\delta^{-5}\sqrt n)$.
+For the pair deletions $L^{2a}$ times the bound with $b=4a+12$
+also fits this budget. Each $S_i$ uses at most $8L^{a+1/9}$ translates
+at the first step. Later products and sums have absolute polylogarithmic
+exponents since there are at most $L^a$ pieces and all growth estimates
+have bounded order. As $m\ge\delta n/2$, $\log m\ge L/2$. Thus the
+interval exponent $B$ can be chosen absolutely and the at most
+$2/\delta$ models have threshold $\delta/8\ge(\log m)^{-2/17}$
+for all sufficiently large $n$, since $1/9<2/17$.
 
-Now use $n,L$ for a model and its logarithm, and write $\Delta$
-for its threshold, so $\Delta\ge L^{-1/25}$. In Section~\ref{fourier}
-$e^{-1}=O(\Delta^{-2})$ where $e$ denotes the tolerance, and
-$\kappa^{-1}=O(\Delta^{-4})$. There are at most $2/\kappa$ spectral
-steps, each contributing $O(\kappa^{-2}\log L)$ generators. Hence
-$k=O(L^{12/25}\log L)$. All radii in that construction are at least
-an inverse fixed power of $L$, so the log size losses are now
-$O(L^{12/25}(\log L)^2)=o(eL)$. This suffices for both ratio arguments
-and for the $n^{0.99}$ lower bounds. The independence bound
-$I=O(\Delta^{-4})$ still gives $t_0/I$ growing faster than $L$.
-There are $O(IL)$ rounds and $O(\Delta^{-1} L^{B+1})$ anchors per
-round. The list lengths are
-$O(t_0+1+I|E|L/t_0)$, so even bounding the entire last expression
-by $O(I t_0)$ costs at most $O(\Delta^{-9}\sqrt n)$ overall.
+Use $n,L$ for a model and its logarithm, and write $\Delta$
+for its threshold, so $\Delta\ge L^{-2/17}$. In Section~\ref{fourier}
+the tolerance is $e=\Delta/100$ and $\kappa^{-1}=O(\Delta^{-2})$.
+There are at most $2/\kappa$ spectral steps, each contributing
+$O(\kappa^{-2}\log L)$ generators. Hence $k=O(L^{12/17}\log L)$.
+All radii in that construction are at least an inverse fixed power
+of $L$, so the log size losses are now
+$O(L^{12/17}(\log L)^2)=o(e^2L)$ since $e^2L\ge L^{13/17}/10^4$.
+This suffices for both ratio arguments and the $n^{0.99}$ lower bounds.
+The independence bound $I=O(\Delta^{-2})$ gives $t_0/I$ growing
+faster than $L$. There are $O(IL)$ rounds and $O(\Delta^{-1} L^{B+1})$
+anchors per round. The list lengths are $O(t_0+1+I|E|L/t_0)=O(I t_0)$,
+so these repairs cost $O(\Delta^{-5}\sqrt n/L^2)=O(\Delta^{-3}\sqrt n)$.
 
-In Lemma~\ref{local} take $K=128/\Delta^2$ and $\eta=\Delta/2$.
-Then $\lambda^{-1}=O(\Delta^{-4})$, $b=O(\log(2/\Delta))$ in the
-tree construction, $c^{-1}=O(\Delta^{-5})$ and
-$\gamma^{-1}=O(\Delta^{-6})$. Thus $cL$ and $\gamma L$ grow at
-least as positive powers of $L$. In particular $D\le\log_2 L$,
-$H\le L$, and the size budget and frequency bounds hold uniformly.
-For clarity, the forbidden count has logarithm $O(L^{3/4}\log L)$,
-the log cost of a single frequency conditioning is $O(\sqrt L\log L)$,
-and $N\le Kn$ in the merger estimate with $K=O(L^{2/25})$.
+In Lemma~\ref{local} take $K=128/\Delta^2$ and $\eta=\Delta/2$,
+retaining the stronger bound $|S-Q|\le2n/\Delta$. Put $z=\log(2/\Delta)$.
+Then $\lambda^{-1}=O(\Delta^{-4})$, $b=O(z)$ in the tree construction,
+$P_0=O(\Delta^{-4}z)$, $c^{-1}=O(\Delta^{-4}z^2)$ and
+$\gamma^{-1}=O(\Delta^{-1}z)$. Thus $cL$ and $\gamma L$ grow at
+least as positive powers of $L$. We have $D\le\log_2 L$, $H\le L$,
+and the size and frequency bounds hold uniformly. Indeed the forbidden
+count has logarithm $O(L^{3/4}\log L)$, the log cost of a single
+frequency conditioning is $O(\sqrt L\log L)$, and $N\le Kn$ in the
+merger estimate with $K=O(L^{4/17})$. The desired first side length
+before rounding to a multiple of $H$ is
+$\eta^{3/2}\exp(L/(2d))(1+o(1))$, still much larger than $H$.
 The bound \eqref{miss} is still at most $n^{-\gamma}$ eventually.
-The first and second lists cost respectively $O(\Delta^{-4}\sqrt n)$
-and $O(\Delta^{-8}\sqrt n)$ in expectation per round. Repetition and
-final repair give $O(\Delta^{-14}\sqrt n)$ in a model. Restoring the
-original notation, combining $O(\delta^{-2})$ models
-therefore costs $O(\delta^{-44}\sqrt n)$ together with all repairs.
-This is within the claimed bound.
+
+As $M$ is of order $\Delta^{3/2}\sqrt n$, the first list costs
+$O(P_0 M)=O(\Delta^{-5/2}z\sqrt n)$ and the second costs
+$O(n/(\Delta M))=O(\Delta^{-5/2}\sqrt n)$ in expectation per round.
+Repetition and final repair give $O(\Delta^{-7/2}z^2\sqrt n)$ in a
+model. Restoring the original notation, combining at most $2/\delta$
+models costs $O(\delta^{-9/2}\log^2(16/\delta)\sqrt n)$.
+Since $\delta^{1/2}\log^2(16/\delta)$ is bounded, this and the
+initial repairs give the asserted estimate.
 \end{proof}
 
 \section*{Scope and sources}
@@ -631,9 +648,9 @@ The proof applies at every fixed positive threshold, so it implies
 $\mathrm{PSCC}(\delta_0)\Rightarrow\mathrm{PSCC}(c\delta_0)$
 for every fixed $0<c<1$ by proving the consequent directly.
 No oracle for compression at a larger threshold is required.
-Constants can be large. In particular the second list has a factor
-$\lambda^{-2}$, and the number of rounds
-depends on $\eta$ and $K$.
+Constants can be large. In particular the length of the initial pattern
+and the number of rounds
+depend on $\eta$ and $K$.
 
 This draft develops the short-model reduction and random patterns
 from the project notes \cite{project}. The growth proof follows the
