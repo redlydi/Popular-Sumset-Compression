@@ -15,3 +15,9 @@ import PSCC
 #print axioms PSCC.pullback
 #print axioms PSCC.tested_localization
 #print axioms PSCC.small_threshold_budget
+#print axioms PSCC.floor_pair
+#print axioms PSCC.four_images
+#print axioms PSCC.model_transfer
+#print axioms PSCC.prune_mass
+#print axioms PSCC.select_fibre
+#print axioms PSCC.bad_difference_bound

@@ -300,4 +300,147 @@ theorem small_threshold_budget (δ L : ℝ) (hd : 0 < δ)
     _ ≤ 1 * δ := mul_le_mul_of_nonneg_right h hd.le
     _ = δ := one_mul _
 
+noncomputable def model (α : ℝ) (M x : ℤ) := ⌊(M:ℝ) * Int.fract (α * x)⌋
+
+theorem floor_pair (a b : ℝ) :
+    ⌊a⌋ + ⌊b⌋ = ⌊a+b⌋ ∨ ⌊a⌋ + ⌊b⌋ = ⌊a+b⌋ - 1 := by
+  have h : ((⌊a+b⌋:ℤ):ℝ) - 2 < (⌊a⌋:ℝ) + ⌊b⌋ := by
+    linarith [Int.floor_le (a+b), Int.lt_floor_add_one a, Int.lt_floor_add_one b]
+  have g : (⌊a⌋:ℝ) + ⌊b⌋ < (⌊a+b⌋:ℝ) + 1 := by
+    linarith [Int.floor_le a, Int.floor_le b, Int.lt_floor_add_one (a+b)]
+  have h' : ⌊a+b⌋ - 2 < ⌊a⌋ + ⌊b⌋ := by exact_mod_cast h
+  have g' : ⌊a⌋ + ⌊b⌋ < ⌊a+b⌋ + 1 := by exact_mod_cast g
+  omega
+
+theorem four_images (α : ℝ) (M s : ℤ) :
+    ∃ U : Family, U.card ≤ 4 ∧ ∀ x : ℤ,
+      model α M x + model α M (s-x) ∈ U := by
+  let v := model α M s
+  refine ⟨{v,v-1,v+M,v+M-1}, ?_, ?_⟩
+  · exact (card_insert_le _ _).trans (Nat.succ_le_succ ((card_insert_le _ _).trans
+      (Nat.succ_le_succ card_le_two)))
+  intro x
+  let a := α * (x:ℝ)
+  let b := α * ((s-x:ℤ):ℝ)
+  have he : a+b = α*s := by unfold a b; push_cast; ring
+  have hp := floor_pair ((M:ℝ)*Int.fract a) ((M:ℝ)*Int.fract b)
+  rw [← mul_add] at hp
+  have hv : ⌊(M:ℝ)*Int.fract (a+b)⌋ = v := by rw [he]; rfl
+  change ⌊(M:ℝ)*Int.fract a⌋ + ⌊(M:ℝ)*Int.fract b⌋ ∈ _
+  simp only [mem_insert, mem_singleton]
+  rcases floor_pair a b with h | h
+  · have hf : Int.fract a + Int.fract b = Int.fract (a+b) := by
+      unfold Int.fract
+      have hh := congrArg (fun z : ℤ => (z:ℝ)) h
+      push_cast at hh
+      linarith
+    rw [hf,hv] at hp
+    omega
+  · have hf : Int.fract a + Int.fract b = Int.fract (a+b) + 1 := by
+      unfold Int.fract
+      have hh := congrArg (fun z : ℤ => (z:ℝ)) h
+      push_cast at hh
+      linarith
+    rw [hf,mul_add,mul_one, Int.floor_add_intCast,hv] at hp
+    omega
+
+theorem model_transfer (A X : Family) (s M : ℤ) (δ α : ℝ)
+    (hA : A.Nonempty) (hd : 0 < δ) (hX : X ⊆ A)
+    (hf : Set.InjOn (model α M) ↑X)
+    (hs : δ * A.card ≤ ((partners A s).card : ℝ))
+    (loss : ((partners A s \ X).card : ℝ) ≤ δ * A.card / 4) :
+    ∃ x ∈ partners X s, δ / 8 * (X.image (model α M)).card ≤
+      ((partners (X.image (model α M)) (model α M x + model α M (s-x))).card : ℝ) := by
+  obtain ⟨U,hU,h⟩ := four_images α M s
+  let V := (partners X s).image fun x => model α M x + model α M (s-x)
+  have sub : V ⊆ U := by
+    intro b hb
+    obtain ⟨x,_,rfl⟩ := mem_image.mp hb
+    exact h x
+  obtain ⟨b,hb,hp⟩ := threshold_eighth A X V s (model α M) δ hA hd hX hf hs loss
+    ((card_le_card sub).trans hU) (fun x hx => mem_image.mpr ⟨x,hx,rfl⟩)
+  obtain ⟨x,hx,rfl⟩ := mem_image.mp hb
+  exact ⟨x,hx,hp⟩
+
+-- Symmetric exchange of incidence counts; the mass of thin fibres is small.
+theorem prune_mass (C Z D : Family) (r : ℝ)
+    (hd : ∀ c ∈ C, ∀ z ∈ Z, c-z ∈ D) :
+    (∑ z ∈ Z, ∑ c ∈ C, if ((placements C Z (c-z)).card : ℝ) < r then (1:ℝ) else 0)
+      ≤ D.card * max 0 r := by
+  let L := D.filter (fun d => ((placements C Z d).card : ℝ) < r)
+  calc
+    _ ≤ ∑ z ∈ Z, ∑ d ∈ L, if d+z ∈ C then (1:ℝ) else 0 := by
+      apply sum_le_sum
+      intro z hz
+      rw [sum_boole, sum_boole]
+      apply Nat.cast_le.mpr
+      refine card_le_card_of_injOn (fun c => c-z) ?_ ?_
+      · intro c hc
+        obtain ⟨hc,hr⟩ := mem_filter.mp hc
+        exact mem_filter.mpr ⟨mem_filter.mpr ⟨hd c hc z hz,hr⟩,by simpa⟩
+      · intro c _ c' _ he
+        dsimp at he
+        omega
+    _ ≤ _ := by
+      rw [sum_comm]
+      calc
+        _ ≤ ∑ _d ∈ L, max 0 r := by
+          apply sum_le_sum
+          intro d hd'
+          rw [sum_boole]
+          exact le_trans (mem_filter.mp hd').2.le (le_max_right _ _)
+        _ ≤ _ := by
+          rw [sum_const,nsmul_eq_mul]
+          exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (card_filter_le _ _)) (le_max_left _ _)
+
+-- Exact weighted selection. Weight = feasible fibre size, cost = failed incidences.
+theorem select_fibre {ι : Type} (P : Finset ι) (w cost : ι → ℝ)
+    (m b : ℝ) (hc : ∀ i ∈ P, 0 ≤ cost i)
+    (hm : 0 ≤ m) (hb : 0 ≤ b) (total : 0 < ∑ i ∈ P, w i)
+    (small : P.card*m ≤ (∑ i ∈ P, w i)/4)
+    (avg : (∑ i ∈ P, cost i) ≤ b*(∑ i ∈ P, w i)) :
+    ∃ i ∈ P, m ≤ w i ∧ cost i ≤ 4*b*w i := by
+  by_cases h : b = 0
+  · have zero : ∀ i ∈ P, cost i ≤ 0 := by
+      intro i hi
+      have := (single_le_sum hc hi).trans avg
+      simpa [h] using this
+    by_contra! nope
+    have hl : (∑ i ∈ P, w i) ≤ ∑ _i ∈ P, m := by
+      apply sum_le_sum
+      intro i hi
+      by_contra! ht
+      have := nope i hi ht.le
+      rw [h] at this
+      linarith [zero i hi]
+    rw [sum_const,nsmul_eq_mul] at hl
+    linarith
+  have hp := lt_of_le_of_ne hb (Ne.symm h)
+  by_contra! nope
+  have hl : (∑ i ∈ P, 4*b*w i) ≤ ∑ i ∈ P, (4*b*m + cost i) := by
+    apply sum_le_sum
+    intro i hi
+    rcases le_total m (w i) with hmi | him
+    · exact (nope i hi hmi).le.trans (le_add_of_nonneg_left (mul_nonneg (mul_nonneg (by norm_num) hb) hm))
+    · exact (mul_le_mul_of_nonneg_left him (by exact mul_nonneg (by norm_num) hb)).trans (le_add_of_nonneg_right (hc i hi))
+  rw [← mul_sum,sum_add_distrib,sum_const,nsmul_eq_mul] at hl
+  linarith [mul_le_mul_of_nonneg_left small hb,mul_pos hp total]
+
+-- The conclusion of the pruned-fibre argument, retaining the original Z.
+theorem bad_difference_bound (C A Z Y : Family) (n t r B : ℝ)
+    (hn : 0 < n) (ht : 0 < t) (hz : Z.Nonempty) (hc : (C.card : ℝ) ≤ n)
+    (good : ∀ y ∈ Y, ∃ s z : ℤ, ∃ G : Family, s-z = y ∧
+      2*t*n*Z.card ≤ G.card*r ∧
+      ∀ c ∈ G, s-c ∈ A ∧ r ≤ ((placements C Z (c-z)).card : ℝ))
+    (inc : (∑ v ∈ Z, ∑ y ∈ Y, if t*n ≤ reps C A (y+v) then (1:ℝ) else 0) ≤ B*Z.card) :
+    (Y.card : ℝ) ≤ B/t := by
+  have h := failure_mass C A Z Y n t hn ht.le hc (by
+    intro y hy
+    obtain ⟨s,z,G,rfl,hg,hw⟩ := good y hy
+    exact hg.trans (transport C A Z G s z r hw))
+  apply (le_div_iff₀ ht).mpr
+  apply le_of_mul_le_mul_right _ (show (0:ℝ) < Z.card by exact_mod_cast card_pos.mpr hz)
+  rw [mul_assoc]
+  exact h.trans inc
+
 end PSCC
