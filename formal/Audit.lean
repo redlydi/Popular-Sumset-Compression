@@ -1,6 +1,7 @@
 import PSCCPatterns
 import PSCCShort
 import PSCCSpectral
+import PSCCMerge
 #print axioms PSCC.uniform_implies_fixed
 #print axioms PSCC.ordered_count
 #print axioms PSCC.transport
@@ -42,3 +43,18 @@ import PSCCSpectral
 #print axioms PSCC.model_mem_range
 #print axioms PSCC.exists_avoiding_finset_family
 #print axioms PSCC.spectral_independent_bound
+#print axioms PSCC.merge_sum_eq_energy
+#print axioms PSCC.merger_cauchy
+#print axioms PSCC.treeCentre_root
+#print axioms PSCC.treeCentre_step
+#print axioms PSCC.treeCentre_mem
+#print axioms PSCC.treeCentre_mem_pruned
+#print axioms PSCC.levelCentres_card
+#print axioms PSCC.treeCentre_mem_levelCentres
+#print axioms PSCC.merger_forbidden_pair_count
+#print axioms PSCC.merger_nonforbidden_pair
+#print axioms PSCC.select_merger_offset
+#print axioms PSCC.finite_forbidden_offsets
+#print axioms PSCC.merge_independent_step
+#print axioms PSCC.binary_weighted_sum
+#print axioms PSCC.binary_budget

@@ -1,5 +1,5 @@
 name = "pscc"
-defaultTargets = ["PSCC", "PSCCPatterns", "PSCCShort", "PSCCSpectral"]
+defaultTargets = ["PSCC", "PSCCPatterns", "PSCCShort", "PSCCSpectral", "PSCCMerge"]
 
 [[require]]
 name = "mathlib"
@@ -17,3 +17,6 @@ name = "PSCCShort"
 
 [[lean_lib]]
 name = "PSCCSpectral"
+
+[[lean_lib]]
+name = "PSCCMerge"
