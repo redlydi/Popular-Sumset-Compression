@@ -1,4 +1,6 @@
-import PSCC
+import PSCCPatterns
+import PSCCShort
+import PSCCSpectral
 #print axioms PSCC.uniform_implies_fixed
 #print axioms PSCC.ordered_count
 #print axioms PSCC.transport
@@ -25,3 +27,18 @@ import PSCC
 #print axioms PSCC.bad_tuple_count
 #print axioms PSCC.posterior_count
 #print axioms PSCC.select_pattern
+#print axioms PSCC.prune_centres
+#print axioms PSCC.thick_representations
+#print axioms PSCC.failed_incidence_le_cost
+#print axioms PSCC.pruned_failure_bound
+#print axioms PSCC.select_pruned_pattern
+#print axioms PSCC.sum_reps_le
+#print axioms PSCC.missing_add_reps
+#print axioms PSCC.missing_pow_le
+#print axioms PSCC.paper_pattern_lemma
+#print axioms PSCC.model_no_false_sums
+#print axioms PSCC.model_injOn_of_separation
+#print axioms PSCC.model_pullback_card
+#print axioms PSCC.model_mem_range
+#print axioms PSCC.exists_avoiding_finset_family
+#print axioms PSCC.spectral_independent_bound
