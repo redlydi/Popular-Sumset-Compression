@@ -54,9 +54,12 @@ of V; we allow overflow beyond Q.
 
 For fixed z, at most
 
-    ∏ ((2l_i+1)/b_i + 2) ≤ exp(1) |Q|/M
+    ∏ ((2l_i+1+2(b_i−1))/b_i) ≤ exp(1) |Q|/M
 
-boxes meet the coordinate box Q. For a fixed such box with at least
+boxes meet the coordinate box Q. Indeed the union on each axis
+extends past the interval by at most b_i−1 sites at each end, zero
+when b_i=1. Each relative inflation is at most 1+1/(10r).
+For a fixed such box with at least
 one candidate s in S, the intersection of all candidate sets s−Q
 contains ≥|Q|/2 origins: in coordinates the span per axis is at most
 b_i−1≤l_i/(10r), so intersection lengths are ≥2l_i+1−(b_i−1).
