@@ -1,3 +1,8 @@
+import PSCCBohrPhase
+import PSCCBohrPigeon
+import PSCCBohrAverage
+import PSCCBohrMultiplier
+import PSCCGraphTest
 import PSCCCharacterMoment
 import PSCCBohr
 import PSCCShortHaar
@@ -218,3 +223,36 @@ import PSCCMerge
 #print axioms PSCC.zmod_large_spectrum_span
 #print axioms PSCC.nested_card_ratio
 #print axioms PSCC.bohr_symmetric_difference
+#print axioms PSCC.mem_phaseBohr
+#print axioms PSCC.phaseBohr_mono
+#print axioms PSCC.phaseBohr_add
+#print axioms PSCC.phaseBohr_neg
+#print axioms PSCC.phaseBohr_zero
+#print axioms PSCC.phaseBohr_find_slow_growth
+#print axioms PSCC.signed_span_phase_norm
+#print axioms PSCC.large_finite_fibre
+#print axioms PSCC.phase_grid_difference_witnesses
+#print axioms PSCC.same_floor_phase_close
+#print axioms PSCC.bohr_phase_box_lower
+#print axioms PSCC.bohr_torus_box_lower
+#print axioms PSCC.phaseBohr_card_lower
+#print axioms PSCC.bohrAverage_bounds
+#print axioms PSCC.bohrAverage_shift
+#print axioms PSCC.bohrAverage_shift_bound
+#print axioms PSCC.finite_level_card_le
+#print axioms PSCC.smoothed_difference_card
+#print axioms PSCC.finiteCorrelation_mass
+#print axioms PSCC.target_correlation_card
+#print axioms PSCC.bohrAverage_reflect
+#print axioms PSCC.bohrAverage_selfAdjoint
+#print axioms PSCC.bohrAverage_mass
+#print axioms PSCC.bohrAverage_l2_contraction
+#print axioms PSCC.bohrAverage_monotone
+#print axioms PSCC.discarded_smoothed_indicator
+#print axioms PSCC.bohrAverage_shift_l2
+#print axioms PSCC.bohr_character_eigen
+#print axioms PSCC.bohr_multiplier_close
+#print axioms PSCC.graph_signed_sum_bound
+#print axioms PSCC.graph_reflected_corr
+#print axioms PSCC.graph_dot_sq_le
+#print axioms PSCC.graph_exceptional_independent_bound

@@ -13,7 +13,7 @@ Reference: research draft `research/proofs/pscc-III.tex` at
 | §3, common partner list | `torus_placement_base_window`, `torusBaseBox_volume_bound`, `window_measure_growth`, `shared_window_cover`, `shared_second_list_budget` | Assemble geometry, first-list cardinality, second-list expectation, repetition and final repairs into the local lemma. |
 | §3, independent biases and repetition | `haar_bias_block_independence`, `haar_bias_expected_count`, `repeat_pushforward_cover_and_repair`, `repeat_cover_log_budget` | Instantiate on the actual measurable candidate-list experiment; bound the per-target failure and cost before repetition. |
 | §4, short model | `short_model_exists`, `short_group_lift`, `weighted_pivot_packing`, `sparse_repair_dense_rows` | Sparse repairs, energy extraction and the remaining growth/grouping estimates. |
-| §5, Fourier localization | `spectral_decomposition_symmetric`, `dissociated_signed_span`, `zmod_large_spectrum_span`, `tested_localization` | Bohr sets and smoothing, and exceptional covers. |
+| §5, Fourier localization | `spectral_decomposition_symmetric`, `zmod_large_spectrum_span`, `phaseBohr_card_lower`, `phaseBohr_find_slow_growth`, `bohrAverage_shift_l2`, `graph_exceptional_independent_bound` | Instantiate on the actual finite Fourier projection, choose both Bohr radii with the quantitative slack, and produce the exceptional covers. |
 | §6, uniform exponent | `small_threshold_budget` | Complete the small-threshold construction and uniform parameter ledger. |
 
 Run `lake build` and `lake env lean Audit.lean` in this directory.
