@@ -1,3 +1,6 @@
+import PSCCSecondMean
+import PSCCLocalTrial
+import PSCCTreeAsymptotic
 import PSCCRootMissIntegral
 import PSCCFixedAssembly
 import PSCCRootCount
@@ -409,3 +412,7 @@ import PSCCMerge
 #print axioms PSCC.section4_piece_parameters_400
 #print axioms PSCC.fixed_threshold_of_local_cover
 #print axioms PSCC.rootMiss_average_bound
+#print axioms PSCC.tree_forbidden_budget_eventually_n
+#print axioms PSCC.fixed_threshold_of_placement_trial
+#print axioms PSCC.placement_law_of_measurable_list
+#print axioms PSCC.sharedPartnerList_mean_bound
