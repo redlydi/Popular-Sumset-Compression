@@ -1,0 +1,52 @@
+[
+  {
+    "claim": "PSCC",
+    "status": "UNKNOWN",
+    "path": "reports/session.md"
+  },
+  {
+    "claim": "endpoint constants",
+    "status": "PROVEN",
+    "path": "proofs/bounds.md"
+  },
+  {
+    "claim": "random interior",
+    "status": "PROVEN",
+    "path": "proofs/random.md"
+  },
+  {
+    "claim": "bounded lift multiplicity",
+    "status": "PROVEN",
+    "path": "proofs/digits.md"
+  },
+  {
+    "claim": "power saving",
+    "status": "PROVEN",
+    "path": "proofs/reflections.md"
+  },
+  {
+    "claim": "linear anchor criterion application",
+    "status": "CONDITIONAL",
+    "path": "open-problems/bridge.md"
+  },
+  {
+    "claim": "unconditional heavy lift",
+    "status": "REFUTED",
+    "path": "counterexamples/carries.md"
+  },
+  {
+    "claim": "proper coloring suffices",
+    "status": "REFUTED",
+    "path": "counterexamples/graph.md"
+  },
+  {
+    "claim": "finite tests",
+    "status": "COMPUTATIONALLY VERIFIED",
+    "path": "experiments/results.json"
+  },
+  {
+    "claim": "priority",
+    "status": "UNKNOWN",
+    "path": "literature/sources.md"
+  }
+]
