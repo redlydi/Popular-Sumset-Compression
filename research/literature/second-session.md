@@ -4,7 +4,7 @@ The following sources are used at theorem or method level.
 
 * [Reiher and Schoen, Note on the Theorem of Balog, Szemerédi, and
   Gowers](https://arxiv.org/abs/2308.10245). With energy ≥|R|³/K
-  and loss parameter 1/2 we use ≥|R|/(2√K) and difference growth
+  and loss parameter 1/4 (weakening 3/4 to 1/2) we use ≥|R|/(2√K) and difference growth
   O(K^4). This gives the explicit exponents in interval-reduction.md.
   The majority result needs only polynomial dependence.
 * [Petridis, New Proofs of Plünnecke-type Estimates](https://arxiv.org/abs/1101.3507).
