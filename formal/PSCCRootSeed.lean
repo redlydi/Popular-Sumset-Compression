@@ -1,3 +1,4 @@
+import PSCCCoordinate
 import PSCCRepair
 import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 
@@ -139,5 +140,44 @@ theorem rootChoice_measurable {Ω : Type*} [MeasurableSpace Ω]
   have H := rootCandidates_measurable X P hP
   exact (measurable_of_countable (fun z : RootSeed X × ↥X.powerset => rootChoice X z.1 z.2)).comp
     (measurable_snd.prodMk (H.comp measurable_fst))
+
+end PSCC
+namespace PSCC
+open Finset MeasureTheory
+
+/-- Count a missing root as a failure, even if the bad set is empty. -/
+noncomputable def rootMiss (X : Family) (seed : RootSeed X) (U : ↥X.powerset) (bad : Family) : ℝ :=
+  if rootChoice X seed U = none ∨ (rootChoice X seed U).any (· ∈ bad) then 1 else 0
+
+/-- Conditional miss bound for each realized candidate family. Under the
+    count threshold use a trivial bound; otherwise divide bad mass by q. -/
+theorem rootMiss_conditional_bound (X : Family) (U : ↥X.powerset) (bad : Family)
+    (q : ℝ) (q0 : 0 < q) :
+    (∑ seed, rootWeight X seed * rootMiss X seed U bad) ≤
+      (if (U.val.card:ℝ) < q then 1 else 0)+((U.val∩bad).card:ℝ)/q := by
+  classical
+  by_cases h : (U.val.card:ℝ) < q
+  · rw [if_pos h,← rootWeight_sum X]
+    -- Only the leading occurrence of 1 in the right-hand side is expanded.
+    have b : ∀ seed, rootMiss X seed U bad ≤ 1 := by intro seed; unfold rootMiss; split <;> norm_num
+    have H := sum_le_sum (s:= (univ : Finset (RootSeed X)))
+      (g:= fun seed => rootWeight X seed * 1)
+      (fun seed _ => mul_le_mul_of_nonneg_left (b seed) (rootWeight_nonneg X seed))
+    simp only [mul_one] at H
+    exact H.trans (le_add_of_nonneg_right (by positivity))
+  · have card0 : 0 < (U.val.card:ℝ) := q0.trans_le (le_of_not_gt h)
+    have hU : U.val.Nonempty := card_pos.mp (Nat.cast_pos.mp card0)
+    have vanish (seed : RootSeed X) (hh : seed U = none) : rootWeight X seed = 0 := by
+      unfold rootWeight
+      apply prod_eq_zero (mem_univ U)
+      simp [hh,hU,rootMarginal]
+    have eq (seed : RootSeed X) : rootWeight X seed * rootMiss X seed U bad =
+        rootWeight X seed * (if (rootChoice X seed U).any (· ∈ bad) then 1 else 0) := by
+      cases he : seed U with
+      | none => rw [vanish seed he]; simp
+      | some x => simp [rootMiss,rootChoice,he]
+    simp_rw [eq]
+    rw [rootWeight_choose_bad,if_neg h,zero_add]
+    exact div_le_div_of_nonneg_left (Nat.cast_nonneg _) q0 (le_of_not_gt h)
 
 end PSCC

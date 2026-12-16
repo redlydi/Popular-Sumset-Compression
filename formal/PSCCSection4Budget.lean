@@ -95,5 +95,38 @@ theorem section4_absorb_model_constant (n u δ d : ℝ) (B : ℕ)
       (mul_le_mul_of_nonneg_left large (pow_nonneg hM _)) hu.le
     _ = u*M^(B+1) := by rw [pow_succ]
 
+theorem section4_uniform_log_threshold (L δ : ℝ) (hL : 4 ≤ L)
+    (hδ : 0 < δ) (density : 1 ≤ δ^9 * L) :
+    -2*Real.log (δ/2) ≤ L := by
+  have hL0 : 0 < L := by linarith
+  have h := Real.log_le_log zero_lt_one density
+  rw [Real.log_one, Real.log_mul (pow_pos hδ _).ne' hL0.ne', Real.log_pow] at h
+  have hl := Real.log_le_sub_one_of_pos hL0
+  have h₂ := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)
+  rw [Real.log_div hδ.ne' (by norm_num : (2 : ℝ) ≠ 0)]
+  norm_num at h h₂
+  linarith
+
+theorem section4_uniform_absorption_threshold (L δ : ℝ) (B : ℕ)
+    (hL : 1 ≤ L) (hδ : 0 < δ) (density : 1 ≤ δ^9 * L)
+    (huge : (40*(2:ℝ)^B)^9 ≤ L) :
+    (20/δ)*(2:ℝ)^B ≤ L/2 := by
+  have hL0 : 0 < L := zero_lt_one.trans_le hL
+  have hL8 : L ≤ L^8 := by
+    simpa only [pow_one] using (pow_le_pow_right₀ hL (by decide : 1 ≤ (8:ℕ)))
+  have hp : (40*(2:ℝ)^B)^9 ≤ (L*δ)^9 := by
+    calc
+      _ ≤ L := huge
+      _ ≤ L^8 := hL8
+      _ ≤ L^8*(δ^9*L) := by
+        simpa only [mul_one] using mul_le_mul_of_nonneg_left density (pow_nonneg hL0.le _)
+      _ = _ := by ring
+  have hh : 40*(2:ℝ)^B ≤ L*δ :=
+    le_of_pow_le_pow_left₀ (by decide : (9:ℕ) ≠ 0) (mul_nonneg hL0.le hδ.le) hp
+  have he : (20/δ)*(2:ℝ)^B = (20*(2:ℝ)^B)/δ := by ring
+  rw [he]
+  apply (div_le_iff₀ hδ).mpr
+  linarith
+
 end PSCC
 

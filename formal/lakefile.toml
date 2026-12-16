@@ -1,5 +1,5 @@
 name = "pscc"
-defaultTargets = ["PSCC", "PSCCPatterns", "PSCCShort", "PSCCSpectral", "PSCCMerge", "PSCCAffine", "PSCCPlacement", "PSCCFourierTail", "PSCCCoordinate", "PSCCWindows", "PSCCAxes", "PSCCTent", "PSCCResonance", "PSCCFourierCoefficient", "PSCCAlignment", "PSCCBias", "PSCCRepair", "PSCCShortHaar", "PSCCSpectralPeel", "PSCCDissociation", "PSCCRiesz", "PSCCEnergy", "PSCCPivots", "PSCCCharacterMoment", "PSCCBohr", "PSCCBohrPhase", "PSCCBohrAverage", "PSCCBohrMultiplier", "PSCCBohrPigeon", "PSCCGraphTest", "PSCCDiscreteFourier", "PSCCBohrTest", "PSCCLocalization", "PSCCBohrRadii", "PSCCBohrSurvivors", "PSCCExceptionGraph", "PSCCExceptionAnchors", "PSCCSpectrumSpan", "PSCCFiniteHitting", "PSCCCyclicLocalization", "PSCCUnwrap", "PSCCManyHits", "PSCCGraphRound", "PSCCBohrEntropy", "PSCCIntegerLocalization", "PSCCShortLocalization", "PSCCBSGWalks", "PSCCRootSeed", "PSCCFirstList", "PSCCGraphCost", "PSCCGraphAsymptotic", "PSCCSection5", "PSCCPieceGrowth", "PSCCActiveGrouping", "PSCCSparseSection4", "PSCCGrid", "PSCCPivotGrowth", "PSCCAxesConcrete", "PSCCModelLift", "PSCCPivotGrowthOriginal", "PSCCBernoulli", "PSCCPairRepair", "PSCCPivotLift", "PSCCTreeBuild", "PSCCSection4Cleanup", "PSCCSection4Budget"]
+defaultTargets = ["PSCC", "PSCCPatterns", "PSCCShort", "PSCCSpectral", "PSCCMerge", "PSCCAffine", "PSCCPlacement", "PSCCFourierTail", "PSCCCoordinate", "PSCCWindows", "PSCCAxes", "PSCCTent", "PSCCResonance", "PSCCFourierCoefficient", "PSCCAlignment", "PSCCBias", "PSCCRepair", "PSCCShortHaar", "PSCCSpectralPeel", "PSCCDissociation", "PSCCRiesz", "PSCCEnergy", "PSCCPivots", "PSCCCharacterMoment", "PSCCBohr", "PSCCBohrPhase", "PSCCBohrAverage", "PSCCBohrMultiplier", "PSCCBohrPigeon", "PSCCGraphTest", "PSCCDiscreteFourier", "PSCCBohrTest", "PSCCLocalization", "PSCCBohrRadii", "PSCCBohrSurvivors", "PSCCExceptionGraph", "PSCCExceptionAnchors", "PSCCSpectrumSpan", "PSCCFiniteHitting", "PSCCCyclicLocalization", "PSCCUnwrap", "PSCCManyHits", "PSCCGraphRound", "PSCCBohrEntropy", "PSCCIntegerLocalization", "PSCCShortLocalization", "PSCCBSGWalks", "PSCCRootSeed", "PSCCFirstList", "PSCCGraphCost", "PSCCGraphAsymptotic", "PSCCSection5", "PSCCPieceGrowth", "PSCCActiveGrouping", "PSCCSparseSection4", "PSCCGrid", "PSCCPivotGrowth", "PSCCAxesConcrete", "PSCCModelLift", "PSCCPivotGrowthOriginal", "PSCCBernoulli", "PSCCPairRepair", "PSCCPivotLift", "PSCCTreeBuild", "PSCCSection4Cleanup", "PSCCSection4Budget", "PSCCPieceParameters", "PSCCTreeBudget", "PSCCSecondList", "PSCCRootCount", "PSCCFixedAssembly", "PSCCRootMissIntegral"]
 
 [[require]]
 name = "mathlib"
@@ -203,3 +203,21 @@ name = "PSCCSection4Cleanup"
 
 [[lean_lib]]
 name = "PSCCSection4Budget"
+
+[[lean_lib]]
+name = "PSCCPieceParameters"
+
+[[lean_lib]]
+name = "PSCCTreeBudget"
+
+[[lean_lib]]
+name = "PSCCSecondList"
+
+[[lean_lib]]
+name = "PSCCRootCount"
+
+[[lean_lib]]
+name = "PSCCFixedAssembly"
+
+[[lean_lib]]
+name = "PSCCRootMissIntegral"
