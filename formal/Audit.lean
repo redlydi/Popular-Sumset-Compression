@@ -1,3 +1,12 @@
+import PSCCManyHits
+import PSCCUnwrap
+import PSCCCyclicLocalization
+import PSCCFiniteHitting
+import PSCCSpectrumSpan
+import PSCCExceptionAnchors
+import PSCCExceptionGraph
+import PSCCBohrSurvivors
+import PSCCBohrRadii
 import PSCCLocalization
 import PSCCDiscreteFourier
 import PSCCBohrPhase
@@ -301,3 +310,20 @@ import PSCCMerge
 #print axioms PSCC.real_bohrReject_spectral_norm
 #print axioms PSCC.cyclic_bohr_test_independence
 #print axioms PSCC.phaseBohr_find_slow_growth_log
+#print axioms PSCC.phaseBohr_three_radii
+#print axioms PSCC.bohr_test_survivor_localization
+#print axioms PSCC.graph_high_degree_of_independent_bound
+#print axioms PSCC.graphAnchors_card
+#print axioms PSCC.graph_cover_from_anchor_hits
+#print axioms PSCC.graph_anchor_universe_card
+
+#print axioms PSCC.cyclic_spectral_span
+
+#print axioms PSCC.finite_hitting_set_log
+#print axioms PSCC.finite_cyclic_localization
+#print axioms PSCC.short_diff_card_cast
+#print axioms PSCC.short_partner_card_cast
+#print axioms PSCC.centered_period_add_card
+#print axioms PSCC.finite_many_hits_log
+
+#print axioms PSCC.finite_neighbor_differences_hit
