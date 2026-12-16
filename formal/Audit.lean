@@ -1,3 +1,7 @@
+import PSCCPlacement
+import PSCCFourierTail
+import PSCCAffine
+import PSCCCoordinate
 import PSCCPatterns
 import PSCCShort
 import PSCCSpectral
@@ -58,3 +62,45 @@ import PSCCMerge
 #print axioms PSCC.merge_independent_step
 #print axioms PSCC.binary_weighted_sum
 #print axioms PSCC.binary_budget
+#print axioms PSCC.fExp_add
+#print axioms PSCC.fExp_sub
+#print axioms PSCC.fExp_scale
+#print axioms PSCC.fExp_const
+#print axioms PSCC.fExp_sum
+#print axioms PSCC.placement_count_variance
+#print axioms PSCC.placement_one_sided
+#print axioms PSCC.conditional_failure_bound
+#print axioms PSCC.fresh_coordinate_bound
+#print axioms PSCC.placement_count_after_axes
+#print axioms PSCC.placement_root_miss
+#print axioms PSCC.placement_expected_list_bound
+#print axioms PSCC.geometric_prefix_bound
+#print axioms PSCC.shared_second_list_budget
+#print axioms PSCC.root_pattern_conditioned_failure
+#print axioms PSCC.fourier_tail_union
+#print axioms PSCC.finite_resonant_lower
+#print axioms PSCC.resonant_has_large_coefficient
+#print axioms PSCC.inverse_square_Ico_tail
+#print axioms PSCC.signed_fourier_tail_bound
+#print axioms PSCC.alignment_product_le_indicator
+#print axioms PSCC.alignment_measure_ge_integral
+#print axioms PSCC.affine_pair_surjective_of_zsmul
+#print axioms PSCC.affinePairHom_continuous
+#print axioms PSCC.torus_affine_pair_surjective
+#print axioms PSCC.unitTorusPairVolume_univ
+#print axioms PSCC.torus_affine_pair_measurePreserving
+#print axioms PSCC.torus_affine_pair_prob
+#print axioms PSCC.torus_position_marginal
+#print axioms PSCC.torus_position_joint
+#print axioms PSCC.unitTorusArc_measurable
+#print axioms PSCC.unitTorusArc_volume
+#print axioms PSCC.torus_arc_joint_prob
+#print axioms PSCC.torus_arc_marginal_prob
+#print axioms PSCC.acceptedInArc_measurable
+#print axioms PSCC.arcIndicator_integrable
+#print axioms PSCC.arcIndicator_mul_integrable
+#print axioms PSCC.arcIndicator_integral
+#print axioms PSCC.arcIndicator_mul_integral
+#print axioms PSCC.torus_coordinate_moments
+#print axioms PSCC.torus_coordinate_failure
+#print axioms PSCC.torus_coordinate_conditioned_failure
