@@ -183,6 +183,121 @@ theorem recover (A B : Family) (s : ℤ) (D : ℕ) (x : ℕ → ℤ)
       · exact mem_union_right _ (mem_image.mpr ⟨_,he,by omega⟩)
   exact top (miss D le_rfl (path D le_rfl))
 
+-- Two successive overlaps give a common intermediate index.
+theorem two_links {ι : Type} (I : ℤ → Set ι) (V : Set ℤ) (p s : ℤ)
+    (hp : p ∈ V) (hs : s ∈ V) (shared : (I s ∩ I p).Nonempty)
+    {i j : ι} (hi : i ∈ I s) (hj : j ∈ I p) :
+    ∃ k, (∃ q ∈ V, i ∈ I q ∧ k ∈ I q) ∧ (∃ q ∈ V, k ∈ I q ∧ j ∈ I q) := by
+  obtain ⟨k,hks,hkp⟩ := shared
+  exact ⟨k,⟨s,hs,hi,hks⟩,⟨p,hp,hkp,hj⟩⟩
 
+theorem endpoint_loss (A X : Family) (s : ℤ) :
+    (partners A s).card ≤ (partners X s).card + 2 * (partners A s \ X).card := by
+  let M := partners A s \ X
+  have sub : partners A s ⊆ partners X s ∪ (M ∪ M.image (fun x => s-x)) := by
+    intro x hx
+    by_cases h : x ∈ X
+    · by_cases g : s-x ∈ X
+      · exact mem_union_left _ (mem_filter.mpr ⟨h,g⟩)
+      have hm : s-x ∈ M := mem_sdiff.mpr ⟨mem_filter.mpr
+        ⟨(mem_filter.mp hx).2, by rw [sub_sub_cancel]; exact (mem_filter.mp hx).1⟩,g⟩
+      exact mem_union_right _ (mem_union_right _ (mem_image.mpr ⟨_,hm,sub_sub_cancel _ _⟩))
+    · exact mem_union_right _ (mem_union_left _ (mem_sdiff.mpr ⟨hx,h⟩))
+  rw [two_mul]
+  exact (card_le_card sub).trans ((card_union_le _ _).trans (Nat.add_le_add_left
+    ((card_union_le _ _).trans (Nat.add_le_add_left card_image_le _)) _))
+
+def bucket (X : Family) (s : ℤ) (f : ℤ → ℤ) (b : ℤ) :=
+  (partners X s).filter fun x => f x + f (s-x) = b
+
+theorem bucket_le (X : Family) (s : ℤ) (f : ℤ → ℤ)
+    (hf : Set.InjOn f ↑X) (b : ℤ) :
+    (bucket X s f b).card ≤ (partners (X.image f) b).card := by
+  refine card_le_card_of_injOn f ?_ ?_
+  · intro x hx
+    obtain ⟨hx,hb⟩ := mem_filter.mp hx
+    obtain ⟨ha,hc⟩ := mem_filter.mp hx
+    exact mem_filter.mpr ⟨mem_image_of_mem f ha, mem_image.mpr ⟨_,hc,by omega⟩⟩
+  · intro x hx y hy he
+    exact hf (mem_filter.mp (mem_filter.mp hx).1).1 (mem_filter.mp (mem_filter.mp hy).1).1 he
+
+theorem threshold_eighth (A X U : Family) (s : ℤ) (f : ℤ → ℤ) (δ : ℝ)
+    (hA : A.Nonempty) (hd : 0 < δ) (hX : X ⊆ A) (hf : Set.InjOn f ↑X)
+    (hs : δ * A.card ≤ ((partners A s).card : ℝ))
+    (loss : ((partners A s \ X).card : ℝ) ≤ δ * A.card / 4)
+    (hu : U.card ≤ 4)
+    (hmap : ∀ x ∈ partners X s, f x + f (s-x) ∈ U) :
+    ∃ b ∈ U, δ / 8 * (X.image f).card ≤ ((partners (X.image f) b).card : ℝ) := by
+  have hcount : (partners X s).card ≤ ∑ b ∈ U, (partners (X.image f) b).card := by
+    have sub : partners X s ⊆ U.biUnion (bucket X s f) := by
+      intro x hx
+      exact mem_biUnion.mpr ⟨_,hmap x hx,mem_filter.mpr ⟨hx,rfl⟩⟩
+    exact (card_le_card sub).trans (card_biUnion_le.trans
+      (sum_le_sum fun b _ => bucket_le X s f hf b))
+  have ep : ((partners A s).card : ℝ) ≤ (partners X s).card +
+      2 * ((partners A s \ X).card : ℝ) := by exact_mod_cast endpoint_loss A X s
+  have hx : δ * A.card / 2 ≤ ((partners X s).card : ℝ) := by linarith
+  by_contra! h
+  have hn : U.Nonempty := by
+    by_contra! h0
+    simp [Finset.not_nonempty_iff_eq_empty.mp h0] at hcount
+    have he : A.card = 0 := by
+      by_contra hg
+      have ha : 0 < (A.card : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hg
+      simp only [hcount,card_empty,Nat.cast_zero] at hx
+      linarith [mul_pos hd ha]
+    have := card_pos.mpr hA
+    omega
+  have hl : ((partners X s).card : ℝ) ≤
+      ∑ b ∈ U, ((partners (X.image f) b).card : ℝ) := by exact_mod_cast hcount
+  have ht := sum_lt_sum_of_nonempty hn h
+  rw [sum_const,nsmul_eq_mul] at ht
+  have h4 : (U.card : ℝ) ≤ 4 := by exact_mod_cast hu
+  have ha : ((X.image f).card : ℝ) ≤ A.card :=
+    Nat.cast_le.mpr (card_image_le.trans (card_le_card hX))
+  have hmul := mul_le_mul_of_nonneg_right h4
+    (mul_nonneg (show 0 ≤ δ/8 by linarith) (Nat.cast_nonneg (α := ℝ) (X.image f).card))
+  linarith [mul_le_mul_of_nonneg_left ha hd.le]
+
+theorem pullback (X U B : Family) (s : ℤ) (f : ℤ → ℤ)
+    (hB : B ⊆ X.image f)
+    (safe : ∀ x ∈ X, ∀ y ∈ X, f x + f y ∈ U → x+y = s)
+    (hit : ∃ a ∈ B, ∃ b ∈ B, a+b ∈ U) :
+    ∃ x ∈ X.filter (fun t => f t ∈ B), ∃ y ∈ X.filter (fun t => f t ∈ B), x+y = s := by
+  obtain ⟨a,ha,b,hb,hs⟩ := hit
+  obtain ⟨x,hx,rfl⟩ := mem_image.mp (hB ha)
+  obtain ⟨y,hy,rfl⟩ := mem_image.mp (hB hb)
+  exact ⟨x,mem_filter.mpr ⟨hx,ha⟩,y,mem_filter.mpr ⟨hy,hb⟩,safe x hx y hy hs⟩
+
+-- The two tests in Section 5 once their analytic error bounds are available.
+theorem tested_localization (A C : Family) (s : ℤ) (δ smooth : ℝ)
+    (hd : 0 < δ)
+    (hs : δ * A.card ≤ reps A A s)
+    (test1 : reps (A \ C) A s ≤ (δ/100 + δ/8) * A.card)
+    (test2 : |reps A A s - smooth| ≤ δ/100 * A.card) :
+    δ/2 * A.card ≤ reps C A s ∧ (δ-δ/100)*A.card ≤ smooth := by
+  have split : reps A A s ≤ reps C A s + reps (A \ C) A s := by
+    unfold reps
+    rw [← Nat.cast_add]
+    apply Nat.cast_le.mpr
+    refine le_trans (card_le_card ?_) (card_union_le _ _)
+    intro x hx
+    obtain ⟨ha,hb⟩ := mem_filter.mp hx
+    by_cases h : x ∈ C
+    · exact mem_union_left _ (mem_filter.mpr ⟨h,hb⟩)
+    · exact mem_union_right _ (mem_filter.mpr ⟨mem_sdiff.mpr ⟨ha,h⟩,hb⟩)
+  have := mul_nonneg hd.le (Nat.cast_nonneg (α := ℝ) A.card)
+  constructor
+  · linarith
+  · linarith [(abs_le.mp test2).2]
+
+theorem small_threshold_budget (δ L : ℝ) (hd : 0 < δ)
+    (h : L * δ^9 ≤ 1) : L / δ ≤ ((δ^5)⁻¹)^2 := by
+  rw [inv_pow, ← pow_mul, div_le_iff₀ hd]
+  rw [← div_eq_inv_mul, le_div_iff₀ (pow_pos hd 10)]
+  calc
+    L * δ ^ (5 * 2) = L * δ^9 * δ := by ring
+    _ ≤ 1 * δ := mul_le_mul_of_nonneg_right h hd.le
+    _ = δ := one_mul _
 
 end PSCC
