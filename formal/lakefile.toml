@@ -1,5 +1,5 @@
 name = "pscc"
-defaultTargets = ["PSCC", "PSCCPatterns", "PSCCShort", "PSCCSpectral", "PSCCMerge", "PSCCAffine", "PSCCPlacement", "PSCCFourierTail", "PSCCCoordinate", "PSCCWindows", "PSCCAxes", "PSCCTent", "PSCCResonance", "PSCCFourierCoefficient", "PSCCAlignment", "PSCCBias", "PSCCRepair", "PSCCShortHaar", "PSCCSpectralPeel", "PSCCDissociation", "PSCCRiesz", "PSCCEnergy", "PSCCPivots", "PSCCCharacterMoment", "PSCCBohr", "PSCCBohrPhase", "PSCCBohrAverage", "PSCCBohrMultiplier", "PSCCBohrPigeon", "PSCCGraphTest"]
+defaultTargets = ["PSCC", "PSCCPatterns", "PSCCShort", "PSCCSpectral", "PSCCMerge", "PSCCAffine", "PSCCPlacement", "PSCCFourierTail", "PSCCCoordinate", "PSCCWindows", "PSCCAxes", "PSCCTent", "PSCCResonance", "PSCCFourierCoefficient", "PSCCAlignment", "PSCCBias", "PSCCRepair", "PSCCShortHaar", "PSCCSpectralPeel", "PSCCDissociation", "PSCCRiesz", "PSCCEnergy", "PSCCPivots", "PSCCCharacterMoment", "PSCCBohr", "PSCCBohrPhase", "PSCCBohrAverage", "PSCCBohrMultiplier", "PSCCBohrPigeon", "PSCCGraphTest", "PSCCDiscreteFourier", "PSCCBohrTest", "PSCCLocalization"]
 
 [[require]]
 name = "mathlib"
@@ -95,3 +95,12 @@ name = "PSCCBohrPigeon"
 
 [[lean_lib]]
 name = "PSCCGraphTest"
+
+[[lean_lib]]
+name = "PSCCDiscreteFourier"
+
+[[lean_lib]]
+name = "PSCCBohrTest"
+
+[[lean_lib]]
+name = "PSCCLocalization"

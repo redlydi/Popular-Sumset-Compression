@@ -1,3 +1,5 @@
+import PSCCLocalization
+import PSCCDiscreteFourier
 import PSCCBohrPhase
 import PSCCBohrPigeon
 import PSCCBohrAverage
@@ -256,3 +258,46 @@ import PSCCMerge
 #print axioms PSCC.graph_reflected_corr
 #print axioms PSCC.graph_dot_sq_le
 #print axioms PSCC.graph_exceptional_independent_bound
+#print axioms PSCC.cyclicWave_add
+#print axioms PSCC.cyclicWave_conj
+#print axioms PSCC.cyclicWave_norm
+#print axioms PSCC.cyclicWave_orthogonal
+#print axioms PSCC.cyclicSynthesis_correlation
+#print axioms PSCC.cyclicCoeff_inversion
+#print axioms PSCC.cyclicSynthesis_normSq
+#print axioms PSCC.cyclicCoeffs_normSq
+#print axioms PSCC.cyclicSynthesis_add
+#print axioms PSCC.cyclic_projection_split
+#print axioms PSCC.cyclicCoeffs_real_conj
+#print axioms PSCC.cyclicSynthesis_real
+#print axioms PSCC.cyclicBohrMultiplier_le_one
+#print axioms PSCC.cyclicSynthesis_bohrAverage
+#print axioms PSCC.cyclicSynthesis_sub
+#print axioms PSCC.cyclicBohrAverage_spectral_error
+#print axioms PSCC.unit_circle_chord_le_arc
+#print axioms PSCC.cyclicWave_chord
+#print axioms PSCC.cyclicPhase_span
+#print axioms PSCC.cyclicBohr_span_multiplier
+#print axioms PSCC.cyclicSynthesis_real_correlation
+#print axioms PSCC.cyclicMasked_even
+#print axioms PSCC.cyclicMasked_real_correlation
+#print axioms PSCC.cyclic_spectral_residual
+#print axioms PSCC.cyclicBohrAverage_twice_error
+#print axioms PSCC.cyclicMasked_energy_le
+#print axioms PSCC.bohrAverage_add_input
+#print axioms PSCC.bohrPower_add_input
+#print axioms PSCC.bohrPower_reflect
+#print axioms PSCC.bohrPower_selfAdjoint
+#print axioms PSCC.bohrPower_norm_le
+#print axioms PSCC.bohrReject_norm_le
+#print axioms PSCC.bohrReject_add_input
+#print axioms PSCC.bohrReject_dot_add
+#print axioms PSCC.bohr_test_independence
+#print axioms PSCC.graphDot_reflect_energy
+#print axioms PSCC.smooth_test_from_norm
+#print axioms PSCC.finite_test_localization
+#print axioms PSCC.complexBohrAverage_real
+#print axioms PSCC.cyclicSynthesis_real_coe
+#print axioms PSCC.real_bohrReject_spectral_norm
+#print axioms PSCC.cyclic_bohr_test_independence
+#print axioms PSCC.phaseBohr_find_slow_growth_log

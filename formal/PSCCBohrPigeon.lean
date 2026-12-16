@@ -1,5 +1,6 @@
 import PSCC
 import PSCCBohrPhase
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Normed.Group.AddCircle
 namespace PSCC
 open Finset
@@ -147,5 +148,41 @@ theorem phaseBohr_card_lower {G I : Type*} [Fintype G] [AddCommGroup G]
     rw [mem_phaseBohr]
     simp
   simpa only [he,card_univ,Fintype.card_coe] using H
+
+end PSCC
+namespace PSCC
+open Finset
+
+/-- Logarithmic form of the parameter budget for finding a stable Bohr
+    radius. This separates the discrete growth step from its asymptotic
+    parameter estimates. -/
+theorem phaseBohr_find_slow_growth_log {G I : Type*} [Fintype G] [AddCommGroup G]
+    [DecidableEq G] (Γ : Finset I) (phase : I → G →+ UnitAddCircle) (r h e : ℝ)
+    (r0 : 0 < r) (r1 : r ≤ 1) (h0 : 0 ≤ h) (e0 : 0 ≤ e)
+    (j : ℕ) (hj : 0 < j)
+    (budget : (Γ.card:ℝ)*Real.log (2/r) ≤ (j:ℝ)*Real.log (1+e/2)) :
+    ∃ i < j, let B := phaseBohr Γ phase (r+(i:ℝ)*h)
+      let Q := phaseBohr Γ phase h
+      ∀ y ∈ Q, let C := B.image (fun z => z+y)
+        ((((B\C) ∪ (C\B)).card:ℕ):ℝ) ≤ e*B.card := by
+  let g := 1+e/2
+  have gp : 0 < g := by unfold g; linarith
+  have r2 : 0 < r/2 := by positivity
+  have l : Real.log (2/r) = -(Real.log (r/2)) := by
+    rw [show (2:ℝ)/r = (r/2)⁻¹ by field_simp, Real.log_inv]
+  have budget' : -((Γ.card:ℝ)*Real.log (r/2)) ≤ (j:ℝ)*Real.log g := by
+    simpa [g,l] using budget
+  have ep : (1:ℝ) ≤ (r/2)^Γ.card*g^j := by
+    rw [← Real.exp_log r2,← Real.exp_log gp,← Real.exp_nat_mul,← Real.exp_nat_mul,← Real.exp_add]
+    rw [← Real.exp_zero]
+    exact Real.exp_le_exp.mpr (by linarith only [budget'])
+  apply phaseBohr_find_slow_growth Γ phase r h e h0 e0 j hj
+  calc
+    (Fintype.card G:ℝ) = (Fintype.card G:ℝ)*1 := by ring
+    _ ≤ (Fintype.card G:ℝ)*((r/2)^Γ.card*g^j) :=
+      mul_le_mul_of_nonneg_left ep (Nat.cast_nonneg _)
+    _ = ((Fintype.card G:ℝ)*(r/2)^Γ.card)*g^j := by ring
+    _ ≤ ((phaseBohr Γ phase r).card:ℝ)*g^j :=
+      mul_le_mul_of_nonneg_right (phaseBohr_card_lower Γ phase r r0 r1) (pow_nonneg gp.le _)
 
 end PSCC
