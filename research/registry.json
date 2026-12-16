@@ -2,7 +2,7 @@
   {
     "claim": "PSCC",
     "status": "UNKNOWN",
-    "path": "reports/session.md"
+    "path": "reports/session-II.md"
   },
   {
     "claim": "endpoint constants",
@@ -48,5 +48,65 @@
     "claim": "priority",
     "status": "UNKNOWN",
     "path": "literature/sources.md"
+  },
+  {
+    "claim": "adaptive repair with marginal surplus",
+    "status": "PROVEN",
+    "path": "proofs/adaptive-grid.md"
+  },
+  {
+    "claim": "priority charts and initial range δ>16/17",
+    "status": "PROVEN",
+    "path": "proofs/linear-density.md"
+  },
+  {
+    "claim": "smoothed anchor range δ>4/5",
+    "status": "PROVEN",
+    "path": "proofs/smoothed-anchors.md"
+  },
+  {
+    "claim": "majority structural localization",
+    "status": "PROVEN",
+    "path": "proofs/majority-structure.md"
+  },
+  {
+    "claim": "PSCC for each fixed 1/2<δ<1, arbitrary finite A",
+    "status": "PROVEN",
+    "path": "proofs/majority-minimax.md"
+  },
+  {
+    "claim": "equivalence to intervals of polylogarithmic inverse density",
+    "status": "PROVEN",
+    "path": "proofs/interval-reduction.md"
+  },
+  {
+    "claim": "universal transferable marginal grids with fixed slack at δ≤1/2",
+    "status": "REFUTED",
+    "path": "counterexamples/grid-barrier.md"
+  },
+  {
+    "claim": "majority enumeration and finite integer models",
+    "status": "COMPUTATIONALLY VERIFIED",
+    "path": "experiments/majority-results.json"
+  },
+  {
+    "claim": "capped weights and grid budget checks",
+    "status": "COMPUTATIONALLY VERIFIED",
+    "path": "experiments/stress-results.txt"
+  },
+  {
+    "claim": "adaptive grid demonstrations",
+    "status": "COMPUTATIONALLY VERIFIED",
+    "path": "experiments/grid-results.json"
+  },
+  {
+    "claim": "PSCC for arbitrary A throughout 0<δ≤1/2",
+    "status": "UNKNOWN",
+    "path": "reports/session-II.md"
+  },
+  {
+    "claim": "priority of second session results",
+    "status": "UNKNOWN",
+    "path": "literature/second-session.md"
   }
 ]
