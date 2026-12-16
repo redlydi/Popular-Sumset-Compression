@@ -1,3 +1,7 @@
+import PSCCSection5
+import PSCCGraphAsymptotic
+import PSCCGraphCost
+import PSCCFirstList
 import PSCCRootSeed
 import PSCCShortLocalization
 import PSCCBSGWalks
@@ -349,3 +353,10 @@ import PSCCMerge
 #print axioms PSCC.rootWeight_sum
 #print axioms PSCC.rootWeight_choose_bad
 #print axioms PSCC.rootChoice_measurable
+#print axioms PSCC.firstList_card
+#print axioms PSCC.blockFirstList_subset
+#print axioms PSCC.energy_extract_small_doubling_piece
+#print axioms PSCC.energy_greedy_partition
+#print axioms PSCC.residual_popular_difference_pool
+#print axioms PSCC.short_exceptional_graph_cover
+#print axioms PSCC.short_interval_cover_of_local

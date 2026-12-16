@@ -1,4 +1,5 @@
 import PSCC
+import PSCCEnergy
 namespace PSCC
 open Finset
 open scoped BigOperators
@@ -475,6 +476,159 @@ theorem energy_extract_bsg_piece (R A : Family) (sub : R ⊆ A) (α : ℝ)
   obtain ⟨X,hXR,hsize,hdiff⟩ :=
     energy_bsg_dense_extraction_inside A P R hA sub col hi he α ha hmass
   exact ⟨X,hXR,hsize,hdiff.trans (pow_le_pow_left₀ (Nat.cast_nonneg _) hu 4)⟩
+
+theorem energy_extract_small_doubling_piece (R A : Family) (sub : R ⊆ A) (α : ℝ)
+    (ha : 0 < α) (hA : A.Nonempty)
+    (energy : 2*α*(A.card : ℝ)^3 <
+      ∑ d ∈ diff R R, ((differencePairs R d).card : ℝ)^2) :
+    ∃ X ⊆ R, 3*α*(A.card : ℝ)/8 ≤ (X.card : ℝ) ∧
+      ((diff X X).card : ℝ) ≤ 120000*(X.card : ℝ)/α^10 := by
+  obtain ⟨X,hXR,hsize,hdiff⟩ := energy_extract_bsg_piece R A sub α ha hA energy
+  refine ⟨X,hXR,hsize,?_⟩
+  let n : ℝ := A.card
+  have hn : 0 < n := by
+    change (0 : ℝ) < A.card
+    exact_mod_cast card_pos.mpr hA
+  let K := α*n/4 * ((α^2/100)*n)^2
+  have hk : 0 < K := by dsimp [K]; positivity
+  have hnum : ((diff X X).card : ℝ) ≤ 40000*n/α^9 := by
+    calc
+      _ ≤ (n/α)^4/K := (le_div_iff₀ hk).mpr hdiff
+      _ = _ := by
+        dsimp [K]
+        field_simp [ha.ne', hn.ne']
+        ring
+  have hh := (le_div_iff₀ (pow_pos ha 9)).mp hnum
+  have hf := mul_le_mul_of_nonneg_right hh ha.le
+  apply (le_div_iff₀ (pow_pos ha 10)).mpr
+  rw [pow_succ]
+  calc
+    _ = ((diff X X).card : ℝ)*α^9*α := by ring
+    _ ≤ _ := hf.trans (by change 40000*n*α ≤ 120000*(X.card : ℝ); nlinarith)
+
+def differenceEnergy (R : Family) : ℝ :=
+  ∑ d ∈ diff R R, ((differencePairs R d).card : ℝ)^2
+
+/-- Greedy source-only extraction, stopping precisely when the remainder
+satisfies the prescribed energy threshold. -/
+theorem energy_greedy_partition (A W : Family) (hA : A.Nonempty) (hWA : W ⊆ A)
+    (α : ℝ) (ha : 0 < α) :
+    ∃ (P : Finset Family) (R : Family),
+      (↑P : Set Family).PairwiseDisjoint id ∧ Disjoint (P.biUnion id) R ∧
+      P.biUnion id ∪ R = W ∧
+      (∀ X ∈ P, 3*α*(A.card : ℝ)/8 ≤ (X.card : ℝ) ∧
+        ((diff X X).card : ℝ) ≤ 120000*(X.card : ℝ)/α^10) ∧
+      differenceEnergy R ≤ 2*α*(A.card : ℝ)^3 ∧
+      (P.card : ℝ) ≤ 8/(3*α) := by
+  classical
+  let n : ℝ := A.card
+  let lo := 3*α*n/8
+  let cap := 2*α*n^3
+  have hn : 0 < n := by
+    change (0 : ℝ) < A.card
+    exact_mod_cast card_pos.mpr hA
+  have hlo : 0 < lo := by dsimp [lo]; positivity
+  have aux (W : Family) (hWA : W ⊆ A) :
+      ∃ (P : Finset Family) (R : Family),
+        (↑P : Set Family).PairwiseDisjoint id ∧ Disjoint (P.biUnion id) R ∧
+        P.biUnion id ∪ R = W ∧
+        (∀ X ∈ P, lo ≤ (X.card : ℝ) ∧
+          ((diff X X).card : ℝ) ≤ 120000*(X.card : ℝ)/α^10) ∧ differenceEnergy R ≤ cap := by
+    induction W using Finset.strongInductionOn with
+    | _ W ih =>
+      by_cases h : differenceEnergy W ≤ cap
+      · exact ⟨∅, W, by simp [h]⟩
+      · obtain ⟨X,hXW,hXsmall,hXd⟩ :=
+          energy_extract_small_doubling_piece W A hWA α ha hA (lt_of_not_ge h)
+        have hXp : (0 : ℝ) < X.card := hlo.trans_le hXsmall
+        have hXne : X.Nonempty := card_pos.mp (by exact_mod_cast hXp)
+        have hproper : W \ X ⊂ W := by
+          apply (ssubset_iff_of_subset sdiff_subset).mpr
+          obtain ⟨x,hx⟩ := hXne
+          exact ⟨x,hXW hx,fun hh => (mem_sdiff.mp hh).2 hx⟩
+        obtain ⟨P,R,hpair,hdis,hunion,hsize,hR⟩ := ih _ hproper (sdiff_subset.trans hWA)
+        have piecesSub (Y : Family) (hY : Y ∈ P) : Y ⊆ W \ X := by
+          intro y hy
+          rw [← hunion]
+          exact mem_union_left _ (mem_biUnion.mpr ⟨Y,hY,hy⟩)
+        have restSub : R ⊆ W \ X := by
+          intro y hy
+          rw [← hunion]
+          exact mem_union_right _ hy
+        refine ⟨insert X P,R,?_,?_,?_,?_,hR⟩
+        · rw [coe_insert]
+          exact hpair.insert (fun Y hY _ => disjoint_left.mpr
+            (fun x hx hy => (mem_sdiff.mp (piecesSub Y hY hy)).2 hx))
+        · rw [biUnion_insert, disjoint_union_left]
+          exact ⟨disjoint_left.mpr (fun x hx hy => (mem_sdiff.mp (restSub hy)).2 hx),hdis⟩
+        · rw [biUnion_insert,union_assoc,hunion]
+          ext x
+          simp only [id_eq,mem_union]
+          constructor
+          · rintro (hx | hx)
+            · exact hXW hx
+            · exact (mem_sdiff.mp hx).1
+          · intro hx
+            by_cases hxX : x ∈ X
+            · exact Or.inl hxX
+            · exact Or.inr (mem_sdiff.mpr ⟨hx,hxX⟩)
+        · intro Y hY
+          rcases mem_insert.mp hY with rfl | hY
+          · exact ⟨hXsmall,hXd⟩
+          · exact hsize Y hY
+  obtain ⟨P,R,hpair,hdis,hunion,hsize,hR⟩ := aux W hWA
+  refine ⟨P,R,hpair,hdis,hunion,hsize,hR,?_⟩
+  have hmass : (P.card : ℝ)*lo ≤ n := by
+    calc
+      _ = ∑ _X ∈ P, lo := by rw [sum_const,nsmul_eq_mul]
+      _ ≤ ∑ X ∈ P, (X.card : ℝ) := sum_le_sum (fun X hX => (hsize X hX).1)
+      _ = ((P.biUnion id).card : ℝ) := by exact_mod_cast (card_biUnion hpair).symm
+      _ ≤ n := by
+        apply Nat.cast_le.mpr
+        apply card_le_card
+        intro a ha'
+        apply hWA
+        rw [← hunion]
+        exact mem_union_left _ ha'
+  apply (le_div_iff₀ (by positivity : 0 < 3*α)).mpr
+  apply le_of_mul_le_mul_right _ hn
+  dsimp [lo] at hmass
+  nlinarith
+
+theorem differencePairs_card_eq_overlap (R : Family) (d : ℤ) :
+    (differencePairs R d).card = (R.filter fun a => a-d ∈ R).card := by
+  symm
+  refine card_bij (fun a _ => (a,a-d)) ?_ ?_ ?_
+  · intro a ha
+    obtain ⟨ha,hb⟩ := mem_filter.mp ha
+    exact mem_filter.mpr ⟨mem_product.mpr ⟨ha,hb⟩,show a-(a-d)=d by omega⟩
+  · intro a _ b _ he
+    exact congrArg Prod.fst he
+  · rintro ⟨a,b⟩ hb
+    obtain ⟨hp,he⟩ := mem_filter.mp hb
+    have hh : a-d=b := by dsimp at he; omega
+    exact ⟨a,mem_filter.mpr ⟨(mem_product.mp hp).1,hh.symm ▸ (mem_product.mp hp).2⟩,
+      Prod.ext rfl hh⟩
+
+theorem residual_popular_difference_pool (A R : Family) (θ cap : ℝ)
+    (hθ : 0 < θ) (hcap : differenceEnergy R ≤ cap) :
+    ∃ P ⊆ diff R R, (P.card : ℝ) ≤ cap/θ^2 ∧
+      ∀ s t : ℤ, θ ≤ (((residualPartners A R s) ∩ (residualPartners A R t)).card : ℝ) →
+        s-t ∈ P := by
+  let P := (diff R R).filter (fun d => θ ≤ ((differencePairs R d).card : ℝ))
+  refine ⟨P, filter_subset _ _, energy_large_difference_bound (diff R R)
+    (fun d => ((differencePairs R d).card : ℝ)) θ cap hθ hcap, ?_⟩
+  intro s t h
+  have hh : (((residualPartners A R s) ∩ (residualPartners A R t)).card : ℝ) ≤
+      ((differencePairs R (s-t)).card : ℝ) := by
+    rw [differencePairs_card_eq_overlap]
+    exact_mod_cast residual_partner_intersection A R s t
+  have hP := h.trans hh
+  have hpos : (0 : ℝ) < (differencePairs R (s-t)).card := hθ.trans_le hP
+  obtain ⟨p,hp⟩ := card_pos.mp (by exact_mod_cast hpos)
+  obtain ⟨hp,he⟩ := mem_filter.mp hp
+  obtain ⟨h₁,h₂⟩ := mem_product.mp hp
+  exact mem_filter.mpr ⟨mem_biUnion.mpr ⟨p.1,h₁,mem_image.mpr ⟨p.2,h₂,he⟩⟩,hP⟩
 
 end PSCC
 
