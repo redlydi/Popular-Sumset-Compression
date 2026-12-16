@@ -1,3 +1,5 @@
+import Mathlib.Data.Fintype.Pi
+import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Real.Sqrt
 import Mathlib.Data.Finset.Prod
 
@@ -442,5 +444,100 @@ theorem bad_difference_bound (C A Z Y : Family) (n t r B : ℝ)
   apply le_of_mul_le_mul_right _ (show (0:ℝ) < Z.card by exact_mod_cast card_pos.mpr hz)
   rw [mul_assoc]
   exact h.trans inc
+
+-- Pattern entries are indexed, so repeated offsets keep their multiplicity.
+def fibre (C X D : Family) {k : ℕ} (T : Fin k → ↥D) : Family :=
+  X.filter fun x => ∀ i, x + (T i).val ∈ C
+
+def patternEquiv (C X D : Family) (k : ℕ)
+    (hd : ∀ a ∈ C, ∀ x ∈ X, a-x ∈ D) :
+    (↥X × (Fin k → ↥C)) ≃ (Σ T : Fin k → ↥D, ↥(fibre C X D T)) where
+  toFun p := ⟨fun i => ⟨(p.2 i).val-p.1.val,hd _ (p.2 i).property _ p.1.property⟩,
+    ⟨p.1.val,mem_filter.mpr ⟨p.1.property,fun i => by
+      simp⟩⟩⟩
+  invFun q := (⟨q.2.val,(mem_filter.mp q.2.property).1⟩,
+    fun i => ⟨q.2.val+(q.1 i).val,(mem_filter.mp q.2.property).2 i⟩)
+  left_inv p := by
+    refine Prod.ext rfl (funext fun i => Subtype.ext ?_)
+    dsimp
+    omega
+  right_inv q := by
+    rcases q with ⟨T,⟨z,hz⟩⟩
+    simp
+    apply (Subtype.heq_iff_coe_eq _).mpr
+    · rfl
+    · intro w
+      simp [fibre]
+
+theorem fibre_total (C X D : Family) (k : ℕ)
+    (hd : ∀ a ∈ C, ∀ x ∈ X, a-x ∈ D) :
+    ∑ T : Fin k → ↥D, (fibre C X D T).card = X.card * C.card^k := by
+  have h := Fintype.card_congr (patternEquiv C X D k hd)
+  rw [Fintype.card_prod,Fintype.card_fun,Fintype.card_sigma] at h
+  simpa only [Fintype.card_fin,Fintype.card_coe] using h.symm
+
+def missing (C A : Family) (s : ℤ) := C.filter fun a => s-a ∉ A
+
+theorem bad_tuple_count (C A : Family) (s : ℤ) (k : ℕ) :
+    (univ.filter (fun a : Fin k → ↥C => ∀ i, s-(a i).val ∉ A)).card =
+    (missing C A s).card ^ k := by
+  let e : {a : Fin k → ↥C // ∀ i, s-(a i).val ∉ A} ≃ (Fin k → ↥(missing C A s)) :=
+    { toFun := fun a i => ⟨(a.val i).val,mem_filter.mpr ⟨(a.val i).property,a.property i⟩⟩
+      invFun := fun b => ⟨fun i => ⟨(b i).val,(mem_filter.mp (b i).property).1⟩,
+        fun i => (mem_filter.mp (b i).property).2⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+  have h := Fintype.card_congr e
+  rw [Fintype.card_subtype,Fintype.card_fun,Fintype.card_fin,Fintype.card_coe] at h
+  exact h
+
+theorem posterior_count (C A X D : Family) (s : ℤ) (k : ℕ)
+    (hd : ∀ a ∈ C, ∀ x ∈ X, a-x ∈ D) :
+    (∑ T : Fin k → ↥D, ∑ z : ↥(fibre C X D T),
+        if ∀ i, s-z.val-(T i).val ∉ A then 1 else 0) =
+      X.card * (missing C A s).card ^ k := by
+  let g := fun q : (Σ T : Fin k → ↥D, ↥(fibre C X D T)) =>
+    if ∀ i, s-q.2.val-(q.1 i).val ∉ A then (1:ℕ) else 0
+  have h := (patternEquiv C X D k hd).sum_comp g
+  rw [Fintype.sum_sigma, Fintype.sum_prod_type] at h
+  change (∑ T, ∑ z, g ⟨T,z⟩) = _
+  rw [← h]
+  have sub (x y : ℤ) : s-x-(y-x) = s-y := by omega
+  simp only [g, patternEquiv, Equiv.coe_fn_mk, sub]
+  rw [← bad_tuple_count C A s k, card_filter]
+  simp
+
+noncomputable def cost (C A X D F : Family) {k : ℕ} (T : Fin k → ↥D) : ℝ :=
+  ∑ s ∈ F, ∑ z : ↥(fibre C X D T),
+    if ∀ i, s-z.val-(T i).val ∉ A then (1:ℝ) else 0
+
+theorem select_pattern (C A X D F : Family) (k : ℕ)
+    (hd : ∀ a ∈ C, ∀ x ∈ X, a-x ∈ D)
+    (hx : X.Nonempty) (hc : C.Nonempty)
+    (m b : ℝ) (hm : 0 ≤ m) (hb : 0 ≤ b)
+    (hsize : (D.card:ℝ)^k * m ≤ X.card * (C.card:ℝ)^k / 4)
+    (havg : (∑ s ∈ F, ((missing C A s).card:ℝ)^k) ≤ b * (C.card:ℝ)^k) :
+    ∃ T : Fin k → ↥D, m ≤ ((fibre C X D T).card : ℝ) ∧
+      cost C A X D F T ≤ 4*b*(fibre C X D T).card := by
+  let w := fun T : Fin k → ↥D => ((fibre C X D T).card : ℝ)
+  have hw : (∑ T, w T) = X.card * (C.card:ℝ)^k := by
+    unfold w
+    exact_mod_cast fibre_total C X D k hd
+  have he : (∑ T : Fin k → ↥D, cost C A X D F T) =
+      X.card * ∑ s ∈ F, ((missing C A s).card:ℝ)^k := by
+    unfold cost
+    rw [sum_comm,mul_sum]
+    apply sum_congr rfl
+    intro s _
+    exact_mod_cast posterior_count C A X D s k hd
+  have hpos : (0:ℝ) < X.card := by exact_mod_cast card_pos.mpr hx
+  have hcpos : (0:ℝ) < C.card := by exact_mod_cast card_pos.mpr hc
+  obtain ⟨T,_,ht⟩ := select_fibre univ w (cost C A X D F) m b
+    (by intro i _; unfold cost; exact sum_nonneg fun _ _ => sum_nonneg fun _ _ => by split <;> norm_num)
+    hm hb (by rw [hw]; exact mul_pos hpos (pow_pos hcpos _))
+    (by simpa only [hw,card_univ,Fintype.card_fun,Fintype.card_fin,Fintype.card_coe,
+                    Nat.cast_pow] using hsize)
+    (by rw [he,hw,mul_left_comm b]; exact mul_le_mul_of_nonneg_left havg hpos.le)
+  exact ⟨T,ht⟩
 
 end PSCC

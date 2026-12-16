@@ -21,3 +21,7 @@ import PSCC
 #print axioms PSCC.prune_mass
 #print axioms PSCC.select_fibre
 #print axioms PSCC.bad_difference_bound
+#print axioms PSCC.fibre_total
+#print axioms PSCC.bad_tuple_count
+#print axioms PSCC.posterior_count
+#print axioms PSCC.select_pattern
