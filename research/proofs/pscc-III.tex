@@ -1,0 +1,658 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,65,84}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Internal bases for popular sums},pdfauthor={PSCC research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bad}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\setlength{\emergencystretch}{2em}
+\pagestyle{myheadings}
+\markboth{PSCC \quad / \quad Research draft}{\small\color{ink} PSCC \quad / \quad Internal bases for popular sums \hfill Research draft \quad}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ink}\small PSCC \quad / \quad SESSION III \hfill 16 DECEMBER 2026}
+\par\medskip\hrule\bigskip
+{\LARGE\bfseries Internal bases for popular sums\par}
+\medskip
+{\large A proof by common patterns on a binary tree\par}
+\bigskip
+\noindent\textit{Research draft for review. The problem is attributed to Ivan Blondin
+in the project repository. This text is not independently refereed or formally verified.}
+\begin{abstract}
+A short pattern of offsets can occur at many centers in an integer set.
+We show that, after pruning the centers, the differences for which this
+pattern supplies no partner form an exponentially small family. Pairing
+centers recursively makes longer patterns affordable. Random characters
+place the resulting trees in blocks of cells, so that one list of partners
+can be shared across the blocks. Short integer models and elementary Fourier estimates provide the
+localization. A quantitative version gives a polynomial dependence
+on the inverse popularity threshold.
+\end{abstract}
+
+\section{Statement and plan}
+For finite $A\subset\Z$, write $r_{C,A}(s)=|C\cap(s-A)|$ and
+$P_\delta(A)=\{s\in\Z:r_{A,A}(s)\ge\delta|A|\}$. This counts ordered
+pairs, including equal summands.
+\begin{theorem}\label{main}
+For every fixed $0<\delta<1$ there is $C_\delta<\infty$ such that
+every $A\subset\Z$ with $1\le |A|=n<\infty$ contains a subset $B$ with
+\[
+ |B|\le C_\delta\sqrt n,\qquad P_\delta(A)\subset B+B.
+\]
+\end{theorem}
+The order is sharp for intervals, where the number of required sums is
+$2(n-\lceil\delta n\rceil)+1$ and $|B+B|\le |B|(|B|+1)/2$.
+We first work with fixed thresholds and sufficiently
+large $n$, using $B=A$ on the bounded initial range. Section~\ref{uniform}
+then gives the uniform bound $C_\delta=O(\delta^{-51})$. Logs are natural
+unless a base is indicated.
+
+The central step is the following local statement. Sections
+\ref{short} and \ref{fourier} give the reductions needed to apply it.
+They also supply an alternative to the progression-based localization
+in the project notes.
+\begin{lemma}\label{local}
+Let $|A|=n$, $C\subset A$ and $S,Q,W$ be nonempty finite integer sets.
+Suppose for fixed $K\ge1$ and $0<\eta<1$ that
+\begin{align}
+ r_{C,A}(s)&\ge\eta n\quad(s\in S),\qquad
+ |C-Q|,\ |S-Q|\le Kn, \label{linear}\\
+ |Q|,\ |W|&\ge n^{0.99},\qquad |Q+W|\le 2|Q|. \label{merge}
+\end{align}
+There is a subset of $A$ of size $O_{K,\eta}(\sqrt n)$ whose sumset covers $S$.
+\end{lemma}
+A pattern $T$ at a center $x$ supplies the first summands $x+t\in C$
+for all $t\in T$. For $y=s-x$ we only need one available partner
+$y-t\in A$. That partner works at every center carrying $T$. To exploit
+this, we need control of the \emph{set} of failures across all centers,
+even when the centers occupy a small fraction of $Q$.
+
+\section{Patterns and mergers}
+Write $r=r_{C,A}$, $a=\eta/K$, $\rho=\eta/(16K)$,
+$\lambda=\rho\eta/4$, and $\bad(T)=\{y:(y-T)\cap A=\varnothing\}$.
+\begin{lemma}\label{pattern}
+Under \eqref{linear}, for any nonempty $X\subset Q$ and integer $k\ge1$
+there are a $k$-tuple $T$ and $X'\subset X$ with
+\[
+ X'+T\subset C,\qquad |X'|\ge |X|a^k/8,\qquad
+ |(S-X')\cap\bad(T)|\le 4n\lambda^{-2}e^{-\lambda k}.
+\]
+\end{lemma}
+\begin{proof}
+Draw $x$ uniformly from $X$ and, independently, $k$ independent uniform
+$c_i\in C$. Record $T=(c_i-x)_i$. Conditional on $T$, $x$ is uniform
+on $Z=\{z\in X:z+T\subset C\}$, since each feasible center determines
+one generating tuple. As there are at most $(Kn)^k$ patterns and
+$|C|\ge\eta n$, counting tuples gives
+$\Prb(|Z|<|X|a^k/4)\le1/4$.
+Set $F=\{s:r(s)\ge\lambda n\}$. Counting pairs gives $|F|\le n/\lambda$.
+Conditional uniformity gives
+\[
+ \E_T\frac1{|Z|}\sum_{z\in Z}|(F-z)\cap\bad(T)|
+ =\sum_{s\in F}(1-r(s)/|C|)^k\le(n/\lambda)e^{-\lambda k}.
+\]
+Fix a pattern meeting the size bound for $Z$ and with the variable
+on the left at most four times the final bound, by Markov's inequality.
+
+Let $g(d)=|\{z'\in Z:d+z'\in C\}|/|Z|$. At most $\rho Kn|Z|$ pairs
+$(c,z)\in C\times Z$ have $g(c-z)<\rho$, by $|C-Z|\le Kn$.
+Discard $z$ with more than $\eta n/2$ such $c$, losing at most
+$|Z|/8$ centers. Denote the rest by $X'$.
+
+For any $y=s-z$, $s\in S$, $z\in X'$, at least $\eta n/2$ choices
+of $c$ have both $s-c\in A$ and $g(c-z)\ge\rho$. Each contributes
+with probability at least $\rho$ to $r(y+z')$ for uniform $z'\in Z$,
+by the pair $(c-z+z',s-c)$. These pairs are distinct for distinct $c$.
+Hence $\E_{z'}r(y+z')\ge2\lambda n$, so at least a fraction
+$\lambda$ of $z'$ yield $y+z'\in F$ since $r\le n$. Every such $y$
+in $\bad(T)$ therefore contributes at least $\lambda$ to the bounded
+average for the fixed pattern. This proves the claim. The average
+still uses the original $Z$ after pruning.
+\end{proof}
+
+\subsection*{Constructing the tree}
+Put $L=\log n$, $R=\lceil\exp(L^{3/4})\rceil$, $N=|Q|$ and
+\[
+ b=\log(1/a),\quad P_0=\lceil 2/\lambda\rceil,\quad
+ C_0=\log4+2\log8+4P_0b,\quad c=\frac1{100(C_0+b+1)}.
+\]
+Set
+\[
+ D=\lfloor\log_2(cL)\rfloor,\qquad H=2^D.
+\]
+Start with $X_0=Q$. At levels $0\le j<D$ apply Lemma~\ref{pattern}
+to $X_j$ with $k_j=P_0(j+1)$, obtaining $T_j,X'_j$. Record
+$E_j=(S-X'_j)\cap\bad(T_j)$.
+Choose one offset $u_j$ shared by all mergers at this level, and set
+\begin{equation}\label{next}
+ X_{j+1}=X'_j\cap(X'_j-u_j),\qquad |X_{j+1}|\ge |X'_j|^2/(4N).
+\end{equation}
+We also impose that the offsets chosen so far have no nonzero integer
+relation with coefficients of absolute value at most $R$.
+
+Indeed for independent uniform $w,w'\in W$, Cauchy--Schwarz on counts
+in $X'_j+W$ gives
+\[
+ \E |X'_j\cap(X'_j-(w-w'))|\ge |X'_j|^2/|Q+W|\ge |X'_j|^2/(2N).
+\]
+There are at most $(2R+1)^{j+1}$ forbidden offsets, since the new
+coefficient must be nonzero. Each has probability at most $1/|W|$.
+Their contribution is at most $n^{-0.99+o(1)}|X'_j|<|X'_j|^2/(4N)$
+when $|X'_j|\ge n^{0.9}$, using $N\le Kn$ and $j=O(\log L)$.
+
+To verify this size condition inductively, the loss $h_j=\log(N/|X_j|)$
+satisfies $h_{j+1}\le2h_j+2\log8+2bk_j+\log4$. Since
+$\sum_{j\ge0}(j+1)/2^j=4$, iteration gives $h_i\le C_0 2^i$.
+The bound just after pruning is at most $C_0 2^{j+1}$ by the same
+sum through stage $j$, before choosing $u_j$. Now $C_0H\le L/100$
+and $N\ge n^{0.99}$, as required.
+
+At the root use $k_D=H$. Sample $T_D$ from $X_D,C$ as in
+Lemma~\ref{pattern}, conditioning only on $|Z|\ge|X_D|a^H/4$.
+This has probability at least $3/4$. Put $X_*=Z$, so $|X_*|\ge n^{0.95}$
+eventually. By the same conditional uniformity, for each fixed $s\in S$,
+\begin{equation}\label{top}
+ \E\frac{|X_*\cap(s-\bad(T_D))|}{|X_*|}
+ \le \tfrac43 e^{-\eta H}.
+\end{equation}
+This bound is in expectation over the root pattern. All previous
+levels have already been fixed.
+
+\section{Placing the trees and paying for partners}
+Partition $\T^d=(\mathbb R/\Z)^d$ into $M=\prod_i m_i$ equal cells
+of widths $w_i=1/m_i$, with $d=\lceil\sqrt L\rceil$,
+$\sqrt n\le M\le 2\sqrt n$, $H\mid m_1$ and $\log m_i\le 2\sqrt L$.
+Take $m_i=\lfloor\exp(L/(2d))\rfloor$ for $i>1$ and round
+$\sqrt n/\prod_{i>1}m_i$ up to a multiple of $H$ for $m_1$.
+The relative rounding errors tend to zero. Group consecutive $H$ cells
+along axis one, beginning at multiples of $H$. A block has lower
+corner $v$ and cells indexed by $\ell=\sum_{j<D}\epsilon_j2^j$.
+
+Take independent frequencies $\alpha_i\in\T$, each Haar-uniform
+subject to
+\begin{equation}\label{align}
+ \|\alpha_i u_j-\theta_{ij}\|_{\T}\le q_i=\frac{w_i}{100dD}
+ \quad(0\le j<D),\qquad
+ \theta_{1j}=2^j w_1,\quad \theta_{ij}=0\ (i>1).
+\end{equation}
+Here $\|\cdot\|_{\T}$ is distance to the nearest integer.
+The conditioning event in each coordinate has measure $\ge\exp(-o(L))$.
+To see this, set $f_q(t)=\max(1-\|t\|_{\T}/q,0)$. Its Fourier coefficients
+are $q$ at zero and $\sin^2(\pi m q)/(\pi^2m^2q)$ at $m\ne0$, by
+convolving two interval indicators. Their absolute sum is $f_q(0)=1$
+and the tail beyond $R$ is at most $2/(qR)$. Integrate
+$\prod_{j<D}f_q(\alpha u_j-\theta_{ij})$ over $\alpha$ with $q=q_i$.
+The zero vector contributes $q^D$. Every other surviving vector has
+some index beyond $R$ by the choice of offsets. Their total absolute
+contribution is $\le2D/(qR)=o(q^D)$ since $D\log(1/q)=O(\sqrt L\log L)$.
+The product is bounded by the event indicator.
+
+Independently take two uniform biases $\beta,\zeta\in\T^d$, and set
+\[
+ F(x)=\alpha x+\beta,\qquad G(y)=\alpha y+\zeta,\qquad
+ J(s)=\alpha s+\beta+\zeta.
+\]
+For each block choose one uniformly random $x\in X_*$ with
+$F(x)\in v+\prod_i[0,r_i)$, $r_i=w_i/(100d)$, if possible. Use
+randomness independent of $\zeta$. Leave empty blocks alone. In a
+nonempty block take for every cell the centers
+\[
+ x_j=x+\sum_{j\le h<D}\epsilon_h u_h\qquad (0\le j\le D).
+\]
+By \eqref{next} we have $x_j\in X'_j$ for $j<D$ and $x_D=x\in X_*$.
+Include every $x_j+t$ with $t\in T_j$ in the first list. These
+belong to $C$. Counting distinct high-bit strings, the cost is at most
+\[
+ \frac M H\left(H+\sum_{j<D}\frac{H}{2^j}k_j\right)\le(1+4P_0)M .
+\]
+
+\subsection*{Root selection for a fixed target}
+Fix the top pattern and a particular block. Let $p=\prod_i r_i=
+1/(M(100d)^d)\ge n^{-0.55}$ eventually. With probability at least
+$1-n^{-0.2}$ there are at least $|X_*|p/2$ candidates. Expose one
+coordinate $(\alpha_i,\beta_i)$ at a time. With unconditioned fresh
+variables the new interval indicators for distinct survivors are
+pairwise independent. The corresponding two-output integer matrix
+has nonzero determinant, so the torus map is surjective and carries
+Haar measure to Haar measure. Require each count to be at least
+$r_i(1-1/(3d))$ times the preceding count. On earlier success the
+new unconditioned mean $\mu$ is at least $|X_*|p/2\ge n^{0.4}/2$,
+since $(1-1/(3d))^d\ge1/2$. Chebyshev gives failure probability
+at most $9d^2/\mu$. Conditioning on \eqref{align} costs only
+$\exp(o(L))$ \emph{in this coordinate}. Summing the conditional
+bounds proves the assertion.
+
+For fixed $s$, the block of $J(s)$ is independent of $(\alpha,\beta)$
+given the patterns, thanks to $\zeta$. In each fixed block every
+bad root from \eqref{top} lands in the candidate box with probability
+$p$ by the bias $\beta$. On the good count event bound the bad
+fraction by dividing the bad count by $|X_*|p/2$. Averaging with
+\eqref{top}, the probability of an empty block or a bad selected root
+is at most
+\begin{equation}\label{miss}
+ n^{-0.2}+\tfrac83 e^{-\eta H}.
+\end{equation}
+
+\subsection*{The shared second list}
+For $J(s)$ in cell $\ell$ of a nonempty block, follow its bits and
+put $y_j=s-x_j$. Then $y_j=y_{j-1}+\epsilon_{j-1}u_{j-1}$ for
+$j\ge1$. By \eqref{align} the accumulated error is at most $Dq_i=r_i$
+in each coordinate in addition to the root uncertainty. Hence
+$G(y_0)=J(s)-F(x_0)\in V=\prod_i[-2r_i,w_i+2r_i]$ modulo one.
+Define
+\[
+ V_j=\bigcup_{\epsilon_0,\ldots,\epsilon_{j-1}}
+ \left(V+\alpha\sum_{h<j}\epsilon_hu_h\right),\qquad
+ Y_0=S-Q,\qquad Y_j=E_{j-1}\cup(E_{j-1}+u_{j-1})\quad(j\ge1).
+\]
+We have $G(y_j)\in V_j$ and $\mathrm{vol}(V_j)\le2^je^{0.04}/M$.
+For each $y\in Y_j$ with $G(y)\in V_j$ and $y\notin\bad(T_j)$,
+include one available $y-t\in A$, $t\in T_j$, in the second list.
+The sets $Y_j$ are fixed before the torus draw. Given $\alpha$,
+uniform $\zeta$ gives expected cost at most
+\[
+ \frac{e^{0.04}n}M\left(K+8\lambda^{-2}
+ \sum_{j=1}^D2^j e^{-\lambda P_0 j}\right)=O_{K,\eta}(\sqrt n).
+\]
+The series is bounded by $\sum_{j\ge1}(2e^{-2})^j$. This estimate is
+unconditional on which block contains any target.
+
+We have $y_0\in Y_0$. Failure at level $j-1$ implies
+$y_{j-1}\in E_{j-1}$ and therefore $y_j\in Y_j$. At the first
+success the two lists contain $x_j+t$ and $y_j-t$ for the same $t$,
+giving $s$ in the integers. Failure at all levels implies a bad root.
+Thus \eqref{miss} bounds the miss probability. As $H>cL/2$, this is
+at most $n^{-\gamma}$ eventually for $\gamma=\min(1/10,\eta c/4)$.
+Repeat independently $\lceil2/\gamma\rceil$ times including the top
+draw. At most $Kn\cdot n^{-2}$ targets remain in expectation.
+Add two summands for each. The expected total size is $O_{K,\eta}(\sqrt n)$,
+proving Lemma~\ref{local} by existence.
+
+\section{Reduction to short integer intervals}\label{short}
+We give details to account for the range of the constants.
+Let $L=\log n$, $S=P_\delta(A)$, $B_s=A\cap(s-A)$.
+In this section a polylogarithmic factor means $O_\delta(L^b)$ with
+a fixed absolute exponent $b$, which may increase a bounded number
+of times. We will reduce to sets of size $m$ in $[0,m(\log m)^B]$
+for an absolute $B$, at a new fixed threshold.
+
+\subsection*{Sparse repairs}
+Suppose for $s$ in some family $F\subset S$ there are $C_s\subset B_s$
+of size $\ge\rho n$ for fixed $\rho>0$. Suppose also
+$|C_s\cap C_t|\ge\rho^2 n/2$ implies $s-t\in E$, where
+$|E|\le n/L^b$ for a fixed $b\ge7$. We can cover $F$ at cost
+\begin{equation}\label{sparse}
+ O_{\rho,\delta,b}(\sqrt n L^{(5-b)/2}+L^2).
+\end{equation}
+In every remaining family $G$, the average intersection is
+$\ge\rho^2 n$ by Cauchy--Schwarz. Calling pairs with intersection at least
+$\rho^2 n/2$ good, at least a fraction $\theta=\rho^2/4$
+of targets have $\ge\theta |G|$ good neighbors, allowing loops.
+If $|G|<t=\lceil\sqrt n L^{(1-b)/2}\rceil$, repair directly and stop.
+Otherwise sample $t$ distinct rows from $G$. By the hypergeometric
+lower-tail bound and a union bound, we can retain at least
+$\theta t/2$ neighbors per high-degree target. Indeed the failure
+probability per target is at most $\exp(-\theta t/8)$ and $|S|\le n/\delta$.
+Sample $\lceil6|E|L/(\theta t)\rceil$ differences from $E$ with
+replacement. The differences to the retained neighbors are distinct,
+so the miss probability is at most $n^{-3}$ per target. Fix successful
+assignments $s=v+d$ with good row $v$ and sampled difference $d$.
+
+For uniform $a\in A$ the values $v-a,d+a$ both belong to $A$ with
+probability at least $\rho^2/2$, using $a=v-x$ for $x\in C_s\cap C_v$.
+Use $O_{\rho,\delta}(L)$ common anchors and insert the available
+points from both lists. A union bound gives simultaneous success.
+The two lists have lengths $O_\rho(t)$ per anchor. Remove the covered
+fraction and repeat for $O_{\rho,\delta}(L)$ rounds, giving \eqref{sparse}.
+In particular this works for $|F-F|\le n/L^b$, using $C_s=B_s$.
+
+\subsection*{Extracting pieces}
+We include elementary versions of the growth and energy estimates
+to specify what is needed from the classical methods
+\cite{petridis,reiher}. If $|U+V|\le K|U|$, minimize
+$\kappa=|X+V|/|X|$ over nonempty $X\subset U$. Then for any finite $Y$,
+$|X+V+Y|\le\kappa|X+Y|$. Indeed add the translates indexed by $y\in Y$
+one at a time. If $X_y\subset X$ indexes points of $X+y$ already
+present, the new contribution on the left is at most
+$|X+V|-|X_y+V|\le\kappa(|X|-|X_y|)$. Iterating gives
+$|X+jV|\le K^j|X|$ with $0V=\{0\}$. The triangle inequality
+$|U-W||V|\le|U-V||V-W|$ follows by fixing one representation of each
+difference and inserting an intermediate $v\in V$. Applying it with
+intermediate set $-X$ gives $|iV-jV|\le K^{i+j}|U|$.
+Also $|U-V|\le K|V|$ puts $U$ in at most $K$ translates of $V-V$,
+by a maximal disjoint family of $u-V$.
+
+Suppose a remainder $R\subset A$ has energy
+$\sum_d|R\cap(R+d)|^2>n^3/L^8$. Put $\alpha=1/(2L^8)$ and let
+$P=\{d:|R\cap(R+d)|\ge\alpha n\}$. The other differences contribute
+at most $\alpha n^3$. Thus the bipartite graph on two copies of $A$
+with edges $x,y\in R$, $x-y\in P$, has at least $\alpha n^2$ edges,
+and $|P|\le n/\alpha$. Call an ordered pair on the left bad if
+its common neighborhood has size $<\tau n$, $\tau=\alpha^2/100$.
+For the neighborhood $U$ of a random right vertex the expected number
+of bad pairs in $U$ is $\le\tau n^2$, and $\E|U|^2\ge\alpha^2 n^2$.
+Hence some $U$ has $|U|^2-16\#\{\text{bad pairs in }U\}
+\ge\alpha^2 n^2/2$. Delete vertices with more than $|U|/4$ bad
+partners in $U$, leaving $X$ of size at least $3|U|/4$.
+
+For each $x,x'\in X$ there are at least $|U|/2$ intermediate
+$z\in U$ good with both. Choosing a common neighbor for each of
+$(x,z),(z,x')$ gives at least $(|U|/2)(\tau n)^2$ walks
+$x,y,z,y',x'$. The four edge labels in $P$ determine the walk for
+fixed $x$, and their alternating sum is $x-x'$. Fix one pair per
+difference. Thus $|X-X|\le |P|^4/((|U|/2)(\tau n)^2)$.
+In particular $|X|\ge n/L^a$ and $|X-X|\le L^a|X|$ for some absolute
+$a\ge1$ and large $n$. Remove such pieces $X_i$ disjointly until the
+residual energy is $\le n^3/L^8$. There are at most $L^a$ pieces.
+
+\subsection*{Grouping targets}
+Put $\xi=\delta/4$. For sums having at least $\xi n$ choices
+$x\in A$ with $s-x\in R$, take these choices for $C_s$ in
+\eqref{sparse}. A good pair gives at least $\xi^2 n/2$
+representations of $s-t$ in $R-R$. By the energy bound there are
+$O_\delta(n/L^8)\le n/L^7$ such differences. Cover these targets.
+For the others put
+\[
+ I_s=\{i:|X_i\cap(s-A)|\ge\xi|X_i|\},\qquad
+ w(I)=\sum_{i\in I}|X_i|/n,\qquad S_i=\{s:i\in I_s\}.
+\]
+Then $w(I_s)\ge\beta=\delta/2$, by losing at most $\xi n$ from
+each of the residual and the inactive pieces. Each $S_i$ is contained
+in polylogarithmically many translates of $X_i-X_i$, by taking
+maximal disjoint $s-X_i$, each meeting $A$ in $\ge\xi|X_i|$ points.
+The growth bound with $U=-X_i,V=X_i$ shows that any bounded-order
+signed sum of $S_i$ and $X_i$ has size at most $n$ times a
+polylogarithmic factor.
+
+For each pair $i,j$, including equality, cover $S_i\cap S_j$ if
+its difference set has size $\le n/L^{4a+12}$. Use the original sets.
+By \eqref{sparse} the cost over at most $L^{2a}$ pairs is $O_\delta(\sqrt n)$.
+Among survivors choose a maximal list of pivots $p$ with pairwise
+$w(I_p\cap I_q)<\beta^2/2$. There are at most $2/\beta^2$ by expanding
+the second moment of the sum of their indicators on the weighted
+index set of mass $\le1$. Assign each survivor to a pivot with
+$w(I_s\cap I_p)\ge\beta^2/2$.
+
+For one pivot let $V$ be the assigned sums, $J=I_p$, $X=\bigcup_{i\in J}X_i$
+and $A'=X\cup(A\cap(V-X))$. We have $\beta n\le m=|A'|\le n$ and
+each $s\in V$ retains at least $\xi\beta^2 n/2=\delta^3 n/32$ ordered
+representations. Fix $j\in J$. For every $i\in J$ the difference set
+$H=(S_i\cap S_j)-(S_i\cap S_j)$ has size $>n/L^{4a+12}$ since
+$p$ survived. For $Z=X_i$ or $S_i$ the triangle bound
+\[
+ |Z-X_j|\le |Z-H|\,|H-X_j|/|H|
+\]
+is at most $n$ times a polylogarithmic factor, using $H\subset S_i-S_i$
+and $H\subset S_j-S_j$ respectively. Covering by translates of
+$X_j-X_j$ puts both $X$ and $V$ in polylogarithmically many such
+translates. Therefore $A'$ lies in polylogarithmically many translates
+of $2(X_j-X_j)$, and $|2A'-2A'|$ is at most $n$ times a polylogarithmic
+factor. Only bounded orders of growth have been used.
+
+\subsection*{The integer model}
+Put $M=10|2A'-2A'|$. For uniform $\alpha\in\T$ each nonzero
+$d\in2A'-2A'$ has $\|\alpha d\|_{\T}\le2/M$ with probability $4/M$.
+Choose $\alpha$ avoiding all these events. Write
+$f(x)=\lfloor M\{\alpha x\}\rfloor$, using fractional parts.
+Equal image pair sums imply equality of the original sums by the
+choice of $\alpha$. This also implies injectivity by adding a common
+summand. Each original sum gives at most four image sums, by the
+two possibilities for the fractional-part carry and the two for
+the floor carry. Thus each $s\in V$ has an image sum with at least
+$\delta^3m/128$ representations. The model $f(A')$ lies in
+$[0,m(\log m)^B]$ for an absolute $B$ and large $n$ depending on
+$\delta$. A solution there at fixed threshold $\delta^3/128$ pulls
+back to cover $V$. Taking the union over pivots and adding the sparse
+repairs proves the reduction.
+
+\section{Localization in a short interval}\label{fourier}
+Relabel the short model as $A\subset[0,m]$ with $|A|=n$,
+$n-1\le m\le nL^B$, $L=\log n$, and relabel its fixed threshold
+as $\delta$. Work on $G=\Z/(20(m+1))\Z$ of order $N$. Targets and
+their differences embed without collisions. Write $u=1_A$,
+$R_sh(x)=h(s-x)$, $\tau_dh(x)=h(x-d)$, with counting norms.
+We will obtain \eqref{linear}--\eqref{merge} outside a cheap exceptional
+family. Fix
+\[
+ e=\delta^2/1000,\qquad \kappa=e^2/1000,\qquad b=2B+14.
+\]
+
+\subsection*{A spectral decomposition}
+Use characters $\chi_\alpha(x)=\exp(2\pi i\alpha x/N)$,
+$\widehat u(\alpha)=\sum_x u(x)\overline{\chi_\alpha(x)}$.
+Parseval makes $\sigma(\alpha)=|\widehat u(\alpha)|^2/(Nn)$
+a probability. Start with all frequencies remaining. If more than
+$n/L^b$ differences $d\in G$ have
+\[
+ \left|\sum_{\alpha\ \mathrm{remaining}}\chi_\alpha(d)\sigma(\alpha)\right|>\kappa,
+\]
+choose a same-sign set $U$ of at least $n/(2L^b)$ such differences.
+The coefficients are real by symmetry. For uniform $d\in U$ remove
+all remaining frequencies with $|\E_{d\in U}\chi_\alpha(d)|\ge\kappa/2$.
+The removed mass is at least $\kappa/2$ by averaging. Symmetry is
+preserved, so after at most $2/\kappa$ steps we get $u=f+r$ by
+Fourier projection onto removed and remaining frequencies, respectively.
+Both parts are real, of norm at most $\sqrt n$, and
+\begin{equation}\label{residual}
+ |\ip{r}{\tau_d r}|\le\kappa n\quad(d\notin E),\qquad
+ E=-E,\quad |E|\le n/L^b.
+\end{equation}
+
+For each $U$ all its large frequencies above are signed sums of
+$O_{\delta,B}(\log L)$ generators. Here is the elementary spectrum
+argument. Take a maximal subset $\Lambda$ of large frequencies with
+no nontrivial relation with coefficients in $\{-1,0,1\}$. Every
+other large frequency is a signed sum of these. Put $t=\kappa/2$
+and choose unit phases $\omega_\alpha$ making the mean real parts on
+$U$ at least $t$. The product
+\[
+ P(x)=\prod_{\alpha\in\Lambda}
+ (1+(t/2)\operatorname{Re}(\omega_\alpha\chi_\alpha(x)))
+\]
+has uniform mean one on $G$ by expansion. Using
+$\log(1+z)\ge z-z^2$ for $|z|\le1/2$ gives
+$|\Lambda|t^2/4\le\E_U\log P\le\log(N/|U|)=O_B(\log L)$.
+Combine the generators over all steps and add frequency $1$. Denote
+the resulting set by $\Gamma$ and its size by $k=O_{\delta,B}(\log L)$.
+
+\subsection*{Choosing three sets of almost periods}
+Write $B(q)=\{x:\|\alpha x/N\|_{\T}\le q\ \forall\alpha\in\Gamma\}$.
+For $0<q<1/2$ this has size at least $N(q/2)^k$: partition the phase
+cube into $\lceil1/q\rceil^k$ equal boxes and take differences from
+a most populated box. Put $t=e/(1000k)$ and $h=t/\lceil L\rceil$.
+Some $s_0=t+ih$, $0\le i<\lceil L\rceil$, satisfies
+\[
+ |B(s_0+h)|\le(1+e/2)|B(s_0)|.
+\]
+Otherwise multiplying the successive ratios contradicts
+$\log(N/|B(t)|)=O_{\delta,B}((\log L)^2)=o(L)$.
+Put $P$ equal to averaging on $B(s_0)$, now using $P$ for an
+operator. For every $y\in B(h)$ the symmetric difference under
+translation by $y$ has size at most $e|B(s_0)|$.
+Likewise put $h'=h/(2\lceil L\rceil)$ and choose
+$q=h/2+ih'$, $0\le i<\lceil L\rceil$, with $|B(q+h')|\le2|B(q)|$,
+by the same argument. Set $Q=B(q)$ and $W=B(h')$. Both sizes
+are at least $n^{0.99}$ eventually. Taking centered integer representatives
+gives $|Q+W|\le2|Q|$ in $\Z$ since frequency $1$ prevents wrapping
+on these small sets.
+
+Each removed frequency is a signed sum of at most $k$ generators.
+Thus $|1-\chi_\alpha(x)|\le4\pi kt$ for $x\in B(s_0)$ on that
+spectrum. By Parseval and contraction,
+$\|(I-P)f\|_2\le e\sqrt n/20$ and
+$\|(I-P^2)f\|_2\le e\sqrt n/10$.
+The operator $P$ is self-adjoint and commutes with the reflections.
+
+\subsection*{Testing and paying for exceptions}
+For any one real test $\|w\|_2\le\sqrt n$ and $J=I-P$ or $I-P^2$,
+consider the targets with $|\ip{w}{R_s Ju}|>en$. For these
+$|\ip{Jw}{R_s r}|>en/2$. Join distinct exceptional targets if
+$s-s'\in E$. An independent set of size $\ell$ has
+\[
+ \ell e n/2\le2n\sqrt{\ell+\kappa \ell^2},
+\]
+by aligning signs of the inner products and using \eqref{residual}
+on the squared norm of the signed sum of reflected residuals.
+Thus $\ell\le(e^2/16-\kappa)^{-1}$.
+
+We justify that any such graph costs $O_{\delta,B}(\sqrt n)$.
+Let its independence number be bounded by a fixed integer $I$.
+In any induced graph on $v\ge2I$ vertices the average degree is
+at least $v/I-1$ (for instance, take vertices preceding all their
+neighbors in random order and apply Cauchy--Schwarz). A fraction
+$\ge1/(4I)$ have degree $\ge v/(4I)$. If $v<t_0=\lceil\sqrt n/L^{B+4}\rceil$
+repair directly. Otherwise choose $t_0$ rows retaining
+$\ge t_0/(8I)$ neighbors per high-degree target by the same
+hypergeometric bound as in Section~\ref{short}. Sample
+$\lceil24I|E|L/t_0\rceil$ differences, giving a matching row
+$v_s$ and difference $d_s=s-v_s$ per target by a union bound.
+Use centered representatives for the differences, which are exact
+since the integer targets lie in $[0,2m]$.
+
+For each of $\ge\delta n$ representations $s=x+(s-x)$,
+the anchor $a=v_s-x$ lies in $[-m,2m]$ and yields
+$v_s-a=x$, $d_s+a=s-x$. Thus $O_{\delta}(L^{B+1})$ uniform
+anchors from that interval suffice simultaneously, retaining only
+available summands. Repeat for $O_{\delta}(L)$ rounds. The cost is
+\[
+ O_{\delta,B}\left(L^{B+2}(t_0+1+|E|L/t_0)\right)=O_{\delta,B}(\sqrt n).
+\]
+This test argument permits any fixed number of successively chosen
+tests, each with its own exceptional cover.
+
+\subsection*{Finishing the localization}
+Set $h_0=P^2u$, $\tau=\delta^2/64$, $C=\{x\in A:h_0(x)\ge\tau\}$.
+Then $0\le h_0\le1$, $\sum h_0=n$, and for $y\in Q$,
+\[
+ \|\tau_y h_0-h_0\|_\infty\le e,\qquad
+ \|\tau_y h_0-h_0\|_2\le e\sqrt n
+\]
+by the translated kernel bound applied to $Pu$. Put
+$w=1_{A\setminus C}$. We have
+$\|Pw\|_2^2=\ip{w}{P^2w}\le\ip{w}{h_0}\le\tau n$.
+Apply the tests $(w,I-P)$ and $(u,I-P^2)$ to the popular sums.
+Outside their exceptions, denoting the survivors by $S$, we have
+\[
+ \ip{w}{R_s u}\le en+\ip{Pw}{R_s u}\le(e+\sqrt\tau)n,\qquad
+ \ip{h_0}{R_s u}\ge(\delta-e)n .
+\]
+Thus $r_{C,A}(s)\ge\delta n/2$. For $y\in Q$, $h_0(x-y)\ge\tau/2$
+on $x\in C$, and $\ip{h_0}{R_{s-y}u}\ge(\delta-2e)n$.
+Summing the first function over $G$ gives $|C-Q|\le2n/\tau$,
+and summing the correlation over $G$ gives $|S-Q|\le2n/\delta$.
+These are also integer cardinalities, by the ranges of $C,S,Q$.
+If $S$ is nonempty we now have all hypotheses of Lemma~\ref{local}.
+Its conclusion and the exceptional covers solve the short model.
+Section~\ref{short} pulls the result back to the original set,
+proving Theorem~\ref{main}. \hfill$\square$
+
+\section{A uniform polynomial estimate}\label{uniform}
+\begin{theorem}
+There is an absolute $C$ such that in Theorem~\ref{main} one may take
+$C_\delta=C\delta^{-51}$ simultaneously for all $0<\delta<1$.
+\end{theorem}
+\begin{proof}
+In this section all implicit constants are absolute. It suffices to
+consider $n$ exceeding an absolute constant. Write $L=\log n$.
+If $\delta<L^{-1/100}$, sample at rate
+$p=\min(1,\sqrt{12L/(\delta n)})$. If $p<1$, each target has at
+least $\delta n/2$ disjoint unordered representations, each selected
+with probability at least $p^2$, even with a diagonal pair.
+The expected number missed is at most $n^2 e^{-6L}$.
+Repair individually. The cost in expectation, also when $p=1$,
+is $O(\sqrt{nL/\delta})=O(\delta^{-51}\sqrt n)$.
+
+Assume $\delta\ge L^{-1/100}$. We detail the uniformity of the preceding
+proof. In Section~\ref{short} the energy and growth arguments have
+absolute exponents. The sparse repairs have $\rho\ge\delta/4$.
+Their number of rounds is $O(\rho^{-2}L)$, the number of anchors
+per round is $O(\rho^{-2}L)$ and both list lengths are $O(\rho^{-2}t)$.
+The lower-tail estimates are uniform since $\rho^2t\gg L$ with
+ratio tending to infinity, and $|S|\le nL^{1/100}$. Hence the bound
+in \eqref{sparse} has a factor at most $O(\delta^{-6})$. The cutoff
+$4a+12$ absorbs the number of pair deletions as before. The bound
+$O(\delta^{-2}n/L^8)\le n/L^7$ for residual differences still holds.
+All covers by translates in the grouping argument use at most
+$1/(\xi |X_i|/n)\le 4L^{a+1/100}$ translates for each $S_i$ at
+the first step. Later products and sums of these counts have absolute
+polylogarithmic exponents, since there are at most $L^a$ pieces and
+all signed sums used have bounded order. As $m\ge\delta n/2$,
+$\log m\ge L/2$. Thus the interval exponent $B$ can be chosen
+absolutely and the $O(\delta^{-2})$ models have threshold
+$\delta^3/128\ge(\log m)^{-1/25}$ for all sufficiently large $n$.
+
+Now use $n,L$ for a model and its logarithm, and write $\Delta$
+for its threshold, so $\Delta\ge L^{-1/25}$. In Section~\ref{fourier}
+$e^{-1}=O(\Delta^{-2})$ where $e$ denotes the tolerance, and
+$\kappa^{-1}=O(\Delta^{-4})$. There are at most $2/\kappa$ spectral
+steps, each contributing $O(\kappa^{-2}\log L)$ generators. Hence
+$k=O(L^{12/25}\log L)$. All radii in that construction are at least
+an inverse fixed power of $L$, so the log size losses are now
+$O(L^{12/25}(\log L)^2)=o(eL)$. This suffices for both ratio arguments
+and for the $n^{0.99}$ lower bounds. The independence bound
+$I=O(\Delta^{-4})$ still gives $t_0/I$ growing faster than $L$.
+There are $O(IL)$ rounds and $O(\Delta^{-1} L^{B+1})$ anchors per
+round. The list lengths are
+$O(t_0+1+I|E|L/t_0)$, so even bounding the entire last expression
+by $O(I t_0)$ costs at most $O(\Delta^{-9}\sqrt n)$ overall.
+
+In Lemma~\ref{local} take $K=128/\Delta^2$ and $\eta=\Delta/2$.
+Then $\lambda^{-1}=O(\Delta^{-4})$, $b=O(\log(2/\Delta))$ in the
+tree construction, $c^{-1}=O(\Delta^{-5})$ and
+$\gamma^{-1}=O(\Delta^{-6})$. Thus $cL$ and $\gamma L$ grow at
+least as positive powers of $L$. In particular $D\le\log_2 L$,
+$H\le L$, and the size budget and frequency bounds hold uniformly.
+For clarity, the forbidden count has logarithm $O(L^{3/4}\log L)$,
+the log cost of a single frequency conditioning is $O(\sqrt L\log L)$,
+and $N\le Kn$ in the merger estimate with $K=O(L^{2/25})$.
+The bound \eqref{miss} is still at most $n^{-\gamma}$ eventually.
+The first and second lists cost respectively $O(\Delta^{-4}\sqrt n)$
+and $O(\Delta^{-8}\sqrt n)$ in expectation per round. Repetition and
+final repair give $O(\Delta^{-14}\sqrt n)$ in a model. Restoring the
+original notation, combining $O(\delta^{-2})$ models
+therefore costs $O(\delta^{-44}\sqrt n)$ together with all repairs.
+This is within the claimed bound.
+\end{proof}
+
+\section*{Scope and sources}
+The proof applies at every fixed positive threshold, so it implies
+$\mathrm{PSCC}(\delta_0)\Rightarrow\mathrm{PSCC}(c\delta_0)$
+for every fixed $0<c<1$ by proving the consequent directly.
+No oracle for compression at a larger threshold is required.
+Constants can be large. In particular the second list has a factor
+$\lambda^{-2}$, and the number of rounds
+depends on $\eta$ and $K$.
+
+This draft develops the short-model reduction and random patterns
+from the project notes \cite{project}. The growth proof follows the
+minimal-expansion method \cite{petridis}. The energy estimate is a
+crude graph form of Balog--Szemer\'edi--Gowers. The spectral argument
+uses the dissociated-set method of Chang \cite{chang}. We make no
+claim of bibliographic priority.
+
+\begin{thebibliography}{9}
+\bibitem{project} Popular Sumset Compression project.
+\href{https://github.com/redlydi/Popular-Sumset-Compression/pull/1}{Research branch, PR 1},
+especially the files on interval reduction, endpoint smoothing and
+torus templates at revision \texttt{732488cb}.
+\bibitem{petridis} G. Petridis, \emph{New proofs of Pl\"unnecke-type estimates}.
+\href{https://arxiv.org/abs/1101.3507}{arXiv:1101.3507}.
+\bibitem{reiher} C. Reiher and T. Schoen, \emph{Note on the theorem of
+Balog, Szemer\'edi, and Gowers}.
+\href{https://arxiv.org/abs/2308.10245}{arXiv:2308.10245}.
+\bibitem{chang} M.-C. Chang, \emph{A polynomial bound in Freiman's theorem},
+Duke Math. J. 113 (2002), 399--419.
+\end{thebibliography}
+\end{document}
