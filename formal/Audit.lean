@@ -1,3 +1,5 @@
+import PSCCBias
+import PSCCRepair
 import PSCCWindows
 import PSCCAxes
 import PSCCTent
@@ -162,3 +164,16 @@ import PSCCMerge
 
 #print axioms PSCC.placement_next_mean_lower
 #print axioms PSCC.torus_alignment_from_exponents
+#print axioms PSCC.haar_bias_block_independence
+#print axioms PSCC.haar_bias_expected_count
+#print axioms PSCC.coversSum_of_subset
+#print axioms PSCC.repair_uncovered
+#print axioms PSCC.uncovered_expectation
+#print axioms PSCC.weighted_cost_choose
+#print axioms PSCC.randomized_cover_with_repair
+#print axioms PSCC.independent_product_expect
+#print axioms PSCC.independent_single_expect
+#print axioms PSCC.repeat_cover_and_repair
+#print axioms PSCC.repeat_measured_cover_and_repair
+#print axioms PSCC.repeat_pushforward_cover_and_repair
+#print axioms PSCC.repeat_cover_log_budget
