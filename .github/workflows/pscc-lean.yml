@@ -1,9 +1,10 @@
 name: PSCC Lean
 on:
   push:
-    branches: [research/lean-formal-verification]
+    branches: [main, research/pscc-deep-investigation, research/lean-formal-verification]
   pull_request:
-    branches: [research/pscc-deep-investigation]
+    branches: [main, research/pscc-deep-investigation]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -24,6 +25,7 @@ jobs:
           lake exe cache get
           lake build
       - name: Audit dependencies
+        shell: bash
         run: |
           lake env lean Audit.lean | tee audit.log
           if grep -E 'sorryAx|warning:|error:' audit.log; then exit 1; fi

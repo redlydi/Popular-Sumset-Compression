@@ -2,11 +2,11 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24658224.svg)](https://doi.org/10.5281/zenodo.24658224)
 
-**Status: proved and formally verified in Lean 4.** Both the original fixed-threshold conjecture and the stronger uniform bound hold for every $0<\delta<1$. The upper bound no longer has a $\sqrt{\log n}$ factor.
+**Status: the two main theorem statements are proved in Lean 4; preprint for independent review.** Both the original fixed-threshold conjecture and the stronger uniform bound hold for every $0<\delta<1$. The upper bound no longer has a $\sqrt{\log n}$ factor.
 
-**Posted by:** Ivan Blondin (redlydi), 29 November 2026. The [original Zenodo note](https://doi.org/10.5281/zenodo.24658224) records the conjecture as first posed. The proof was developed with AI assistance. This result is formally verified; independent peer review and bibliographic priority are not claimed.
+**Posted by:** Ivan Blondin (redlydi), 29 November 2026. The [original Zenodo note](https://doi.org/10.5281/zenodo.24658224) records the conjecture as first posed. The question, proof development, manuscript and Lean implementation involved substantial AI assistance. This result is formally verified; independent peer review and bibliographic priority are not claimed.
 
-- [Written proof](https://github.com/redlydi/Popular-Sumset-Compression/blob/8c28d742fd3770d9b394d08f1d2760623fcce451/research/proofs/pscc-III.tex)
+- **[Read the complete preprint (PDF)](PSCC-proof-v2.0.0.pdf)** · [LaTeX source](research/proofs/pscc-III.tex)
 - [Fixed-threshold Lean theorem](https://github.com/redlydi/Popular-Sumset-Compression/blob/8c28d742fd3770d9b394d08f1d2760623fcce451/formal/PSCCFixedProof.lean) · [Uniform Lean theorem](https://github.com/redlydi/Popular-Sumset-Compression/blob/8c28d742fd3770d9b394d08f1d2760623fcce451/formal/PSCCUniformProof.lean)
 - [Formal verification notes](https://github.com/redlydi/Popular-Sumset-Compression/blob/8c28d742fd3770d9b394d08f1d2760623fcce451/formal/PROGRESS.md) · [Passing Lean CI #46](https://github.com/redlydi/Popular-Sumset-Compression/actions/runs/49924695741)
 
@@ -57,4 +57,8 @@ This repository records the original question, the written argument, and its Lea
 
 ## Citation
 
-Blondin, I. (2026). *On the Compression of Popular Sumsets*. Zenodo. https://doi.org/10.5281/zenodo.24658224
+Blondin, I. (2026). *Internal Bases for Popular Sums: A Proof by Common Patterns on a Binary Tree*. AI-assisted preprint, version 2.0.0. [PDF](PSCC-proof-v2.0.0.pdf). The DOI for the new version is not yet recorded here.
+
+Historical question note: Blondin, I. (2026). *On the Compression of Popular Sumsets*. Zenodo. https://doi.org/10.5281/zenodo.24658224 (previous version, not the proof).
+
+The original PDF and `conjecture.tex` are preserved as historical materials; they are not the current manuscript. To rebuild the new PDF, run `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error pscc-III.tex` from `research/proofs/` (TeX Live with LaTeX base, recommended and extra packages).

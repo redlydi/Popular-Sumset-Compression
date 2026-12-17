@@ -1,17 +1,22 @@
 {
-  "title": "On the Compression of Popular Sumsets",
+  "title": "Internal Bases for Popular Sums: A Proof by Common Patterns on a Binary Tree",
   "creators": [
     {
       "name": "Blondin, Ivan"
     }
   ],
-  "description": "A proposed conjecture in additive combinatorics on preserving popular sums using subsets of order sqrt(n), with elementary bounds. Novelty and open status remain unverified.",
+  "description": "AI-assisted mathematical preprint presenting the Popular Sumset Compression proof for finite nonempty subsets of the integers and all popularity thresholds 0 < δ < 1, with a uniform bound C δ^(-5) sqrt(n), and accompanying Lean 4 formalization. Independent peer review and bibliographic priority are not claimed. The previous conjecture note is preserved at DOI 10.5281/zenodo.24658224.",
+  "version": "2.0.0",
   "license": "cc-by-4.0",
   "upload_type": "publication",
-  "publication_type": "other",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "language": "eng",
   "keywords": [
     "additive combinatorics",
     "popular sumsets",
-    "conjecture"
+    "additive bases",
+    "formal verification",
+    "Lean 4"
   ]
 }

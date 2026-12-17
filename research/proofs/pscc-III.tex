@@ -4,7 +4,7 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{24,65,84}
 \usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
-\hypersetup{pdftitle={Internal bases for popular sums},pdfauthor={PSCC research project}}
+\hypersetup{pdftitle={Internal bases for popular sums},pdfauthor={Ivan Blondin (AI-assisted research)}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\Z}{\mathbb Z}
@@ -18,20 +18,11 @@
 \newcommand{\bad}{\mathcal D}
 \newcommand{\OO}{\mathcal O}
 \setlength{\emergencystretch}{2em}
-\pagestyle{myheadings}
-\markboth{PSCC \quad / \quad Research draft}{\small\color{ink} PSCC \quad / \quad Internal bases for popular sums \hfill Research draft \quad}
+\title{Internal bases for popular sums\\\large A proof by common patterns on a binary tree}
+\author{Ivan Blondin\\\small Independent research project (AI-assisted)}
+\date{17 December 2026 --- Preprint, version 2.0.0}
 \begin{document}
-\thispagestyle{plain}
-\noindent{\color{ink}\small PSCC \quad / \quad SESSION III \hfill 16 DECEMBER 2026}
-\par\medskip\hrule\bigskip
-{\LARGE\bfseries Internal bases for popular sums\par}
-\medskip
-{\large A proof by common patterns on a binary tree\par}
-\bigskip
-\noindent\textit{Research draft for review. The problem is attributed to Ivan Blondin
-in the project repository. The two main theorem statements have since been
-\href{https://github.com/redlydi/Popular-Sumset-Compression/blob/8c28d742fd3770d9b394d08f1d2760623fcce451/formal/PROGRESS.md}{formally verified in Lean 4}.
-This manuscript has not been independently refereed.}
+\maketitle
 \begin{abstract}
 A short pattern of offsets can occur at many centers in an integer set.
 We show that, after pruning the centers, the differences for which this
@@ -40,8 +31,14 @@ centers recursively makes longer patterns affordable. Random characters
 place the resulting trees in blocks of cells, so that one list of partners
 can be shared across the blocks. Short integer models and elementary Fourier estimates provide the
 localization. A quantitative version gives a polynomial dependence
-on the inverse popularity threshold.
+on the inverse popularity threshold: for each finite nonempty set
+$A\subseteq\Z$ and $0<\delta<1$, there is $B\subseteq A$ with
+$|B|\le C\delta^{-5}\sqrt{|A|}$ such that every $\delta$-popular
+sum of $A$ lies in $B+B$, for a single absolute constant $C$.
+The two main theorem statements have been verified in Lean 4.
+This is an AI-assisted preprint for independent review.
 \end{abstract}
+\noindent\textbf{Keywords:} additive combinatorics, popular sums, internal additive bases, formal verification.
 
 \section{Statement and plan}
 For finite $A\subseteq\Z$, write $r_{C,A}(s)=|C\cap(s-A)|$ and
@@ -56,6 +53,27 @@ every $A\subseteq\Z$ with $1\le |A|=n<\infty$ contains a subset $B$ with
 \end{theorem}
 The order is sharp for intervals, where the number of required sums is
 $2(n-\lceil\delta n\rceil)+1$ and $|B+B|\le |B|(|B|+1)/2$.
+In particular the square-root order cannot be improved for fixed $\delta$.
+An elementary random sample gives an upper bound
+$O_\delta(\sqrt{n\log n})$: at most $n/\delta$ sums are popular,
+and each such sum has at least $(\delta n-1)/2$ disjoint
+off-diagonal unordered representations. Sampling independently at
+rate $p=\min(1,\sqrt{12\log n/(\delta n)})$ and using a union bound
+for sufficiently large $n$, together with Markov's inequality for
+the sample size, proves the bound. The original project note
+\cite{original} asks whether the logarithmic factor can be removed;
+the theorem above answers that question.
+
+Related problems include estimating the size of sumsets obtained
+from small subsets, as studied by Bollob\'as, Leader and Tiba
+\cite{blt}, and the covering of sumsets in finite vector spaces by
+$S+T'$ and $S'+T$, as studied by Ellenberg \cite{ellenberg}.
+Here both summands are restricted to the same subset of the original
+integer set, and every popular sum must be retained, rather than
+merely producing a large sumset or allowing one summand to range
+over the full set. These are related directions, not claims that
+the present statement has no antecedent.
+
 We first work with fixed thresholds and sufficiently
 large $n$, using $B=A$ on the bounded initial range. Section~\ref{uniform}
 then gives the uniform bound $C_\delta=O(\delta^{-5})$. Logs are natural
@@ -645,6 +663,41 @@ Since $\delta^{1/2}\log^2(16/\delta)$ is bounded, this and the
 initial repairs give the asserted estimate.
 \end{proof}
 
+\section*{Formal verification and research provenance}
+The exact statements \texttt{PSCC.FixedThreshold} and
+\texttt{PSCC.UniformBound} in the Lean code quantify over nonempty finite
+sets of integers and count ordered representations. The declarations
+\texttt{pscc\_fixed\_threshold\_proved} and
+\texttt{pscc\_uniform\_bound\_proved} prove those statements.
+The latter has a single positive absolute constant preceding the
+quantification over $\delta$ and $A$.
+
+The checked snapshot is
+\href{https://github.com/redlydi/Popular-Sumset-Compression/tree/8c28d742fd3770d9b394d08f1d2760623fcce451/formal}{revision \texttt{8c28d742}},
+using Lean 4.19.0 and Mathlib. See the
+\href{https://github.com/redlydi/Popular-Sumset-Compression/actions/runs/49924695741}{successful CI run 46}
+and the
+\href{https://github.com/redlydi/Popular-Sumset-Compression/blob/8c28d742fd3770d9b394d08f1d2760623fcce451/formal/Audit.lean}{axiom audit}.
+The audit checks the main declarations for only the standard axioms
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The repository's formalization notes give a correspondence between
+the manuscript sections and Lean declarations. To reproduce the check,
+run \texttt{lake build} and \texttt{lake env lean Audit.lean} in
+the \texttt{formal/} directory with the pinned toolchain and dependencies.
+This is verification of the stated formal theorems, not a certification
+of every sentence of the accompanying prose or of bibliographic novelty.
+
+\paragraph{AI assistance and review status.}
+The original question was developed with AI assistance and posted
+by Ivan Blondin. AI tools contributed substantially to the mathematical
+investigation, drafting of the proof, and Lean implementation.
+The manuscript and formal code are made available for scrutiny.
+No claim of independent peer review, established novelty, or sole
+unaided mathematical authorship is made.
+The original question is preserved in the prior Zenodo record
+\cite{original}. The current manuscript supersedes that note for
+the proof, while the historical note remains unchanged.
+
 \section*{Scope and sources}
 The proof applies at every fixed positive threshold, so it implies
 $\mathrm{PSCC}(\delta_0)\Rightarrow\mathrm{PSCC}(c\delta_0)$
@@ -654,7 +707,7 @@ Constants can be large. In particular the length of the initial pattern
 and the number of rounds
 depend on $\eta$ and $K$.
 
-This draft develops the short-model reduction and random patterns
+This manuscript develops the short-model reduction and random patterns
 from the project notes \cite{project}. The growth proof follows the
 minimal-expansion method \cite{petridis}. The energy estimate is a
 crude graph form of Balog--Szemer\'edi--Gowers. The spectral argument
@@ -662,16 +715,27 @@ uses the dissociated-set method of Chang \cite{chang}. We make no
 claim of bibliographic priority.
 
 \begin{thebibliography}{9}
+\bibitem{original} I. Blondin (posted with AI assistance),
+\emph{On the Compression of Popular Sumsets} (2026), original question note.
+\href{https://doi.org/10.5281/zenodo.24658224}{doi:10.5281/zenodo.24658224}.
+\bibitem{blt} B. Bollob\'as, I. Leader and M. Tiba,
+\emph{Large sumsets from small subsets}, Israel J. Math. 268 (2025),
+253--314. \href{https://arxiv.org/abs/2204.07559}{arXiv:2204.07559}.
+\bibitem{ellenberg} J. S. Ellenberg,
+\emph{Sumsets as unions of sumsets of subsets},
+\href{https://arxiv.org/abs/1612.01929}{arXiv:1612.01929}.
+
 \bibitem{project} Popular Sumset Compression project.
 \href{https://github.com/redlydi/Popular-Sumset-Compression/pull/1}{Research branch, PR 1},
 especially the files on interval reduction, endpoint smoothing and
 torus templates at revision \texttt{732488cb}.
-\bibitem{petridis} G. Petridis, \emph{New proofs of Pl\"unnecke-type estimates}.
+\bibitem{petridis} G. Petridis, \emph{New proofs of Pl\"unnecke-type estimates for product sets in groups}.
 \href{https://arxiv.org/abs/1101.3507}{arXiv:1101.3507}.
 \bibitem{reiher} C. Reiher and T. Schoen, \emph{Note on the theorem of
 Balog, Szemer\'edi, and Gowers}.
 \href{https://arxiv.org/abs/2308.10245}{arXiv:2308.10245}.
 \bibitem{chang} M.-C. Chang, \emph{A polynomial bound in Freiman's theorem},
 Duke Math. J. 113 (2002), 399--419.
+\href{https://doi.org/10.1215/S0012-7094-02-11331-3}{doi:10.1215/S0012-7094-02-11331-3}.
 \end{thebibliography}
 \end{document}
