@@ -1,6 +1,6 @@
 # Popular Sumset Compression Conjecture (PSCC)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24658224.svg)](https://doi.org/10.5281/zenodo.24658224)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25315743.svg)](https://doi.org/10.5281/zenodo.25315743)
 
 **Status: the two main theorem statements are proved in Lean 4; preprint for independent review.** Both the original fixed-threshold conjecture and the stronger uniform bound hold for every $0<\delta<1$. The upper bound no longer has a $\sqrt{\log n}$ factor.
 
@@ -57,8 +57,12 @@ This repository records the original question, the written argument, and its Lea
 
 ## Citation
 
-Blondin, I. (2026). *Internal Bases for Popular Sums: A Proof by Common Patterns on a Binary Tree*. AI-assisted preprint, version 2.0.0. [PDF](PSCC-proof-v2.0.0.pdf). The DOI for the new version is not yet recorded here.
+Blondin, I. (2026). *Internal Bases for Popular Sums: A Proof by Common Patterns on a Binary Tree*. AI-assisted preprint, version 2.0.0. Zenodo. https://doi.org/10.5281/zenodo.25315743. [PDF](PSCC-proof-v2.0.0.pdf).
 
-Historical question note: Blondin, I. (2026). *On the Compression of Popular Sumsets*. Zenodo. https://doi.org/10.5281/zenodo.24658224 (previous version, not the proof).
+Historical versions in the same Zenodo chain:
+
+- Version 1.2.1: https://doi.org/10.5281/zenodo.24737562.
+- Original question note, version 1.2.0: Blondin, I. (2026). *On the Compression of Popular Sumsets*. https://doi.org/10.5281/zenodo.24658224 (not the proof).
+- Concept DOI for all versions: https://doi.org/10.5281/zenodo.24657666.
 
 The original PDF and `conjecture.tex` are preserved as historical materials; they are not the current manuscript. To rebuild the new PDF, run `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error pscc-III.tex` from `research/proofs/` (TeX Live with LaTeX base, recommended and extra packages).
