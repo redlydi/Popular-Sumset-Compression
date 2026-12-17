@@ -2,7 +2,7 @@
 
 ## Session III • All positive thresholds
 
-**Written proof for review.** For every finite integer set A of size n≥1
+**Proved and formally verified in Lean 4.** For every finite integer set A of size n≥1
 and every 0<δ<1, the paper gives B⊆A with
 
     |B| ≤ C δ^(−5) √n,       Pδ(A) ⊆ B+B
@@ -10,7 +10,7 @@ and every 0<δ<1, the paper gives B⊆A with
 for an absolute C. The representation counts are ordered, including
 the diagonal. As in earlier sessions, PROVEN in the
 [registry](registry.json) means a written proof in this branch.
-Independent verification, formal certification and priority are open.
+Both Session III theorems are now formally verified: [Lean proof](../formal/PSCCUniformProof.lean) · [verification notes](../formal/PROGRESS.md) · [passing Lean CI #46](https://github.com/redlydi/Popular-Sumset-Compression/actions/runs/49924695741). Independent peer review and priority are not claimed.
 
 - [Standalone paper, Theorems 1 and 4](proofs/pscc-III.tex)
 - [Отчёт на русском](reports/session-III.md)
