@@ -1,0 +1,373 @@
+name = "pscc"
+defaultTargets = ["PSCC", "PSCCPatterns", "PSCCShort", "PSCCSpectral", "PSCCMerge", "PSCCAffine", "PSCCPlacement", "PSCCFourierTail", "PSCCCoordinate", "PSCCWindows", "PSCCAxes", "PSCCTent", "PSCCResonance", "PSCCFourierCoefficient", "PSCCAlignment", "PSCCBias", "PSCCRepair", "PSCCShortHaar", "PSCCSpectralPeel", "PSCCDissociation", "PSCCRiesz", "PSCCEnergy", "PSCCPivots", "PSCCCharacterMoment", "PSCCBohr", "PSCCBohrPhase", "PSCCBohrAverage", "PSCCBohrMultiplier", "PSCCBohrPigeon", "PSCCGraphTest", "PSCCDiscreteFourier", "PSCCBohrTest", "PSCCLocalization", "PSCCBohrRadii", "PSCCBohrSurvivors", "PSCCExceptionGraph", "PSCCExceptionAnchors", "PSCCSpectrumSpan", "PSCCFiniteHitting", "PSCCCyclicLocalization", "PSCCUnwrap", "PSCCManyHits", "PSCCGraphRound", "PSCCBohrEntropy", "PSCCIntegerLocalization", "PSCCShortLocalization", "PSCCBSGWalks", "PSCCRootSeed", "PSCCFirstList", "PSCCGraphCost", "PSCCGraphAsymptotic", "PSCCSection5", "PSCCPieceGrowth", "PSCCActiveGrouping", "PSCCSparseSection4", "PSCCGrid", "PSCCPivotGrowth", "PSCCAxesConcrete", "PSCCModelLift", "PSCCPivotGrowthOriginal", "PSCCBernoulli", "PSCCPairRepair", "PSCCPivotLift", "PSCCTreeBuild", "PSCCSection4Cleanup", "PSCCSection4Budget", "PSCCPieceParameters", "PSCCTreeBudget", "PSCCSecondList", "PSCCRootCount", "PSCCFixedAssembly", "PSCCRootMissIntegral", "PSCCTreeAsymptotic", "PSCCLocalTrial", "PSCCSecondMean", "PSCCFirstCost", "PSCCGridParameters", "PSCCGridBlocks", "PSCCAxesLaw", "PSCCAxesFactor", "PSCCTreeSpecialized", "PSCCJointRoot", "PSCCBlockIndependence", "PSCCAlignmentBudget", "PSCCActualPlacement", "PSCCActualCount", "PSCCTreeRootLaw", "PSCCActualAlignment", "PSCCWindowSequence", "PSCCActualRun", "PSCCPlacementBudget", "PSCCRootSeedLaw", "PSCCPlacementCost", "PSCCRunMeas", "PSCCActualCost", "PSCCPlacementMixture", "PSCCLocalInputs", "PSCCCandidateVolume", "PSCCRootInsert", "PSCCActualMiss", "PSCCUniformRadius", "PSCCUniformLocalization", "PSCCOuterTrial", "PSCCSetupLaws", "PSCCActualOutputMiss", "PSCCFixedRootPlacement", "PSCCUniformSparse", "PSCCFixedProof", "PSCCUniformAssembly", "PSCCUniformTree", "PSCCUniformGrid", "PSCCUniformSetup", "PSCCUniformPlacementCost", "PSCCUniformLocal", "PSCCUniformRepeat", "PSCCUniformGraph", "PSCCUniformShortModel", "PSCCUniformGlobal", "PSCCUniformModels", "PSCCUniformPieces", "PSCCUniformCleanup", "PSCCUniformProof"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "PSCC"
+
+[[lean_lib]]
+name = "PSCCPatterns"
+
+[[lean_lib]]
+name = "PSCCShort"
+
+[[lean_lib]]
+name = "PSCCSpectral"
+
+[[lean_lib]]
+name = "PSCCMerge"
+
+[[lean_lib]]
+name = "PSCCAffine"
+
+[[lean_lib]]
+name = "PSCCPlacement"
+
+[[lean_lib]]
+name = "PSCCFourierTail"
+
+[[lean_lib]]
+name = "PSCCCoordinate"
+
+[[lean_lib]]
+name = "PSCCWindows"
+
+[[lean_lib]]
+name = "PSCCAxes"
+
+[[lean_lib]]
+name = "PSCCTent"
+
+[[lean_lib]]
+name = "PSCCResonance"
+
+[[lean_lib]]
+name = "PSCCFourierCoefficient"
+
+[[lean_lib]]
+name = "PSCCAlignment"
+
+[[lean_lib]]
+name = "PSCCBias"
+
+[[lean_lib]]
+name = "PSCCRepair"
+
+[[lean_lib]]
+name = "PSCCShortHaar"
+
+[[lean_lib]]
+name = "PSCCSpectralPeel"
+
+[[lean_lib]]
+name = "PSCCDissociation"
+
+[[lean_lib]]
+name = "PSCCRiesz"
+
+[[lean_lib]]
+name = "PSCCEnergy"
+
+[[lean_lib]]
+name = "PSCCPivots"
+
+[[lean_lib]]
+name = "PSCCCharacterMoment"
+
+[[lean_lib]]
+name = "PSCCBohr"
+
+[[lean_lib]]
+name = "PSCCBohrPhase"
+
+[[lean_lib]]
+name = "PSCCBohrAverage"
+
+[[lean_lib]]
+name = "PSCCBohrMultiplier"
+
+[[lean_lib]]
+name = "PSCCBohrPigeon"
+
+[[lean_lib]]
+name = "PSCCGraphTest"
+
+[[lean_lib]]
+name = "PSCCDiscreteFourier"
+
+[[lean_lib]]
+name = "PSCCBohrTest"
+
+[[lean_lib]]
+name = "PSCCLocalization"
+
+[[lean_lib]]
+name = "PSCCBohrRadii"
+
+[[lean_lib]]
+name = "PSCCBohrSurvivors"
+
+[[lean_lib]]
+name = "PSCCExceptionGraph"
+
+[[lean_lib]]
+name = "PSCCExceptionAnchors"
+
+[[lean_lib]]
+name = "PSCCSpectrumSpan"
+
+[[lean_lib]]
+name = "PSCCFiniteHitting"
+
+[[lean_lib]]
+name = "PSCCCyclicLocalization"
+
+[[lean_lib]]
+name = "PSCCUnwrap"
+
+[[lean_lib]]
+name = "PSCCManyHits"
+
+[[lean_lib]]
+name = "PSCCGraphRound"
+
+[[lean_lib]]
+name = "PSCCBohrEntropy"
+
+[[lean_lib]]
+name = "PSCCIntegerLocalization"
+
+[[lean_lib]]
+name = "PSCCShortLocalization"
+
+[[lean_lib]]
+name = "PSCCBSGWalks"
+
+[[lean_lib]]
+name = "PSCCRootSeed"
+
+[[lean_lib]]
+name = "PSCCFirstList"
+
+[[lean_lib]]
+name = "PSCCGraphCost"
+
+[[lean_lib]]
+name = "PSCCGraphAsymptotic"
+
+[[lean_lib]]
+name = "PSCCSection5"
+
+[[lean_lib]]
+name = "PSCCPieceGrowth"
+
+[[lean_lib]]
+name = "PSCCActiveGrouping"
+
+[[lean_lib]]
+name = "PSCCSparseSection4"
+
+[[lean_lib]]
+name = "PSCCGrid"
+
+[[lean_lib]]
+name = "PSCCPivotGrowth"
+
+[[lean_lib]]
+name = "PSCCAxesConcrete"
+
+[[lean_lib]]
+name = "PSCCModelLift"
+
+[[lean_lib]]
+name = "PSCCPivotGrowthOriginal"
+
+[[lean_lib]]
+name = "PSCCBernoulli"
+
+[[lean_lib]]
+name = "PSCCPairRepair"
+
+[[lean_lib]]
+name = "PSCCPivotLift"
+
+[[lean_lib]]
+name = "PSCCTreeBuild"
+
+[[lean_lib]]
+name = "PSCCSection4Cleanup"
+
+[[lean_lib]]
+name = "PSCCSection4Budget"
+
+[[lean_lib]]
+name = "PSCCPieceParameters"
+
+[[lean_lib]]
+name = "PSCCTreeBudget"
+
+[[lean_lib]]
+name = "PSCCSecondList"
+
+[[lean_lib]]
+name = "PSCCRootCount"
+
+[[lean_lib]]
+name = "PSCCFixedAssembly"
+
+[[lean_lib]]
+name = "PSCCRootMissIntegral"
+
+[[lean_lib]]
+name = "PSCCTreeAsymptotic"
+
+[[lean_lib]]
+name = "PSCCLocalTrial"
+
+[[lean_lib]]
+name = "PSCCSecondMean"
+
+[[lean_lib]]
+name = "PSCCFirstCost"
+
+[[lean_lib]]
+name = "PSCCGridParameters"
+
+[[lean_lib]]
+name = "PSCCGridBlocks"
+
+[[lean_lib]]
+name = "PSCCAxesLaw"
+
+[[lean_lib]]
+name = "PSCCAxesFactor"
+
+[[lean_lib]]
+name = "PSCCTreeSpecialized"
+
+[[lean_lib]]
+name = "PSCCJointRoot"
+
+[[lean_lib]]
+name = "PSCCBlockIndependence"
+
+[[lean_lib]]
+name = "PSCCAlignmentBudget"
+
+[[lean_lib]]
+name = "PSCCActualPlacement"
+
+[[lean_lib]]
+name = "PSCCActualCount"
+
+[[lean_lib]]
+name = "PSCCTreeRootLaw"
+
+[[lean_lib]]
+name = "PSCCActualAlignment"
+
+[[lean_lib]]
+name = "PSCCWindowSequence"
+
+[[lean_lib]]
+name = "PSCCActualRun"
+
+[[lean_lib]]
+name = "PSCCPlacementBudget"
+
+[[lean_lib]]
+name = "PSCCRootSeedLaw"
+
+[[lean_lib]]
+name = "PSCCPlacementCost"
+
+[[lean_lib]]
+name = "PSCCRunMeas"
+
+[[lean_lib]]
+name = "PSCCActualCost"
+
+[[lean_lib]]
+name = "PSCCPlacementMixture"
+
+[[lean_lib]]
+name = "PSCCLocalInputs"
+
+[[lean_lib]]
+name = "PSCCCandidateVolume"
+
+[[lean_lib]]
+name = "PSCCRootInsert"
+
+[[lean_lib]]
+name = "PSCCActualMiss"
+
+[[lean_lib]]
+name = "PSCCUniformRadius"
+
+[[lean_lib]]
+name = "PSCCUniformLocalization"
+
+[[lean_lib]]
+name = "PSCCOuterTrial"
+
+[[lean_lib]]
+name = "PSCCSetupLaws"
+
+[[lean_lib]]
+name = "PSCCActualOutputMiss"
+
+[[lean_lib]]
+name = "PSCCFixedRootPlacement"
+
+[[lean_lib]]
+name = "PSCCUniformSparse"
+
+[[lean_lib]]
+name = "PSCCFixedProof"
+
+[[lean_lib]]
+name = "PSCCUniformAssembly"
+
+[[lean_lib]]
+name = "PSCCUniformTree"
+
+[[lean_lib]]
+name = "PSCCUniformGrid"
+
+[[lean_lib]]
+name = "PSCCUniformSetup"
+
+[[lean_lib]]
+name = "PSCCUniformPlacementCost"
+
+[[lean_lib]]
+name = "PSCCUniformLocal"
+
+[[lean_lib]]
+name = "PSCCUniformRepeat"
+
+[[lean_lib]]
+name = "PSCCUniformGraph"
+
+[[lean_lib]]
+name = "PSCCUniformShortModel"
+
+[[lean_lib]]
+name = "PSCCUniformGlobal"
+
+[[lean_lib]]
+name = "PSCCUniformModels"
+
+[[lean_lib]]
+name = "PSCCUniformPieces"
+
+[[lean_lib]]
+name = "PSCCUniformCleanup"
+
+[[lean_lib]]
+name = "PSCCUniformProof"
