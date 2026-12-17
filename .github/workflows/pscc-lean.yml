@@ -29,3 +29,40 @@ jobs:
         run: |
           lake env lean Audit.lean | tee audit.log
           if grep -E 'sorryAx|warning:|error:' audit.log; then exit 1; fi
+
+  publish-v2:
+    # One-time release, only after the Lean build/audit on main succeeds.
+    needs: verify
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check preprint build before publishing
+        shell: bash
+        run: |
+          test "$(jq -r .version .zenodo.json)" = "2.0.0"
+          test -s PSCC-proof-v2.0.0.pdf
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended poppler-utils
+          (cd research/proofs && latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error pscc-III.tex)
+          if grep -E 'LaTeX Warning: (There were undefined|Citation.*undefined|Reference.*undefined)|^Overfull' research/proofs/pscc-III.log; then exit 1; fi
+          pdfinfo PSCC-proof-v2.0.0.pdf
+          pdfinfo research/proofs/pscc-III.pdf
+      - name: Publish v2.0.0 once
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v2.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "v2.0.0 already exists; not changing it."
+            exit 0
+          fi
+          if git ls-remote --exit-code --tags origin refs/tags/v2.0.0 >/dev/null 2>&1; then
+            echo "Tag v2.0.0 already exists without a visible release; refusing to publish an unverified target."
+            exit 1
+          fi
+          gh release create v2.0.0 PSCC-proof-v2.0.0.pdf --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "PSCC v2.0.0 — full preprint and Lean formalization" --notes-file RELEASE_NOTES.md --latest
