@@ -1,0 +1,191 @@
+[
+  {
+    "claim": "PSCC",
+    "status": "PROVEN",
+    "path": "proofs/pscc-III.tex",
+    "review": "Written proof in branch. Independent and formal verification pending."
+  },
+  {
+    "claim": "endpoint constants",
+    "status": "PROVEN",
+    "path": "proofs/bounds.md"
+  },
+  {
+    "claim": "random interior",
+    "status": "PROVEN",
+    "path": "proofs/random.md"
+  },
+  {
+    "claim": "bounded lift multiplicity",
+    "status": "PROVEN",
+    "path": "proofs/digits.md"
+  },
+  {
+    "claim": "power saving",
+    "status": "PROVEN",
+    "path": "proofs/reflections.md"
+  },
+  {
+    "claim": "linear anchor criterion application",
+    "status": "CONDITIONAL",
+    "path": "open-problems/bridge.md"
+  },
+  {
+    "claim": "unconditional heavy lift",
+    "status": "REFUTED",
+    "path": "counterexamples/carries.md"
+  },
+  {
+    "claim": "proper coloring suffices",
+    "status": "REFUTED",
+    "path": "counterexamples/graph.md"
+  },
+  {
+    "claim": "finite tests",
+    "status": "COMPUTATIONALLY VERIFIED",
+    "path": "experiments/results.json"
+  },
+  {
+    "claim": "priority",
+    "status": "UNKNOWN",
+    "path": "literature/sources.md"
+  },
+  {
+    "claim": "adaptive repair with marginal surplus",
+    "status": "PROVEN",
+    "path": "proofs/adaptive-grid.md"
+  },
+  {
+    "claim": "priority charts and initial range δ>16/17",
+    "status": "PROVEN",
+    "path": "proofs/linear-density.md"
+  },
+  {
+    "claim": "smoothed anchor range δ>4/5",
+    "status": "PROVEN",
+    "path": "proofs/smoothed-anchors.md"
+  },
+  {
+    "claim": "majority structural localization",
+    "status": "PROVEN",
+    "path": "proofs/majority-structure.md"
+  },
+  {
+    "claim": "PSCC for each fixed 1/2<δ<1, arbitrary finite A",
+    "status": "PROVEN",
+    "path": "proofs/majority-minimax.md"
+  },
+  {
+    "claim": "equivalence to intervals of polylogarithmic inverse density",
+    "status": "PROVEN",
+    "path": "proofs/interval-reduction.md"
+  },
+  {
+    "claim": "universal transferable marginal grids with fixed slack at δ≤1/2",
+    "status": "REFUTED",
+    "path": "counterexamples/grid-barrier.md"
+  },
+  {
+    "claim": "majority enumeration and finite integer models",
+    "status": "COMPUTATIONALLY VERIFIED",
+    "path": "experiments/majority-results.json"
+  },
+  {
+    "claim": "capped weights and grid budget checks",
+    "status": "COMPUTATIONALLY VERIFIED",
+    "path": "experiments/stress-results.txt"
+  },
+  {
+    "claim": "adaptive grid demonstrations",
+    "status": "COMPUTATIONALLY VERIFIED",
+    "path": "experiments/grid-results.json"
+  },
+  {
+    "claim": "PSCC for arbitrary A throughout 0<δ≤1/2",
+    "status": "PROVEN",
+    "path": "proofs/pscc-III.tex",
+    "review": "Formally verified by the stronger uniform Lean theorem ../formal/PSCCUniformProof.lean, GitHub Lean CI #46 on 8c28d742fd3770d9b394d08f1d2760623fcce451. Independent peer review and priority are not claimed."
+  },
+  {
+    "claim": "priority of second session results",
+    "status": "UNKNOWN",
+    "path": "literature/second-session.md"
+  },
+  {
+    "claim": "Simultaneous smoothing outside cheaply covered targets",
+    "status": "PROVEN",
+    "path": "proofs/endpoint-smoothing.md"
+  },
+  {
+    "claim": "Fourier smoothing at varying tolerance",
+    "status": "PROVEN",
+    "path": "proofs/fourier-smoothing.md"
+  },
+  {
+    "claim": "Logarithmic improvements near half",
+    "status": "PROVEN",
+    "path": "proofs/half-optimized.md"
+  },
+  {
+    "claim": "General iterated-log upper bound",
+    "status": "PROVEN",
+    "path": "proofs/torus-templates.md"
+  },
+  {
+    "claim": "Efficient threshold raising by summing internal component costs",
+    "status": "REFUTED",
+    "path": "counterexamples/component-transfer.md"
+  },
+  {
+    "claim": "Strict-majority audit and smoothing proof",
+    "status": "PROVEN",
+    "path": "reports/majority-audit.md"
+  },
+  {
+    "claim": "Two linear-size difference neighborhoods",
+    "status": "PROVEN",
+    "path": "proofs/linear-neighborhoods.md"
+  },
+  {
+    "claim": "Hierarchical common patterns at fixed positive thresholds",
+    "status": "PROVEN",
+    "path": "proofs/hierarchical-templates.md"
+  },
+  {
+    "claim": "Short-interval reduction at threshold δ/8 in at most 2/δ models",
+    "status": "PROVEN",
+    "path": "proofs/pscc-III.tex"
+  },
+  {
+    "claim": "Uniform bound |B| ≤ C δ^(-5) √n with absolute C",
+    "status": "PROVEN",
+    "path": "proofs/pscc-III.tex",
+    "review": "Formally verified by the stronger uniform Lean theorem ../formal/PSCCUniformProof.lean, GitHub Lean CI #46 on 8c28d742fd3770d9b394d08f1d2760623fcce451. Independent peer review and priority are not claimed."
+  },
+  {
+    "claim": "Posterior counts and finite tree recovery",
+    "status": "COMPUTATIONALLY VERIFIED",
+    "path": "experiments/hierarchy-results.json"
+  },
+  {
+    "claim": "Exact phases, mergers, pivot paths and budget recurrences",
+    "status": "COMPUTATIONALLY VERIFIED",
+    "path": "experiments/phase-results.json"
+  },
+  {
+    "claim": "Unrestricted feasibility of simultaneous offset phases",
+    "status": "REFUTED",
+    "path": "reports/session-III.md"
+  },
+  {
+    "claim": "Independent peer review of the written proof",
+    "status": "UNKNOWN",
+    "path": "reports/session-III.md",
+    "review": "The main statements are formally verified in Lean; this entry tracks external human review only."
+  },
+  {
+    "claim": "Priority of the third session results",
+    "status": "UNKNOWN",
+    "path": "literature/third-session.md"
+  }
+]

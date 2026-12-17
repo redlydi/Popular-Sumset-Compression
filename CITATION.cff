@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "Please cite this note if you refer to the proposed conjecture."
-title: "On the Compression of Popular Sumsets"
+message: "Please cite this AI-assisted preprint and its formalization; the original question note is a previous version."
+title: "Internal Bases for Popular Sums: A Proof by Common Patterns on a Binary Tree"
 authors:
   - family-names: Blondin
     given-names: Ivan
-version: 1.2.0
-doi: 10.5281/zenodo.24658224
+version: 2.0.0
+date-released: 2026-12-17
 license: CC-BY-4.0
 repository-code: "https://github.com/redlydi/Popular-Sumset-Compression"
 type: article

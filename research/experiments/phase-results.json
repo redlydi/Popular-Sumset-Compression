@@ -1,0 +1,33 @@
+{
+  "frequency": {
+    "bound": "18751/31250625",
+    "measures": [
+      "16002/2500075",
+      "128007/20000600",
+      "640/100003",
+      "640/100003",
+      "640/100003",
+      "640/100003",
+      "640/100003",
+      "128007/20000600"
+    ],
+    "forbidden_offsets": [
+      1,
+      5
+    ],
+    "forbidden_phases": [
+      "1/8",
+      "1/4"
+    ],
+    "forbidden_measure": 0
+  },
+  "merges": 4083,
+  "components": {
+    "assigned": 34992,
+    "groups": 8556
+  },
+  "budget": {
+    "depths": 100,
+    "recurrences": 900
+  }
+}

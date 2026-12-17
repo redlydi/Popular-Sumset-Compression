@@ -1,0 +1,8 @@
+# Literature and scope
+
+- Ivan Blondin, On the Compression of Popular Sumsets, [project note](https://doi.org/10.5281/zenodo.24658224). Baseline read from README.md and conjecture.tex at d9f3b9d. The linked PSCC.pdf returned 404 via the connector. No prior research index was available at research/README.md. Full tree inventory unavailable. No claim of independent verification of the DOI.
+- [Green and Ruzsa](https://arxiv.org/abs/math/0505198), Freiman's theorem in an arbitrary abelian group. We use only the integer small-doubling progression theorem, not an inverse theorem for the ambient A.
+- [Small subsets with large sumset](https://arxiv.org/abs/2210.07196) and [Bollobás, Leader and Tiba](https://link.springer.com/article/10.1007/s11856-025-2736-z). Cardinality guarantees do not by themselves locate all prescribed colors.
+- [Güntürk and Nathanson](https://www.theoryofnumbers.com/melnathanson/pdfs/nath2006-112.pdf), Fourier bounds for finite additive bases. Fourier methods predate this note. Our interval need not start at zero and the summands need not lie inside it.
+- Haussler and Welzl, Epsilon-nets and simplex range queries (1987). Only used for a conditional sufficient criterion.
+- Undermind surfaced Nathanson's Thin bases in additive number theory and other related titles. Firecrawl paper search returned arXiv:2210.07196 and Sharp Threshold Asymptotics for the Emergence of Additive Bases among others. A random set being itself a basis differs from extracting a thin internal basis. Abstract/title screening is incomplete. Priority, best constants in the wider literature and independent open status remain UNKNOWN.

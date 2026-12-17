@@ -1,0 +1,272 @@
+[
+ {
+  "model": "periodic",
+  "n": 1462,
+  "size": 400,
+  "tile": 1024,
+  "covered": 1024,
+  "min_available": 730,
+  "stages": [
+   {
+    "nodes": 1,
+    "targets": 1024,
+    "trials": 1,
+    "insertions": 45
+   },
+   {
+    "nodes": 2,
+    "targets": 518,
+    "trials": 6,
+    "insertions": 150
+   },
+   {
+    "nodes": 3,
+    "targets": 156,
+    "trials": 14,
+    "insertions": 186
+   },
+   {
+    "nodes": 1,
+    "targets": 6,
+    "trials": 4,
+    "insertions": 19
+   }
+  ]
+ },
+ {
+  "model": "holes",
+  "n": 1432,
+  "size": 109,
+  "tile": 1024,
+  "covered": 1024,
+  "min_available": 716,
+  "stages": [
+   {
+    "nodes": 1,
+    "targets": 1024,
+    "trials": 1,
+    "insertions": 54
+   },
+   {
+    "nodes": 1,
+    "targets": 320,
+    "trials": 2,
+    "insertions": 55
+   }
+  ]
+ },
+ {
+  "model": "random",
+  "n": 1420,
+  "size": 323,
+  "tile": 1024,
+  "covered": 1024,
+  "min_available": 693,
+  "stages": [
+   {
+    "nodes": 1,
+    "targets": 1024,
+    "trials": 1,
+    "insertions": 46
+   },
+   {
+    "nodes": 2,
+    "targets": 496,
+    "trials": 6,
+    "insertions": 135
+   },
+   {
+    "nodes": 4,
+    "targets": 64,
+    "trials": 15,
+    "insertions": 142
+   }
+  ]
+ },
+ {
+  "model": "periodic",
+  "n": 23405,
+  "size": 867,
+  "tile": 16384,
+  "covered": 16384,
+  "min_available": 11702,
+  "stages": [
+   {
+    "nodes": 1,
+    "targets": 16384,
+    "trials": 1,
+    "insertions": 183
+   },
+   {
+    "nodes": 2,
+    "targets": 8012,
+    "trials": 6,
+    "insertions": 564
+   },
+   {
+    "nodes": 1,
+    "targets": 190,
+    "trials": 3,
+    "insertions": 120
+   }
+  ]
+ },
+ {
+  "model": "holes",
+  "n": 22936,
+  "size": 1034,
+  "tile": 16384,
+  "covered": 16384,
+  "min_available": 11468,
+  "stages": [
+   {
+    "nodes": 1,
+    "targets": 16384,
+    "trials": 1,
+    "insertions": 141
+   },
+   {
+    "nodes": 2,
+    "targets": 11756,
+    "trials": 6,
+    "insertions": 732
+   },
+   {
+    "nodes": 1,
+    "targets": 312,
+    "trials": 5,
+    "insertions": 133
+   },
+   {
+    "nodes": 1,
+    "targets": 156,
+    "trials": 1,
+    "insertions": 28
+   }
+  ]
+ },
+ {
+  "model": "random",
+  "n": 23029,
+  "size": 2015,
+  "tile": 16384,
+  "covered": 16384,
+  "min_available": 11411,
+  "stages": [
+   {
+    "nodes": 1,
+    "targets": 16384,
+    "trials": 1,
+    "insertions": 177
+   },
+   {
+    "nodes": 2,
+    "targets": 8564,
+    "trials": 6,
+    "insertions": 545
+   },
+   {
+    "nodes": 4,
+    "targets": 1379,
+    "trials": 20,
+    "insertions": 1151
+   },
+   {
+    "nodes": 7,
+    "targets": 36,
+    "trials": 28,
+    "insertions": 142
+   }
+  ]
+ },
+ {
+  "model": "periodic",
+  "n": 374490,
+  "size": 7470,
+  "tile": 262144,
+  "covered": 262144,
+  "min_available": 187245,
+  "stages": [
+   {
+    "nodes": 1,
+    "targets": 262144,
+    "trials": 1,
+    "insertions": 730
+   },
+   {
+    "nodes": 2,
+    "targets": 128919,
+    "trials": 6,
+    "insertions": 2488
+   },
+   {
+    "nodes": 3,
+    "targets": 40149,
+    "trials": 13,
+    "insertions": 4252
+   }
+  ]
+ },
+ {
+  "model": "holes",
+  "n": 367000,
+  "size": 2484,
+  "tile": 262144,
+  "covered": 262144,
+  "min_available": 183500,
+  "stages": [
+   {
+    "nodes": 1,
+    "targets": 262144,
+    "trials": 1,
+    "insertions": 870
+   },
+   {
+    "nodes": 1,
+    "targets": 78848,
+    "trials": 3,
+    "insertions": 1308
+   },
+   {
+    "nodes": 1,
+    "targets": 2304,
+    "trials": 4,
+    "insertions": 306
+   }
+  ]
+ },
+ {
+  "model": "random",
+  "n": 367273,
+  "size": 10624,
+  "tile": 262144,
+  "covered": 262144,
+  "min_available": 183343,
+  "stages": [
+   {
+    "nodes": 1,
+    "targets": 262144,
+    "trials": 1,
+    "insertions": 699
+   },
+   {
+    "nodes": 2,
+    "targets": 140024,
+    "trials": 6,
+    "insertions": 2373
+   },
+   {
+    "nodes": 4,
+    "targets": 17497,
+    "trials": 20,
+    "insertions": 4859
+   },
+   {
+    "nodes": 8,
+    "targets": 543,
+    "trials": 54,
+    "insertions": 2693
+   }
+  ]
+ }
+]
