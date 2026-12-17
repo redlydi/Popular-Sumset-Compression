@@ -104,7 +104,7 @@
     "claim": "PSCC for arbitrary A throughout 0<δ≤1/2",
     "status": "PROVEN",
     "path": "proofs/pscc-III.tex",
-    "review": "Written proof in branch. Independent and formal verification pending."
+    "review": "Formally verified by the stronger uniform Lean theorem ../formal/PSCCUniformProof.lean, GitHub Lean CI #46 on 8c28d742fd3770d9b394d08f1d2760623fcce451. Independent peer review and priority are not claimed."
   },
   {
     "claim": "priority of second session results",
@@ -159,7 +159,8 @@
   {
     "claim": "Uniform bound |B| ≤ C δ^(-5) √n with absolute C",
     "status": "PROVEN",
-    "path": "proofs/pscc-III.tex"
+    "path": "proofs/pscc-III.tex",
+    "review": "Formally verified by the stronger uniform Lean theorem ../formal/PSCCUniformProof.lean, GitHub Lean CI #46 on 8c28d742fd3770d9b394d08f1d2760623fcce451. Independent peer review and priority are not claimed."
   },
   {
     "claim": "Posterior counts and finite tree recovery",
@@ -177,9 +178,10 @@
     "path": "reports/session-III.md"
   },
   {
-    "claim": "Independent verification of the full proof",
+    "claim": "Independent peer review of the written proof",
     "status": "UNKNOWN",
-    "path": "reports/session-III.md"
+    "path": "reports/session-III.md",
+    "review": "The main statements are formally verified in Lean; this entry tracks external human review only."
   },
   {
     "claim": "Priority of the third session results",
